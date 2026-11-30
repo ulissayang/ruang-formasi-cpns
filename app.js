@@ -17,7 +17,6 @@ const els = {
   fGaji: $("f-gaji"), fSort: $("f-sort"), btnReset: $("btn-reset"),
   resultCount: $("result-count"), grid: $("grid"), empty: $("empty"),
   perPage: $("f-perpage"), pageInfo: $("page-info"), pagination: $("pagination"),
-  btnPresetTi: $("btn-preset-ti"), btnPresetS1: $("btn-preset-s1"), btnPresetSepi: $("btn-preset-sepi"),
   modalBackdrop: $("modal-backdrop"), modalContent: $("modal-content"), modalClose: $("modal-close"),
 };
 
@@ -84,14 +83,14 @@ function countUp(el, target) {
 
 function renderStats() {
   const m = DATA.meta || {};
-  countUp(els.statInstansi, m.total_instansi);
-  countUp(els.statFormasi, m.total_formasi);
-  countUp(els.statKuota, m.total_kuota);
-  els.statUpdated.textContent = fmtDate(m.updated_at);
-  els.sscasnNote.textContent = m.catatan_sscasn || "";
+  if (els.statInstansi) countUp(els.statInstansi, m.total_instansi);
+  if (els.statFormasi) countUp(els.statFormasi, m.total_formasi);
+  if (els.statKuota) countUp(els.statKuota, m.total_kuota);
+  if (els.statUpdated) els.statUpdated.textContent = fmtDate(m.updated_at);
+  if (els.sscasnNote) els.sscasnNote.textContent = m.catatan_sscasn || "";
   const k = m.konteks_nasional || {};
-  els.konteksJudul.textContent = k.judul || "Konteks Nasional";
-  els.konteksIsi.textContent = k.isi || "";
+  if (els.konteksJudul) els.konteksJudul.textContent = k.judul || "Konteks Nasional";
+  if (els.konteksIsi) els.konteksIsi.textContent = k.isi || "";
 }
 
 function fillInstansi() {
@@ -306,9 +305,9 @@ async function openDetail(id) {
   els.modalClose.focus();
   bindTipButtons(els.modalContent);
 }
-function closeDetail() { els.modalBackdrop.hidden = true; }
-els.modalClose.addEventListener("click", closeDetail);
-els.modalBackdrop.addEventListener("click", (e) => { if (e.target === els.modalBackdrop) closeDetail(); });
+function closeDetail() { if (els.modalBackdrop) els.modalBackdrop.hidden = true; }
+if (els.modalClose) els.modalClose.addEventListener("click", closeDetail);
+if (els.modalBackdrop) els.modalBackdrop.addEventListener("click", (e) => { if (e.target === els.modalBackdrop) closeDetail(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDetail(); hideGuide(); } });
 
 /* ---------------- Pemandu (opsional, statis) ---------------- */
@@ -323,48 +322,48 @@ const GUIDE_TEXTS = {
 };
 const guide = {
   root: $("guide"), bubble: $("guide-bubble"), text: $("guide-text"),
-  img: $("guide-img"), fallback: $("guide-fallback"),
+  img: $("guide-img"),
   btn: $("guide-btn"), close: $("guide-close"), off: $("guide-off"),
   toggle: $("btn-guide-toggle"), on: $("btn-guide-on"),
 };
 let guideEnabled = localStorage.getItem("rfc-guide") !== "off";
+const PAGE_NAME = document.body.dataset.page || "home";
+const PAGE_GUIDE = { home: "beranda", formasi: "filter", fitur: "filter", konteks: "update" };
 
-function guideImageFor() {
-  guide.img.hidden = false;
-  guide.fallback.hidden = true;
-  guide.img.onerror = () => {
-    guide.img.hidden = true;
-    guide.fallback.hidden = false;
-  };
-  if (!guide.img.src.endsWith("assets/guide.webp")) guide.img.src = "assets/guide.webp";
-}
 function showGuide(context) {
-  if (!guideEnabled) return;
-  guide.text.textContent = GUIDE_TEXTS[context] || GUIDE_TEXTS.beranda;
-  guideImageFor(context);
+  if (!guideEnabled || !guide.bubble) return;
+  guide.text.textContent = GUIDE_TEXTS[context] || GUIDE_TEXTS[PAGE_GUIDE[PAGE_NAME]] || GUIDE_TEXTS.beranda;
+  if (guide.img) {
+    const src = document.body.dataset.guideImg;
+    if (src && !guide.img.src.endsWith(src)) guide.img.src = src;
+    guide.img.onerror = () => { guide.img.hidden = true; };
+  }
   guide.bubble.hidden = false;
   guide.btn.setAttribute("aria-expanded", "true");
 }
 function hideGuide() {
+  if (!guide.bubble) return;
   guide.bubble.hidden = true;
   guide.btn.setAttribute("aria-expanded", "false");
 }
 function setGuideEnabled(on) {
   guideEnabled = on;
   localStorage.setItem("rfc-guide", on ? "on" : "off");
-  guide.root.hidden = !on;
-  guide.toggle.textContent = on ? "Pemandu: Aktif" : "Pemandu: Nonaktif";
-  guide.toggle.setAttribute("aria-pressed", String(on));
-  guide.on.hidden = on;
+  if (guide.root) guide.root.hidden = !on;
+  if (guide.toggle) {
+    guide.toggle.textContent = on ? "Pemandu: Aktif" : "Pemandu: Nonaktif";
+    guide.toggle.setAttribute("aria-pressed", String(on));
+  }
+  if (guide.on) guide.on.hidden = on;
   if (!on) hideGuide();
 }
-guide.btn.addEventListener("click", () => {
-  if (guide.bubble.hidden) showGuide("beranda"); else hideGuide();
+if (guide.btn) guide.btn.addEventListener("click", () => {
+  if (guide.bubble.hidden) showGuide(PAGE_GUIDE[PAGE_NAME]); else hideGuide();
 });
-guide.close.addEventListener("click", hideGuide);
-guide.off.addEventListener("click", () => setGuideEnabled(false));
-guide.toggle.addEventListener("click", () => setGuideEnabled(!guideEnabled));
-guide.on.addEventListener("click", () => setGuideEnabled(true));
+if (guide.close) guide.close.addEventListener("click", hideGuide);
+if (guide.off) guide.off.addEventListener("click", () => setGuideEnabled(false));
+if (guide.toggle) guide.toggle.addEventListener("click", () => setGuideEnabled(!guideEnabled));
+if (guide.on) guide.on.addEventListener("click", () => setGuideEnabled(true));
 
 function bindTipButtons(scope) {
   (scope || document).querySelectorAll("[data-guide]").forEach((b) => {
@@ -386,21 +385,21 @@ if (els.perPage) {
     render(true);
   });
 }
-function preset(fn) {
-  fn();
-  render(true);
-  document.getElementById("peta").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-}
-if (els.btnPresetTi) els.btnPresetTi.addEventListener("click", () => preset(() => { els.fJurusan.value = "Teknik Informatika"; els.fJenjang.value = "S-1"; }));
-if (els.btnPresetS1) els.btnPresetS1.addEventListener("click", () => preset(() => { els.fJenjang.value = "S-1"; }));
-if (els.btnPresetSepi) els.btnPresetSepi.addEventListener("click", () => preset(() => { if (els.fPelamar) els.fPelamar.value = "sedikit"; els.fSort.value = "rasio-rendah"; }));
-els.btnReset.addEventListener("click", () => {
+if (els.btnReset) els.btnReset.addEventListener("click", () => {
   els.fSearch.value = ""; els.fInstansi.value = ""; els.fJenjang.value = "";
   els.fJurusan.value = ""; els.fKebutuhan.value = ""; els.fSkb.value = "";
   if (els.fPelamar) els.fPelamar.value = "";
   els.fGaji.value = ""; els.fSort.value = "kuota";
   render(true);
 });
+function applyUrlParams() {
+  const p = new URLSearchParams(location.search);
+  if (p.get("jurusan") && els.fJurusan) els.fJurusan.value = p.get("jurusan");
+  if (p.get("jenjang") && els.fJenjang) els.fJenjang.value = p.get("jenjang");
+  if (p.get("pelamar") && els.fPelamar) els.fPelamar.value = p.get("pelamar");
+  if (p.get("sort") && els.fSort) els.fSort.value = p.get("sort");
+  if (p.get("q") && els.fSearch) els.fSearch.value = p.get("q");
+}
 
 /* Animasi masuk ringan untuk section */
 if (!reduceMotion && "IntersectionObserver" in window) {
@@ -411,37 +410,41 @@ if (!reduceMotion && "IntersectionObserver" in window) {
 } else {
   document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in"));
 }
-/* Nav aktif mengikuti posisi scroll */
-const navLinks = document.querySelectorAll(".topnav-link");
-if ("IntersectionObserver" in window) {
-  const navIo = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id));
-    }
-  }, { rootMargin: "-40% 0px -50% 0px" });
-  ["home", "peta", "fitur", "konteks"].forEach((id) => { const el = document.getElementById(id); if (el) navIo.observe(el); });
-}
+/* Nav aktif mengikuti halaman */
+document.querySelectorAll(".topnav-link").forEach((a) => {
+  a.classList.toggle("is-active", a.dataset.nav === PAGE_NAME);
+});
 
 setGuideEnabled(guideEnabled);
 bindTipButtons(document);
 
-/* Lazy loading data: muat indeks ringkas dulu, detail syarat dimuat per chunk saat kartu dibuka. */
-fetch("data/ringkas.json")
-  .then((r) => { if (!r.ok) throw new Error("ringkas"); return r.json(); })
-  .catch(() =>
-    fetch("data/index.json")
-      .then((r) => { if (!r.ok) throw new Error("Gagal memuat data"); return r.json(); })
-      .then((idx) => Promise.all(idx.files.map((f) => fetch(f).then((r) => { if (!r.ok) throw new Error("Gagal memuat data"); return r.json(); })))
-        .then((parts) => ({ meta: idx.meta, formasi: parts.flatMap((p) => p.formasi) })))
-  )
-  .then((json) => {
-    DATA = json;
-    renderStats();
-    fillInstansi();
-    render(true);
-  })
-  .catch(() => {
-    els.grid.innerHTML = "";
-    els.resultCount.textContent = "Data formasi gagal dimuat. Periksa koneksi lalu muat ulang halaman.";
-  });
+/* Data per halaman:
+   - formasi: indeks ringkas (lazy), detail per chunk saat kartu dibuka
+   - home/konteks: hanya meta dari index.json (ringan)
+   - fitur: statis, tanpa fetch data */
+if (PAGE_NAME === "formasi") {
+  fetch("data/ringkas.json")
+    .then((r) => { if (!r.ok) throw new Error("ringkas"); return r.json(); })
+    .catch(() =>
+      fetch("data/index.json")
+        .then((r) => { if (!r.ok) throw new Error("Gagal memuat data"); return r.json(); })
+        .then((idx) => Promise.all(idx.files.map((f) => fetch(f).then((r) => { if (!r.ok) throw new Error("Gagal memuat data"); return r.json(); })))
+          .then((parts) => ({ meta: idx.meta, formasi: parts.flatMap((p) => p.formasi) })))
+    )
+    .then((json) => {
+      DATA = json;
+      renderStats();
+      fillInstansi();
+      applyUrlParams();
+      render(true);
+    })
+    .catch(() => {
+      if (els.grid) els.grid.innerHTML = "";
+      if (els.resultCount) els.resultCount.textContent = "Data formasi gagal dimuat. Periksa koneksi lalu muat ulang halaman.";
+    });
+} else if (PAGE_NAME === "home" || PAGE_NAME === "konteks") {
+  fetch("data/index.json")
+    .then((r) => { if (!r.ok) throw new Error("meta"); return r.json(); })
+    .then((idx) => { DATA = { meta: idx.meta, formasi: [] }; renderStats(); })
+    .catch(() => {});
+}
