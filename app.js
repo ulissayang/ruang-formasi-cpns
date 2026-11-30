@@ -458,6 +458,7 @@ if (!reduceMotion && "IntersectionObserver" in window) {
 /* Nav aktif mengikuti halaman */
 document.querySelectorAll(".topnav-link").forEach((a) => {
   a.classList.toggle("is-active", a.dataset.nav === PAGE_NAME);
+  if (a.dataset.nav === PAGE_NAME) a.scrollIntoView({ inline: "center", block: "nearest" });
 });
 
 setGuideEnabled(guideEnabled);
