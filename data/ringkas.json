@@ -8377,17 +8377,21 @@
       "gaji_max": 9414528,
       "pelamar_ms": null,
       "rasio": null,
-      "skb_tambahan_flag": null,
+      "skb_tambahan_flag": "tidak",
       "usia_min": 18,
       "usia_max": 35,
-      "ipk_min": null,
+      "ipk_min": "2,75 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di Badan Pusat Statistik di seluruh wilayah Negara Kesatuan Republik Indonesia",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-12.json"
     },
     {
@@ -8410,17 +8414,21 @@
       "gaji_max": 9414528,
       "pelamar_ms": null,
       "rasio": null,
-      "skb_tambahan_flag": null,
+      "skb_tambahan_flag": "tidak",
       "usia_min": 18,
       "usia_max": 35,
-      "ipk_min": null,
+      "ipk_min": "2,75 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di Badan Pusat Statistik di seluruh wilayah Negara Kesatuan Republik Indonesia",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-12.json"
     },
     {
