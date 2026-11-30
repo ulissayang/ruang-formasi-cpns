@@ -624,7 +624,7 @@ function initStatistik() {
   renderStats();
   const F = DATA.formasi;
   const byInst = {}, byJen = {}, gajiBuckets = { "< 5 jt": 0, "5–8 jt": 0, "8–11 jt": 0, "> 11 jt": 0, "Tidak tercantum": 0 };
-  let skbAda = 0, skbTidak = 0, skbUnknown = 0;
+  let nAda = 0, nTidak = 0, nUnknown = 0;
   const keb = { Umum: 0, Disabilitas: 0, "Cum Laude": 0, Papua: 0 };
   for (const f of F) {
     byInst[f.instansi] = (byInst[f.instansi] || 0) + (f.kuota_total || 0);
@@ -632,7 +632,7 @@ function initStatistik() {
     const g = f.gaji_max;
     if (g === null || g === undefined) gajiBuckets["Tidak tercantum"] += 1;
     else if (g < 5e6) gajiBuckets["< 5 jt"] += 1; else if (g < 8e6) gajiBuckets["5–8 jt"] += 1; else if (g <= 11e6) gajiBuckets["8–11 jt"] += 1; else gajiBuckets["> 11 jt"] += 1;
-    const a = skbAda(f); if (a === true) skbAda += 1; else if (a === false) skbTidak += 1; else skbUnknown += 1;
+    const a = skbAda(f); if (a === true) nAda += 1; else if (a === false) nTidak += 1; else nUnknown += 1;
     keb.Umum += f.kuota_umum || 0; keb.Disabilitas += f.kuota_disabilitas || 0; keb["Cum Laude"] += f.kuota_cumlaude || 0; keb.Papua += f.kuota_papua || 0;
   }
   $("charts").innerHTML =
@@ -640,7 +640,7 @@ function initStatistik() {
     barChart("Jumlah Formasi per Jenjang", Object.entries(byJen).sort((a, b) => b[1] - a[1]), fmtNum) +
     barChart("Kuota per Jenis Kebutuhan", Object.entries(keb), fmtNum) +
     barChart("Sebaran Gaji Maksimum", Object.entries(gajiBuckets), fmtNum) +
-    barChart("SKB Tambahan", [["Ada SKB Tambahan", skbAda], ["Hanya SKB CAT", skbTidak], ["Tidak tercantum", skbUnknown]], fmtNum);
+    barChart("SKB Tambahan", [["Ada SKB Tambahan", nAda], ["Hanya SKB CAT", nTidak], ["Tidak tercantum", nUnknown]], fmtNum);
 }
 
 /* ---------------- Halaman Instansi & Jadwal ---------------- */
