@@ -462,3 +462,9 @@ a.btn, a.btn-ghost, .btn, .btn-ghost, .hero-btn, .hero-btn-ghost, .topnav-link, 
 .jadwal-item p { margin: 4px 0; line-height: 1.6; }
 
 .chip-tes { background: var(--surface-2); border: 1px solid var(--border); font-size: .72rem; margin: 1px 2px 1px 0; }
+
+/* Navigasi stabil: tidak bergeser saat diklik/di-hover */
+.topnav { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding: 2px; align-items: center; -webkit-overflow-scrolling: touch; }
+.topnav::-webkit-scrollbar { display: none; }
+.topnav-link { flex: 0 0 auto; }
+.topnav-link:hover { transform: none; }
