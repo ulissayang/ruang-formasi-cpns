@@ -1,0 +1,90 @@
+{
+  "formasi": [
+    {
+      "id": "bps-pranata-komputer-ahli-pertama",
+      "instansi": "BPS",
+      "instansi_nama": "Badan Pusat Statistik",
+      "jabatan": "Pranata Komputer Ahli Pertama",
+      "jenjang": [
+        "D-IV",
+        "S-1"
+      ],
+      "kualifikasi_pendidikan": "D-IV Ilmu Komputer/ D-IV Teknik Komputer/ D-IV Statistika/ D-IV Teknik Geodesi/ D-IV Matematika/ D-IV Desain Komunikasi Visual/ D-IV Teknik Elektro/ D-IV Manajemen Informatika/ D-IV Teknologi Informasi/ D-IV Pendidikan Komputer/ D-IV Pendidikan Teknologi Informasi/ D-IV Pendidikan Teknik Informatika/ D-IV Sistem Informasi/ D-IV Manajemen Informasi/ D-IV Teknik Geomatika/ D-IV Informatika/ D-IV Sains Data Terapan/ D-IV Teknik Informatika/ S-1 Matematika Komputer/ S-1 Sistem Informasi/ S-1 Teknik Geodesi/ S-1 Matematika/ S-1 Teknik Informatika/ S-1 Teknik Komputer/ S-1 Teknik Geomatika/ S-1 Pendidikan Teknik Informatika/ S-1 Pendidikan Komputer/ S-1 Pendidikan Teknologi Informasi/ S-1 Desain Komunikasi Visual/ S-1 Ilmu Komputer/ S-1 Manajemen Informatika/ S-1 Statistika/ S-1 Teknologi Informasi/ S-1 Teknik Elektro/ S-1 Informatika/ S-1 Manajemen Informasi/ S-1 Teknologi Informasi dan Komunikasi/ S-1 Sains Data/ D-IV Teknik Sipil/ S-1 Teknik Sipil",
+      "kuota_total": 283,
+      "kuota_umum": 243,
+      "kuota_disabilitas": 34,
+      "kuota_cumlaude": 0,
+      "kuota_papua": 6,
+      "penempatan": "35 unit kerja penempatan; terbesar: BPS Pusat (20), Provinsi Jawa Timur (19), Provinsi Jawa Tengah (18), Provinsi Sumatera Utara (17), Provinsi Jawa Barat (14), Provinsi Aceh (12); dan 29 unit kerja lainnya (rincian per unit di Lampiran 1 pengumuman)",
+      "gaji_min": 6791100,
+      "gaji_max": 9414528,
+      "syarat": {
+        "usia_min": 18,
+        "usia_max": 35,
+        "ipk_min": null,
+        "rapor_min": null,
+        "toefl": null,
+        "tinggi_min": null,
+        "tato_tindik": null,
+        "buta_warna": null,
+        "akreditasi": null,
+        "pengalaman_sertifikat": null,
+        "ikatan_kerja": null,
+        "jadwal_pendaftaran": null,
+        "tahapan_seleksi": null,
+        "skb_tambahan": null,
+        "syarat_disabilitas": "Penyandang disabilitas adalah pelamar yang menyandang disabilitas dengan kriteria mampu melaksanakan kegiatan sehari-hari dalam menjalankan aktivitas sesuai jabatan yang akan dilamar; wajib melampirkan dokumen/surat keterangan resmi dari dokter rumah sakit pemerintah/Puskesmas yang menerangkan jenis dan derajat kedisabilitasannya; dan membuat dan menyampaikan video singkat yang menunjukkan: (1) kegiatan pelamar dalam menjalankan aktivitas sesuai jabatan yang akan dilamar; (2) kondisi fisik pelamar sebagai media untuk panitia dalam melakukan verifikasi dengan mengetahui jenis disabilitas pelamar secara visual; (3) kemampuan berkomunikasi dengan baik; dan (4) mengoperasikan komputer (contoh video: http://s.bps.go.id/disabilitasbps2026)"
+      },
+      "sumber": {
+        "file_pdf": "bps-pengumuman-B-2-02000-KP.100-2026.pdf",
+        "nomor_pengumuman": "B-2/02000/KP.100/2026",
+        "tanggal": "2026-11-29",
+        "label": "PDF resmi instansi"
+      },
+      "catatan": "Pengumuman yang diperoleh baru salinan sebagian (hal. 1, 2, 5 dari dokumen lengkap); 12 field syarat masih null menunggu PDF lengkap — lihat LAPORAN-BPS.md."
+    },
+    {
+      "id": "bps-statistisi-ahli-pertama",
+      "instansi": "BPS",
+      "instansi_nama": "Badan Pusat Statistik",
+      "jabatan": "Statistisi Ahli Pertama",
+      "jenjang": [
+        "D-IV",
+        "S-1"
+      ],
+      "kualifikasi_pendidikan": "D-IV Manajemen/ D-IV Teknik Industri/ D-IV Teknik Lingkungan/ D-IV Ilmu Komunikasi/ D-IV Ekonomi/ D-IV Statistika/ D-IV Teknik Pertambangan/ D-IV Matematika/ D-IV Pertanian/ D-IV Pendidikan Matematika/ D-IV Ilmu Sosial/ D-IV Sains Data Terapan/ S-1 Matematika/ S-1 Ekonomi/ S-1 Manajemen/ S-1 Pertanian/ S-1 Ilmu Sosial/ S-1 Teknik Lingkungan/ S-1 Teknik Pertambangan/ S-1 Teknik Industri/ S-1 Pendidikan Matematika/ S-1 Statistika/ S-1 Ilmu Komunikasi/ S-1 Sains Data/ D-IV Teknik Sipil/ S-1 Teknik Sipil",
+      "kuota_total": 7002,
+      "kuota_umum": 6367,
+      "kuota_disabilitas": 114,
+      "kuota_cumlaude": 0,
+      "kuota_papua": 521,
+      "penempatan": "35 unit kerja penempatan; terbesar: Provinsi Jawa Timur (766), Provinsi Jawa Barat (721), Provinsi Jawa Tengah (662), Provinsi Papua (571), Provinsi Sumatera Utara (501), Provinsi Nusa Tenggara Timur (315); dan 29 unit kerja lainnya (rincian per unit di Lampiran 1 pengumuman)",
+      "gaji_min": 6791100,
+      "gaji_max": 9414528,
+      "syarat": {
+        "usia_min": 18,
+        "usia_max": 35,
+        "ipk_min": null,
+        "rapor_min": null,
+        "toefl": null,
+        "tinggi_min": null,
+        "tato_tindik": null,
+        "buta_warna": null,
+        "akreditasi": null,
+        "pengalaman_sertifikat": null,
+        "ikatan_kerja": null,
+        "jadwal_pendaftaran": null,
+        "tahapan_seleksi": null,
+        "skb_tambahan": null,
+        "syarat_disabilitas": "Penyandang disabilitas adalah pelamar yang menyandang disabilitas dengan kriteria mampu melaksanakan kegiatan sehari-hari dalam menjalankan aktivitas sesuai jabatan yang akan dilamar; wajib melampirkan dokumen/surat keterangan resmi dari dokter rumah sakit pemerintah/Puskesmas yang menerangkan jenis dan derajat kedisabilitasannya; dan membuat dan menyampaikan video singkat yang menunjukkan: (1) kegiatan pelamar dalam menjalankan aktivitas sesuai jabatan yang akan dilamar; (2) kondisi fisik pelamar sebagai media untuk panitia dalam melakukan verifikasi dengan mengetahui jenis disabilitas pelamar secara visual; (3) kemampuan berkomunikasi dengan baik; dan (4) mengoperasikan komputer (contoh video: http://s.bps.go.id/disabilitasbps2026)"
+      },
+      "sumber": {
+        "file_pdf": "bps-pengumuman-B-2-02000-KP.100-2026.pdf",
+        "nomor_pengumuman": "B-2/02000/KP.100/2026",
+        "tanggal": "2026-11-29",
+        "label": "PDF resmi instansi"
+      },
+      "catatan": "Pengumuman yang diperoleh baru salinan sebagian (hal. 1, 2, 5 dari dokumen lengkap); 12 field syarat masih null menunggu PDF lengkap — lihat LAPORAN-BPS.md."
+    }
+  ]
+}

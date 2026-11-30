@@ -1,0 +1,628 @@
+{
+  "formasi": [
+    {
+      "id": "bkkbn-analis-pengembangan-kompetensi-asn-ahli-pertama",
+      "instansi": "BKKBN",
+      "instansi_nama": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional",
+      "jabatan": "Analis Pengembangan Kompetensi ASN Ahli Pertama",
+      "jenjang": [
+        "S-1"
+      ],
+      "kualifikasi_pendidikan": "S-1 Pendidikan Ilmu Sosial/ S-1 Manajemen/ S-1 Psikologi",
+      "kuota_total": 3,
+      "kuota_umum": 1,
+      "kuota_disabilitas": 2,
+      "kuota_cumlaude": 0,
+      "kuota_papua": 0,
+      "penempatan": "1 unit kerja penempatan; terbesar: Pusat Pengembangan Sumber Daya Manusia Kependudukan, Pembangunan Keluarga, dan Keluarga Berencana (3) (rincian per unit di lampiran pengumuman)",
+      "gaji_min": 2785700,
+      "gaji_max": 9024528,
+      "syarat": {
+        "usia_min": 18,
+        "usia_max": 35,
+        "ipk_min": null,
+        "rapor_min": null,
+        "toefl": null,
+        "tinggi_min": null,
+        "tato_tindik": null,
+        "buta_warna": null,
+        "akreditasi": null,
+        "pengalaman_sertifikat": null,
+        "ikatan_kerja": null,
+        "jadwal_pendaftaran": null,
+        "tahapan_seleksi": null,
+        "skb_tambahan": null,
+        "syarat_disabilitas": null
+      },
+      "sumber": {
+        "file_pdf": "bkkbn-pengumuman-7608-KP.02.02-B4-2026.pdf",
+        "nomor_pengumuman": "7608/KP.02.02/B4/2026",
+        "tanggal": "2026-11-28",
+        "label": "PDF resmi instansi"
+      }
+    },
+    {
+      "id": "bkkbn-arsiparis-ahli-pertama",
+      "instansi": "BKKBN",
+      "instansi_nama": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional",
+      "jabatan": "Arsiparis Ahli Pertama",
+      "jenjang": [
+        "D-IV",
+        "S-1"
+      ],
+      "kualifikasi_pendidikan": "D-IV Pengelolaan Arsip dan Rekaman Informasi/ D-IV Manajemen Rekod dan Arsip/ D-IV Kearsipan/ D-IV Perpustakaan Digital/ D-IV Kearsipan Digital/ S-1 Ilmu Perpustakaan/ S-1 Ilmu Informasi dan Perpustakaan/ S-1 Kearsipan/ S-1 Ilmu Perpustakaan dan Informasi Islam/ S-1 Perpustakaan dan Sains Informasi",
+      "kuota_total": 2,
+      "kuota_umum": 2,
+      "kuota_disabilitas": 0,
+      "kuota_cumlaude": 0,
+      "kuota_papua": 0,
+      "penempatan": "2 unit kerja penempatan; terbesar: Perwakilan BKKBN Provinsi Sulawesi Tenggara (1), Perwakilan BKKBN Provinsi Nusa Tenggara Timur (1) (rincian per unit di lampiran pengumuman)",
+      "gaji_min": 2785700,
+      "gaji_max": 9024448,
+      "syarat": {
+        "usia_min": 18,
+        "usia_max": 35,
+        "ipk_min": null,
+        "rapor_min": null,
+        "toefl": null,
+        "tinggi_min": null,
+        "tato_tindik": null,
+        "buta_warna": null,
+        "akreditasi": null,
+        "pengalaman_sertifikat": null,
+        "ikatan_kerja": null,
+        "jadwal_pendaftaran": null,
+        "tahapan_seleksi": null,
+        "skb_tambahan": null,
+        "syarat_disabilitas": null
+      },
+      "sumber": {
+        "file_pdf": "bkkbn-pengumuman-7608-KP.02.02-B4-2026.pdf",
+        "nomor_pengumuman": "7608/KP.02.02/B4/2026",
+        "tanggal": "2026-11-28",
+        "label": "PDF resmi instansi"
+      }
+    },
+    {
+      "id": "bkkbn-arsiparis-terampil",
+      "instansi": "BKKBN",
+      "instansi_nama": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional",
+      "jabatan": "Arsiparis Terampil",
+      "jenjang": [
+        "D-III"
+      ],
+      "kualifikasi_pendidikan": "D-III Teknisi Perpustakaan/ D-III Sekretaris/ D-III Kesekretariatan/ D-III Perpustakaan/ D-III Kearsipan",
+      "kuota_total": 6,
+      "kuota_umum": 6,
+      "kuota_disabilitas": 0,
+      "kuota_cumlaude": 0,
+      "kuota_papua": 0,
+      "penempatan": "6 unit kerja penempatan; terbesar: Perwakilan BKKBN Provinsi Sumatera Utara (1), Perwakilan BKKBN Provinsi Sulawesi Utara (1), Perwakilan BKKBN Provinsi Gorontalo (1), Perwakilan BKKBN Provinsi Kepulauan Bangka Belitung (1), Perwakilan BKKBN Provinsi Sulawesi Tenggara (1), Deputi Bidang Penggerakan dan Peran Serta Masyarakat (1) (rincian per unit di lampiran pengumuman)",
+      "gaji_min": 2485900,
+      "gaji_max": 7553926,
+      "syarat": {
+        "usia_min": 18,
+        "usia_max": 35,
+        "ipk_min": null,
+        "rapor_min": null,
+        "toefl": null,
+        "tinggi_min": null,
+        "tato_tindik": null,
+        "buta_warna": null,
+        "akreditasi": null,
+        "pengalaman_sertifikat": null,
+        "ikatan_kerja": null,
+        "jadwal_pendaftaran": null,
+        "tahapan_seleksi": null,
+        "skb_tambahan": null,
+        "syarat_disabilitas": null
+      },
+      "sumber": {
+        "file_pdf": "bkkbn-pengumuman-7608-KP.02.02-B4-2026.pdf",
+        "nomor_pengumuman": "7608/KP.02.02/B4/2026",
+        "tanggal": "2026-11-28",
+        "label": "PDF resmi instansi"
+      }
+    },
+    {
+      "id": "bkkbn-auditor-ahli-pertama",
+      "instansi": "BKKBN",
+      "instansi_nama": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional",
+      "jabatan": "Auditor Ahli Pertama",
+      "jenjang": [
+        "D-IV",
+        "S-1"
+      ],
+      "kualifikasi_pendidikan": "D-IV Akuntansi/ S-1 Sistem Informasi/ S-1 Teknik Informatika/ S-1 Akuntansi/ D-IV Akuntansi Sektor Publik",
+      "kuota_total": 3,
+      "kuota_umum": 2,
+      "kuota_disabilitas": 0,
+      "kuota_cumlaude": 1,
+      "kuota_papua": 0,
+      "penempatan": "1 unit kerja penempatan; terbesar: Inspektorat Utama (3) (rincian per unit di lampiran pengumuman)",
+      "gaji_min": 2785700,
+      "gaji_max": 9024448,
+      "syarat": {
+        "usia_min": 18,
+        "usia_max": 35,
+        "ipk_min": null,
+        "rapor_min": null,
+        "toefl": null,
+        "tinggi_min": null,
+        "tato_tindik": null,
+        "buta_warna": null,
+        "akreditasi": null,
+        "pengalaman_sertifikat": null,
+        "ikatan_kerja": null,
+        "jadwal_pendaftaran": null,
+        "tahapan_seleksi": null,
+        "skb_tambahan": null,
+        "syarat_disabilitas": null
+      },
+      "sumber": {
+        "file_pdf": "bkkbn-pengumuman-7608-KP.02.02-B4-2026.pdf",
+        "nomor_pengumuman": "7608/KP.02.02/B4/2026",
+        "tanggal": "2026-11-28",
+        "label": "PDF resmi instansi"
+      }
+    },
+    {
+      "id": "bkkbn-penata-kelola-pemerintahan",
+      "instansi": "BKKBN",
+      "instansi_nama": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional",
+      "jabatan": "Penata Kelola Pemerintahan",
+      "jenjang": [
+        "D-IV",
+        "S-1"
+      ],
+      "kualifikasi_pendidikan": "D-IV Ilmu Pemerintahan/ S-1 Ilmu Pemerintahan",
+      "kuota_total": 32,
+      "kuota_umum": 23,
+      "kuota_disabilitas": 9,
+      "kuota_cumlaude": 0,
+      "kuota_papua": 0,
+      "penempatan": "23 unit kerja penempatan; terbesar: Perwakilan BKKBN Provinsi Aceh (3), Perwakilan BKKBN Provinsi Jawa Timur (2), Perwakilan BKKBN Provinsi Bengkulu (2), Perwakilan BKKBN Provinsi Nusa Tenggara Barat (2), Perwakilan BKKBN Provinsi Gorontalo (2), Perwakilan BKKBN Provinsi Sumatera Selatan (2); dan 17 unit kerja lainnya (rincian per unit di lampiran pengumuman)",
+      "gaji_min": 2785700,
+      "gaji_max": 8345248,
+      "syarat": {
+        "usia_min": 18,
+        "usia_max": 35,
+        "ipk_min": null,
+        "rapor_min": null,
+        "toefl": null,
+        "tinggi_min": null,
+        "tato_tindik": null,
+        "buta_warna": null,
+        "akreditasi": null,
+        "pengalaman_sertifikat": null,
+        "ikatan_kerja": null,
+        "jadwal_pendaftaran": null,
+        "tahapan_seleksi": null,
+        "skb_tambahan": null,
+        "syarat_disabilitas": null
+      },
+      "sumber": {
+        "file_pdf": "bkkbn-pengumuman-7608-KP.02.02-B4-2026.pdf",
+        "nomor_pengumuman": "7608/KP.02.02/B4/2026",
+        "tanggal": "2026-11-28",
+        "label": "PDF resmi instansi"
+      }
+    },
+    {
+      "id": "bkkbn-penata-kelola-sistem-dan-teknologi-informasi",
+      "instansi": "BKKBN",
+      "instansi_nama": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional",
+      "jabatan": "Penata Kelola Sistem dan Teknologi Informasi",
+      "jenjang": [
+        "D-IV",
+        "S-1"
+      ],
+      "kualifikasi_pendidikan": "D-IV Teknologi Rekayasa Komputer/ S-1 Sistem dan Teknologi Informasi/ S-1 Sistem Informasi/ S-1 Ilmu Informatika/ S-1 Teknik Informatika/ S-1 Teknik Komputer/ S-1 Rekayasa Sistem Komputer/ S-1 Rekayasa Komputer/ S-1 Ilmu Komputer/ S-1 Teknologi Informasi",
+      "kuota_total": 24,
+      "kuota_umum": 22,
+      "kuota_disabilitas": 2,
+      "kuota_cumlaude": 0,
+      "kuota_papua": 0,
+      "penempatan": "22 unit kerja penempatan; terbesar: Perwakilan BKKBN Provinsi Jawa Timur (2), Perwakilan BKKBN Provinsi Aceh (2), Perwakilan BKKBN Provinsi Gorontalo (1), Perwakilan BKKBN Provinsi Kepulauan Riau (1), Perwakilan BKKBN Provinsi Maluku Utara (1), Perwakilan BKKBN Provinsi Kepulauan Bangka Belitung (1); dan 16 unit kerja lainnya (rincian per unit di lampiran pengumuman)",
+      "gaji_min": 2785700,
+      "gaji_max": 8345248,
+      "syarat": {
+        "usia_min": 18,
+        "usia_max": 35,
+        "ipk_min": null,
+        "rapor_min": null,
+        "toefl": null,
+        "tinggi_min": null,
+        "tato_tindik": null,
+        "buta_warna": null,
+        "akreditasi": null,
+        "pengalaman_sertifikat": null,
+        "ikatan_kerja": null,
+        "jadwal_pendaftaran": null,
+        "tahapan_seleksi": null,
+        "skb_tambahan": null,
+        "syarat_disabilitas": null
+      },
+      "sumber": {
+        "file_pdf": "bkkbn-pengumuman-7608-KP.02.02-B4-2026.pdf",
+        "nomor_pengumuman": "7608/KP.02.02/B4/2026",
+        "tanggal": "2026-11-28",
+        "label": "PDF resmi instansi"
+      }
+    },
+    {
+      "id": "bkkbn-penata-kependudukan-dan-keluarga-berencana-ahli-pertama",
+      "instansi": "BKKBN",
+      "instansi_nama": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional",
+      "jabatan": "Penata Kependudukan dan Keluarga Berencana Ahli Pertama",
+      "jenjang": [
+        "D-IV",
+        "S-1"
+      ],
+      "kualifikasi_pendidikan": "D-IV Manajemen/ D-IV Psikologi/ D-IV Ilmu Hukum/ D-IV Ilmu Pemerintahan/ D-IV Hukum/ D-IV Ekonomi/ D-IV Ekonomi Pembangunan/ D-IV Ilmu Politik/ D-IV Pendidikan Luar Biasa/ D-IV Keperawatan/ S-1 Ilmu Kedokteran/ D-IV Sosiologi/ D-IV Pendidikan Ekonomi/ S-1 Psikologi Perkembangan/ S-1 Psikologi Paud/ S-1 Ilmu Statistik/ S-1 Ilmu Manajemen/ S-1 Ilmu Psikologi/ S-1 Kesehatan Masyarakat (PROMOSI KESEHATAN)/ S-1 Sosial Ilmu Pemerintahan/ S-1 Kefarmasian/ S-1 Ilmu Komunikasi Bidang Ilmu Humas/ S-1 Kedokteran/ S-1 Ilmu Ekonomi/ S-1 Ilmu Ekonomi Pembangunan/ S-1 Ekonomi Manajemen/ S-1 Kesejahteraan Sosial/ S-1 Mipa Geografi/ S-1 Pendidikan Kurikulum dan Teknologi Pendidikan/ S-1 Pendidikan Pengembangan Kurikulum dan Teknologi Pendidikan/ S-1 Pengembangan Kurikulum dan Teknologi Pendidikan/ S-1 Institut Ilmu Pemerintahan/ S-1 Ekonomi/ S-1 Pendidikan Luar Sekolah/ S-1 Ilmu Keluarga/ S-1 Psikologi (SPESIALISASI ANAK-REMAJA-KELUARGA)/ S-1 Manajemen/ S-1 Pembangunan Sosial/ S-1 Pendidikan Luar Biasa/ S-1 Kebijakan Pendidikan/ S-1 Komunikasi Pembangunan/ S-1 Farmasi/ S-1 Keperawatan/ S-1 Ilmu Keperawatan/ S-1 Teknologi Pangan dan Gizi/ S-1 Teknologi Pangan dan Hasil Pertanian/ S-1 Pertanian Teknologi Pangan/ S-1 Kependudukan/ S-1 Kependudukan Umum/ S-1 Pendidikan Sosiologi/ S-1 Teknologi Pendidikan/ S-1 Pendidikan Ekonomi/ S-1 Bidang Manajemen/ S-1 Ilmu Politik Sosial/ S-1 Jurnalistik Islam/ S-1 Hukum/ S-1 Administrasi Publisistik/Jurnalistik/ S-1 Psikologi/ S-1 Psikologi Anak dan Perkembangan/ S-1 Psikologi Pendidikan/ S-1 Kesehatan Masyarakat/ S-1 Kependudukan dan Statistik/ S-1 Pendidikan Kesehatan Masyarakat/ S-1 Sosiologi/ S-1 Ilmu Politik/ S-1 Kesejahteraan Sosial Umum/ S-1 Ilmu Komunikasi/ S-1 Jurnalistik/ S-1 Komunikasi Kesehatan Masyarakat/ S-1 Ilmu Hubungan Internasional/ S-1 Ekonomi Pembangunan/ S-1 Teknologi Pangan/ S-1 Ilmu dan Teknologi Pangan/ S-1 Ilmu Sosial dan Ilmu Politik/ S-1 Ilmu Komunikasi/Hubungan Masyarakat/ S-1 Hubungan Internasional/ S-1 Psikologi Anak/ S-1 Ilmu Sosiologi/ S-1 Ilmu Jurnalistik/ S-1 Ilmu Keluarga dan Konsumen/ S-1 Ilmu Komunikasi (PUBLIC RELATION)/ S-1 Jurnalistik Public Relation/ S-1 Ilmu Komunikasi Visual/ S-1 Penyuluh Kesehatan Masyarakat/ S-1 Ilmu Statistika/ S-1 Ilmu Komunikasi dan Humas/ S-1 Ilmu Teknologi Pangan/ S-1 Jurnalistik Konsentrasi Komunikasi Jurnalistik/ S-1 Ilmu Komunikasi Bidang Ilmu Jurnalistik/ S-1 Bioteknologi dan Teknologi Pangan/ S-1 Administrasi Publik/ S-1 Ilmu Hukum/ S-1 Ilmu Pemerintahan/ S-1 Pendidikan Teknologi Pendidikan",
+      "kuota_total": 8,
+      "kuota_umum": 8,
+      "kuota_disabilitas": 0,
+      "kuota_cumlaude": 0,
+      "kuota_papua": 0,
+      "penempatan": "8 unit kerja penempatan; terbesar: Perwakilan BKKBN Provinsi Sulawesi Tenggara (1), Deputi Bidang Penggerakan dan Peran Serta Masyarakat (1), Perwakilan BKKBN Provinsi Banten (1), Perwakilan BKKBN Provinsi Gorontalo (1), Perwakilan BKKBN Provinsi Riau (1), Perwakilan BKKBN Provinsi Sulawesi Utara (1); dan 2 unit kerja lainnya (rincian per unit di lampiran pengumuman)",
+      "gaji_min": 2785700,
+      "gaji_max": 9024448,
+      "syarat": {
+        "usia_min": 18,
+        "usia_max": 35,
+        "ipk_min": null,
+        "rapor_min": null,
+        "toefl": null,
+        "tinggi_min": null,
+        "tato_tindik": null,
+        "buta_warna": null,
+        "akreditasi": null,
+        "pengalaman_sertifikat": null,
+        "ikatan_kerja": null,
+        "jadwal_pendaftaran": null,
+        "tahapan_seleksi": null,
+        "skb_tambahan": null,
+        "syarat_disabilitas": null
+      },
+      "sumber": {
+        "file_pdf": "bkkbn-pengumuman-7608-KP.02.02-B4-2026.pdf",
+        "nomor_pengumuman": "7608/KP.02.02/B4/2026",
+        "tanggal": "2026-11-28",
+        "label": "PDF resmi instansi"
+      }
+    },
+    {
+      "id": "bkkbn-penelaah-teknis-kebijakan",
+      "instansi": "BKKBN",
+      "instansi_nama": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional",
+      "jabatan": "Penelaah Teknis Kebijakan",
+      "jenjang": [
+        "D-IV",
+        "S-1"
+      ],
+      "kualifikasi_pendidikan": "D-IV Kebijakan Publik/ D-IV Ilmu Pemerintahan/ S-1 Kebijakan Publik/ S-1 Manajemen/ S-1 Administrasi/ S-1 Ilmu Komunikasi/ S-1 Ilmu Pemerintahan",
+      "kuota_total": 12,
+      "kuota_umum": 10,
+      "kuota_disabilitas": 2,
+      "kuota_cumlaude": 0,
+      "kuota_papua": 0,
+      "penempatan": "10 unit kerja penempatan; terbesar: Deputi Bidang Penggerakan dan Peran Serta Masyarakat (2), Perwakilan BKKBN Provinsi Nusa Tenggara Barat (2), Perwakilan BKKBN Provinsi Maluku Utara (1), Perwakilan BKKBN Provinsi Riau (1), Perwakilan BKKBN Provinsi Jawa Barat (1), Perwakilan BKKBN Provinsi Jawa Tengah (1); dan 4 unit kerja lainnya (rincian per unit di lampiran pengumuman)",
+      "gaji_min": 2785700,
+      "gaji_max": 8345328,
+      "syarat": {
+        "usia_min": 18,
+        "usia_max": 35,
+        "ipk_min": null,
+        "rapor_min": null,
+        "toefl": null,
+        "tinggi_min": null,
+        "tato_tindik": null,
+        "buta_warna": null,
+        "akreditasi": null,
+        "pengalaman_sertifikat": null,
+        "ikatan_kerja": null,
+        "jadwal_pendaftaran": null,
+        "tahapan_seleksi": null,
+        "skb_tambahan": null,
+        "syarat_disabilitas": null
+      },
+      "sumber": {
+        "file_pdf": "bkkbn-pengumuman-7608-KP.02.02-B4-2026.pdf",
+        "nomor_pengumuman": "7608/KP.02.02/B4/2026",
+        "tanggal": "2026-11-28",
+        "label": "PDF resmi instansi"
+      }
+    },
+    {
+      "id": "bkkbn-penyuluh-keluarga-berencana-ahli-pertama",
+      "instansi": "BKKBN",
+      "instansi_nama": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional",
+      "jabatan": "Penyuluh Keluarga Berencana Ahli Pertama",
+      "jenjang": [
+        "D-IV",
+        "S-1"
+      ],
+      "kualifikasi_pendidikan": "D-IV Ilmu Ekonomi/ D-IV Ilmu Akuntansi/ D-IV Kebijakan Publik/ D-IV Ilmu Hukum/ D-IV Ilmu Pemerintahan/ D-IV Ilmu Agama/ D-IV Ilmu Komunikasi/ D-IV Sosiatri/ D-IV Ilmu Manajemen/ D-IV Ekonomi Pembangunan/ D-IV Ilmu Ekonomi Manajemen/ D-IV Kesehatan Lingkungan/ D-IV Ilmu Manajemen Pemasaran/ D-IV Manajemen Bisnis/ D-IV Ilmu Kesehatan/ D-IV Antropologi/ D-IV Gizi Masyarakat/ D-IV Ilmu Gizi/ D-IV Desain Komunikasi Visual/ D-IV Teknologi Informasi/ D-IV Komunikasi Massa/ D-IV Statistika Terapan/ D-IV Manajemen Media dan Komunikasi/ D-IV Komunikasi Pembangunan/ D-IV Pertanian/ S-1 Ilmu Kedokteran/ D-IV Sosiologi/ D-IV Studi Pembangunan/ D-IV Administrasi Bisnis/ D-IV Ilmu Keperawatan/ D-IV Ilmu Perencanaan Wilayah dan Kota/ D-IV Kependudukan/ D-IV Manajemen Komunikasi/ D-IV Sosiologi Pedesaan/ D-IV Ilmu Administrasi Publik/ D-IV Multimedia/ D-IV Ilmu Kesehatan Masyarakat/ D-IV Ilmu Kesejahteraan Sosial/ D-IV Bimbingan dan Konseling/ D-IV Ilmu Geografi/ D-IV Ilmu Biologi/ D-IV Psikologi Umum/ D-IV Perencanaan Wilayah/ D-IV Agama/ D-IV Pembangunan Sosial/ D-IV Antropologi Sosial/ D-IV Ilmu Komputer dan Informatika/ D-IV Ilmu Sains Politik/ D-IV Ilmu Design Terapan/ D-IV Ilmu Pembangunan/ D-IV Demografi dan Pencatatan Sipil/ D-IV Ilmu Kebidanan/ D-IV Ilmu Administrasi Negara/ D-IV Komunikasi Penyiaran Islam/ S-1 Pendidikan Agama/ S-1 Manajemen Pemasaran/ S-1 Kebijakan Publik/ S-1 Ilmu Kebidanan/ S-1 Ilmu Ekonomi Manajemen/ S-1 Ilmu Geografi/ S-1 Ilmu Akuntansi/ S-1 Ilmu Agama/ S-1 Ilmu Manajemen/ S-1 Ilmu Biologi/ S-1 Ilmu Kesehatan Lingkungan/ S-1 Sosiologi Pedesaan/ S-1 Perencanaan Wilayah/ S-1 Kedokteran/ S-1 Ilmu Kesehatan/ S-1 Ilmu Ekonomi/ S-1 Manajemen Bisnis/ S-1 Manajemen Komunikasi/ S-1 Ekonomi Sumber Daya/ S-1 Ilmu Keluarga/ S-1 Pembangunan Sosial/ S-1 Pendidikan Lingkungan/ S-1 Pendidikan Non Formal/ S-1 Manajemen Media dan Komunikasi/ S-1 Komunikasi Pembangunan/ S-1 Ilmu Perencanaan Wilayah dan Pedesaan/ S-1 Ilmu Multimedia/ S-1 Ilmu Kependudukan/ S-1 Ilmu Desain/ S-1 Ilmu Keperawatan/ S-1 Ilmu Gizi/ S-1 Pertanian/ S-1 Ilmu Gizi Masyarakat/ S-1 Pendidikan Anak Usia Dini/ S-1 Pendidikan Masyarakat/ S-1 Desain Komunikasi Visual/ S-1 Ilmu Design Terapan/ S-1 Ilmu Pembangunan/ S-1 Antropologi Sosial/ S-1 Ilmu Administrasi Niaga/ S-1 Ilmu Administrasi Publik/ S-1 Ilmu Administrasi Negara/ S-1 Ilmu Kesehatan Masyarakat/ S-1 Ilmu Sosiatri/ S-1 Sosiologi/ S-1 Ilmu Politik/ S-1 Statistika Terapan/ S-1 Ilmu Komunikasi/ S-1 Komunikasi Humas/ S-1 Komunikasi Massa/ S-1 Administrasi Bisnis/ S-1 Ilmu Kesejahteraan Sosial/ S-1 Ekonomi Pembangunan/ S-1 Teknologi Informasi/ S-1 Komunikasi Penyiaran Islam/ S-1 Studi Pembangunan/ S-1 Demografi/ S-1 Ilmu Komputer (INFORMATIKA)/ S-1 Ilmu Perencanaan Wilayah dan Kota/ S-1 Psikologi Umum/ S-1 Ilmu Hukum/ S-1 Ilmu Pemerintahan/ D-IV Administrasi Niaga/ S-1 Ilmu Pendidikan Bimbingan Konseling/ D-IV Pendidikan Guru Anak Usia Dini/ S-1 Ilmu Antropologi/ D-IV Ekonomi Sumber Daya/ D-IV Ilmu Desain/ D-IV Ilmu Keluarga/ D-IV Ilmu Pendidikan Lingkungan/ D-IV Ilmu Pendidikan Masyarakat/ D-IV Ilmu Pendidikan Non Formal/ D-IV Ilmu Perencanaan Wilayah dan Pedesaan/ D-IV Komunikasi Hubungan Masyarakat",
+      "kuota_total": 438,
+      "kuota_umum": 381,
+      "kuota_disabilitas": 0,
+      "kuota_cumlaude": 51,
+      "kuota_papua": 6,
+      "penempatan": "21 unit kerja penempatan; terbesar: Perwakilan BKKBN Provinsi Jawa Timur (38), Perwakilan BKKBN Provinsi Jawa Tengah (38), Perwakilan BKKBN Provinsi Riau (37), Perwakilan BKKBN Provinsi Sulawesi Utara (35), Perwakilan BKKBN Provinsi Kalimantan Tengah (33), Perwakilan BKKBN Provinsi Nusa Tenggara Timur (31); dan 15 unit kerja lainnya (rincian per unit di lampiran pengumuman)",
+      "gaji_min": 2785700,
+      "gaji_max": 9024448,
+      "syarat": {
+        "usia_min": 18,
+        "usia_max": 35,
+        "ipk_min": null,
+        "rapor_min": null,
+        "toefl": null,
+        "tinggi_min": null,
+        "tato_tindik": null,
+        "buta_warna": null,
+        "akreditasi": null,
+        "pengalaman_sertifikat": null,
+        "ikatan_kerja": null,
+        "jadwal_pendaftaran": null,
+        "tahapan_seleksi": null,
+        "skb_tambahan": null,
+        "syarat_disabilitas": null
+      },
+      "sumber": {
+        "file_pdf": "bkkbn-pengumuman-7608-KP.02.02-B4-2026.pdf",
+        "nomor_pengumuman": "7608/KP.02.02/B4/2026",
+        "tanggal": "2026-11-28",
+        "label": "PDF resmi instansi"
+      }
+    },
+    {
+      "id": "bkkbn-petugas-lapangan-keluarga-berencana-terampil",
+      "instansi": "BKKBN",
+      "instansi_nama": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional",
+      "jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
+      "jenjang": [
+        "D-III"
+      ],
+      "kualifikasi_pendidikan": "D-III Ilmu Kebidanan/ D-III Ilmu Administrasi Negara/ D-III Ilmu Ekonomi/ D-III Komunikasi Massa/ D-III Pendidikan Agama/ D-III Antropologi/ D-III Komunikasi Pembangunan/ D-III Perencanaan Wilayah dan Kota/ D-III Ilmu Administrasi Publik/ D-III Ilmu Manajemen/ D-III Kebijakan Publik/ D-III Sosiologi/ D-III Ilmu Kesejahteraan Sosial/ D-III Manajemen Komunikasi/ D-III Sosiologi Pedesaan/ D-III Komunikasi Humas/ D-III Pembangunan Sosial/ D-III Antropologi Sosial/ D-III Ilmu Sains Politik/ D-III Ilmu Kependudukan/ D-III Ekonomi Sumber Daya/ D-III Ilmu Perencanaan Wilayah/ D-III Ilmu Perencanaan Wilayah dan Pedesaan/ D-III Psikologi Umum/ D-III Ilmu Keluarga/ D-III Ilmu Pendidikan Bimbingan dan Konseling/ D-III Ilmu Pendidikan Non Formal/ D-III Ilmu Pendidikan Masyarakat/ D-III Ilmu Kedokteran/ D-III Ilmu Gizi Masyarakat/ D-III Ilmu Kesehatan/ D-III Ilmu Pendidikan Anak Usia Dini/ D-III Ilmu Design Terapan/ D-III Ilmu Pembangunan/ D-III Komunikasi Penyiaran Islam/ D-III Demografi/ D-III Ilmu Ekonomi Manajemen/ D-III Desain/ D-III Ilmu Akuntansi/ D-III Ilmu Kesehatan Lingkungan/ D-III Manajemen Media dan Komunikasi/ D-III Ekonomi Pembangunan/ D-III Manajemen Pemasaran/ D-III Manajemen Bisnis/ D-III Studi Pembangunan/ D-III Agama/ D-III Administrasi Bisnis/ D-III Ilmu Administrasi Niaga/ D-III Pertanian/ D-III Teknologi Informasi/ D-III Kesehatan Masyarakat/ D-III Desain Komunikasi Visual/ D-III Ilmu Komunikasi/ D-III Ilmu Sosiatri/ D-III Ilmu Pemerintahan/ D-III Biologi/ D-III Ilmu Gizi/ D-III Geografi/ D-III Statistika Terapan/ D-III Ilmu Pendidikan Lingkungan/ D-III Hukum/ D-III Komputer dan Informatika/ D-III Ilmu Keperawatan/ D-III Multimedia",
+      "kuota_total": 500,
+      "kuota_umum": 491,
+      "kuota_disabilitas": 5,
+      "kuota_cumlaude": 0,
+      "kuota_papua": 4,
+      "penempatan": "21 unit kerja penempatan; terbesar: Perwakilan BKKBN Provinsi Aceh (65), Perwakilan BKKBN Provinsi Jawa Tengah (60), Perwakilan BKKBN Provinsi Jawa Timur (59), Perwakilan BKKBN Provinsi Kalimantan Barat (46), Perwakilan BKKBN Provinsi Kalimantan Tengah (35), Perwakilan BKKBN Provinsi Sulawesi Utara (35); dan 15 unit kerja lainnya (rincian per unit di lampiran pengumuman)",
+      "gaji_min": 2485900,
+      "gaji_max": 7553926,
+      "syarat": {
+        "usia_min": 18,
+        "usia_max": 35,
+        "ipk_min": null,
+        "rapor_min": null,
+        "toefl": null,
+        "tinggi_min": null,
+        "tato_tindik": null,
+        "buta_warna": null,
+        "akreditasi": null,
+        "pengalaman_sertifikat": null,
+        "ikatan_kerja": null,
+        "jadwal_pendaftaran": null,
+        "tahapan_seleksi": null,
+        "skb_tambahan": null,
+        "syarat_disabilitas": null
+      },
+      "sumber": {
+        "file_pdf": "bkkbn-pengumuman-7608-KP.02.02-B4-2026.pdf",
+        "nomor_pengumuman": "7608/KP.02.02/B4/2026",
+        "tanggal": "2026-11-28",
+        "label": "PDF resmi instansi"
+      }
+    },
+    {
+      "id": "bkkbn-pranata-hubungan-masyarakat-ahli-pertama",
+      "instansi": "BKKBN",
+      "instansi_nama": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional",
+      "jabatan": "Pranata Hubungan Masyarakat Ahli Pertama",
+      "jenjang": [
+        "D-IV",
+        "S-1"
+      ],
+      "kualifikasi_pendidikan": "D-IV Desain Grafis/ D-IV Hubungan Masyarakat/ D-IV Desain Komunikasi Visual/ D-IV Manajemen Produksi Siaran/ D-IV Komunikasi Massa/ D-IV Manajemen Informasi Komunikasi/ D-IV Manajemen Produksi Berita/ D-IV Desain Media/ S-1 Manajemen Komunikasi/ S-1 Film/ S-1 Film dan Televisi/ S-1 Komunikasi Pembangunan/ S-1 Desain Komunikasi Visual/ S-1 Komunikasi dan Penyiaran Islam/ S-1 Ilmu Komunikasi/ S-1 Jurnalistik/ S-1 Komunikasi Massa/ S-1 Komunikasi Penyiaran Islam/ S-1 Komunikasi dan Pengembangan Kemasyarakatan/ S-1 Hubungan Masyarakat",
+      "kuota_total": 1,
+      "kuota_umum": 1,
+      "kuota_disabilitas": 0,
+      "kuota_cumlaude": 0,
+      "kuota_papua": 0,
+      "penempatan": "1 unit kerja penempatan; terbesar: Perwakilan BKKBN Provinsi Nusa Tenggara Timur (1) (rincian per unit di lampiran pengumuman)",
+      "gaji_min": 2785700,
+      "gaji_max": 9024448,
+      "syarat": {
+        "usia_min": 18,
+        "usia_max": 35,
+        "ipk_min": null,
+        "rapor_min": null,
+        "toefl": null,
+        "tinggi_min": null,
+        "tato_tindik": null,
+        "buta_warna": null,
+        "akreditasi": null,
+        "pengalaman_sertifikat": null,
+        "ikatan_kerja": null,
+        "jadwal_pendaftaran": null,
+        "tahapan_seleksi": null,
+        "skb_tambahan": null,
+        "syarat_disabilitas": null
+      },
+      "sumber": {
+        "file_pdf": "bkkbn-pengumuman-7608-KP.02.02-B4-2026.pdf",
+        "nomor_pengumuman": "7608/KP.02.02/B4/2026",
+        "tanggal": "2026-11-28",
+        "label": "PDF resmi instansi"
+      }
+    },
+    {
+      "id": "bkkbn-pranata-komputer-ahli-pertama",
+      "instansi": "BKKBN",
+      "instansi_nama": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional",
+      "jabatan": "Pranata Komputer Ahli Pertama",
+      "jenjang": [
+        "D-IV",
+        "S-1"
+      ],
+      "kualifikasi_pendidikan": "D-IV Teknik Komputer/ D-IV Teknologi Rekayasa Multimedia/ D-IV Sistem Informasi/ D-IV Keamanan Sistem Informasi/ D-IV Teknologi Rekayasa Komputer Grafis/ D-IV Teknologi Rekayasa Perangkat Lunak/ D-IV Penginderaan Jauh dan Sistem Informasi Geografis/ D-IV Kecerdasan Buatan dan Robotik/ D-IV Sistem Siber-fisik/ D-IV Teknologi Rekayasa Multimedia Grafis/ D-IV Teknik Informatika/ S-1 Sistem dan Teknologi Informasi/ S-1 Sistem Informasi/ S-1 Ilmu Informatika/ S-1 Rekayasa Perangkat Lunak/ S-1 Teknik Informatika/ S-1 Teknik Komputer/ S-1 Ilmu Komputasi/ S-1 Sains Komputasi/ S-1 Rekayasa Sistem Komputer/ S-1 Rekayasa Komputer/ D-IV Rekayasa Keamanan Siber/ S-1 Ilmu Komputer/ S-1 Teknologi Informasi",
+      "kuota_total": 1,
+      "kuota_umum": 1,
+      "kuota_disabilitas": 0,
+      "kuota_cumlaude": 0,
+      "kuota_papua": 0,
+      "penempatan": "1 unit kerja penempatan; terbesar: Perwakilan BKKBN Provinsi Banten (1) (rincian per unit di lampiran pengumuman)",
+      "gaji_min": 2785700,
+      "gaji_max": 9024448,
+      "syarat": {
+        "usia_min": 18,
+        "usia_max": 35,
+        "ipk_min": null,
+        "rapor_min": null,
+        "toefl": null,
+        "tinggi_min": null,
+        "tato_tindik": null,
+        "buta_warna": null,
+        "akreditasi": null,
+        "pengalaman_sertifikat": null,
+        "ikatan_kerja": null,
+        "jadwal_pendaftaran": null,
+        "tahapan_seleksi": null,
+        "skb_tambahan": null,
+        "syarat_disabilitas": null
+      },
+      "sumber": {
+        "file_pdf": "bkkbn-pengumuman-7608-KP.02.02-B4-2026.pdf",
+        "nomor_pengumuman": "7608/KP.02.02/B4/2026",
+        "tanggal": "2026-11-28",
+        "label": "PDF resmi instansi"
+      }
+    },
+    {
+      "id": "bkkbn-pranata-komputer-terampil",
+      "instansi": "BKKBN",
+      "instansi_nama": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional",
+      "jabatan": "Pranata Komputer Terampil",
+      "jenjang": [
+        "D-III"
+      ],
+      "kualifikasi_pendidikan": "D-III Rekayasa Perangkat Lunak Aplikasi/ D-III Teknologi Informasi/ D-III Sistem Informasi/ D-III Manajemen Informatika/ D-III Sistem Informasi Geografis/ D-III Teknik Informatika/ D-III Teknik Komputer/ D-III Teknologi Komputer Grafis",
+      "kuota_total": 6,
+      "kuota_umum": 6,
+      "kuota_disabilitas": 0,
+      "kuota_cumlaude": 0,
+      "kuota_papua": 0,
+      "penempatan": "6 unit kerja penempatan; terbesar: Perwakilan BKKBN Provinsi Sulawesi Selatan (1), Perwakilan BKKBN Provinsi Banten (1), Perwakilan BKKBN Provinsi Bengkulu (1), Perwakilan BKKBN Provinsi Sulawesi Barat (1), Perwakilan BKKBN Provinsi Sumatera Utara (1), Perwakilan BKKBN Provinsi Sulawesi Utara (1) (rincian per unit di lampiran pengumuman)",
+      "gaji_min": 2485900,
+      "gaji_max": 7553926,
+      "syarat": {
+        "usia_min": 18,
+        "usia_max": 35,
+        "ipk_min": null,
+        "rapor_min": null,
+        "toefl": null,
+        "tinggi_min": null,
+        "tato_tindik": null,
+        "buta_warna": null,
+        "akreditasi": null,
+        "pengalaman_sertifikat": null,
+        "ikatan_kerja": null,
+        "jadwal_pendaftaran": null,
+        "tahapan_seleksi": null,
+        "skb_tambahan": null,
+        "syarat_disabilitas": null
+      },
+      "sumber": {
+        "file_pdf": "bkkbn-pengumuman-7608-KP.02.02-B4-2026.pdf",
+        "nomor_pengumuman": "7608/KP.02.02/B4/2026",
+        "tanggal": "2026-11-28",
+        "label": "PDF resmi instansi"
+      }
+    },
+    {
+      "id": "bkkbn-pranata-sumber-daya-manusia-aparatur-terampil",
+      "instansi": "BKKBN",
+      "instansi_nama": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional",
+      "jabatan": "Pranata Sumber Daya Manusia Aparatur Terampil",
+      "jenjang": [
+        "D-III"
+      ],
+      "kualifikasi_pendidikan": "D-III Kesekretariatan/ D-III Manajemen/ D-III Administrasi Perkantoran/ D-III Manajemen Sumber Daya Manusia/ D-III Administrasi Negara/ D-III Administrasi Publik/ D-III Manajemen Administrasi/ D-III Manajemen Informatika/ D-III Manajemen Perkantoran/ D-III Manajemen Personalia",
+      "kuota_total": 5,
+      "kuota_umum": 5,
+      "kuota_disabilitas": 0,
+      "kuota_cumlaude": 0,
+      "kuota_papua": 0,
+      "penempatan": "5 unit kerja penempatan; terbesar: Perwakilan BKKBN Provinsi Jawa Timur (1), Perwakilan BKKBN Provinsi Nusa Tenggara Barat (1), Perwakilan BKKBN Provinsi Nusa Tenggara Timur (1), Perwakilan BKKBN Provinsi Sulawesi Tenggara (1), Perwakilan BKKBN Provinsi Jawa Tengah (1) (rincian per unit di lampiran pengumuman)",
+      "gaji_min": 2485900,
+      "gaji_max": 7553926,
+      "syarat": {
+        "usia_min": 18,
+        "usia_max": 35,
+        "ipk_min": null,
+        "rapor_min": null,
+        "toefl": null,
+        "tinggi_min": null,
+        "tato_tindik": null,
+        "buta_warna": null,
+        "akreditasi": null,
+        "pengalaman_sertifikat": null,
+        "ikatan_kerja": null,
+        "jadwal_pendaftaran": null,
+        "tahapan_seleksi": null,
+        "skb_tambahan": null,
+        "syarat_disabilitas": null
+      },
+      "sumber": {
+        "file_pdf": "bkkbn-pengumuman-7608-KP.02.02-B4-2026.pdf",
+        "nomor_pengumuman": "7608/KP.02.02/B4/2026",
+        "tanggal": "2026-11-28",
+        "label": "PDF resmi instansi"
+      }
+    },
+    {
+      "id": "bkkbn-widyaiswara-ahli-pertama",
+      "instansi": "BKKBN",
+      "instansi_nama": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional",
+      "jabatan": "Widyaiswara Ahli Pertama",
+      "jenjang": [
+        "S-2"
+      ],
+      "kualifikasi_pendidikan": "S-2 Kependudukan/ S-2 Ilmu Keluarga dan Konsumen/ S-2 Manajemen Pendidikan/ S-2 Kebijakan Pendidikan/ S-2 Kesejahteraan Sosial/ S-2 Ekonomi Kependudukan dan Ketenagakerjaan/ S-2 Teknologi Pendidikan/ S-2 Psikologi/ S-2 Pengembangan Kurikulum/ S-2 Psikologi Pendidikan/ S-2 Penelitian dan Evaluasi Pendidikan/ S-2 Kebijakan Publik/ S-2 Penjaminan Mutu Pendidikan",
+      "kuota_total": 8,
+      "kuota_umum": 7,
+      "kuota_disabilitas": 1,
+      "kuota_cumlaude": 0,
+      "kuota_papua": 0,
+      "penempatan": "7 unit kerja penempatan; terbesar: Pusat Pengembangan Sumber Daya Manusia Kependudukan, Pembangunan Keluarga, dan Keluarga Berencana (8) (rincian per unit di lampiran pengumuman)",
+      "gaji_min": 2903600,
+      "gaji_max": 9158934,
+      "syarat": {
+        "usia_min": 18,
+        "usia_max": 35,
+        "ipk_min": null,
+        "rapor_min": null,
+        "toefl": null,
+        "tinggi_min": null,
+        "tato_tindik": null,
+        "buta_warna": null,
+        "akreditasi": null,
+        "pengalaman_sertifikat": null,
+        "ikatan_kerja": null,
+        "jadwal_pendaftaran": null,
+        "tahapan_seleksi": null,
+        "skb_tambahan": null,
+        "syarat_disabilitas": null
+      },
+      "sumber": {
+        "file_pdf": "bkkbn-pengumuman-7608-KP.02.02-B4-2026.pdf",
+        "nomor_pengumuman": "7608/KP.02.02/B4/2026",
+        "tanggal": "2026-11-28",
+        "label": "PDF resmi instansi"
+      }
+    }
+  ]
+}
