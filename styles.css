@@ -407,3 +407,20 @@ body { animation: pageIn .45s ease both; }
 .topbar.wall .topnav-link { color: #f6f0dc; }
 .topbar.wall .topnav-link.is-active { color: #26301c; }
 .topbar.wall .btn-ghost { color: #f6f0dc; border-color: #d8c49a; background: rgba(0,0,0,.18); }
+
+/* Tokoh kecil mengambang di samping judul halaman (pengganti hero besar) */
+.page-hero { grid-template-columns: 1fr 104px; gap: 14px; align-items: center; }
+@media (min-width: 760px) { .page-hero { grid-template-columns: 1fr 168px; } }
+.page-hero-media {
+  border: none; box-shadow: none; background: transparent; overflow: visible;
+  width: 104px; justify-self: end; text-align: center;
+}
+@media (min-width: 760px) { .page-hero-media { width: 168px; } }
+.page-hero-media img {
+  width: 100%; height: auto; object-fit: contain; object-position: center; border-radius: 12px;
+  filter: drop-shadow(0 8px 14px rgba(0,0,0,.28));
+}
+.page-hero-media figcaption { padding: 6px 2px 0; font-size: .76rem; }
+
+/* Semua tombol/tautan tombol tanpa garis bawah */
+a.btn, a.btn-ghost, .btn, .btn-ghost, .hero-btn, .hero-btn-ghost, .topnav-link, .guide-off, .page-btn { text-decoration: none; }
