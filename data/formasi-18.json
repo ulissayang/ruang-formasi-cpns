@@ -28,9 +28,9 @@
         "toefl": null,
         "tinggi_min": "160 cm (laki-laki) / 155 cm (perempuan)",
         "tato_tindik": "Pria tidak boleh bertato/bertindik termasuk bekasnya, kecuali tato/tindik adat dengan surat keterangan ketua adat; wanita diperbolehkan 1 tindik per telinga",
-        "buta_warna": null,
+        "buta_warna": "Tidak boleh buta warna (total maupun parsial, bila mengganggu pelaksanaan pekerjaan)",
         "akreditasi": "Program studi terakreditasi pada saat kelulusan (formasi lulusan terbaik/cum laude: akreditasi A/unggul)",
-        "pengalaman_sertifikat": null,
+        "pengalaman_sertifikat": "Wajib memiliki Surat Tanda Registrasi (STR)/sertifikat profesi sesuai jabatan yang dilamar dan masih berlaku pada saat pelamaran",
         "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Indonesia",
         "jadwal_pendaftaran": "27 November–21 Desember 2026",
         "tahapan_seleksi": "Seleksi Administrasi → SKD (CAT BKN, bobot 40%) → SKB (bobot 60%)",
@@ -43,7 +43,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-analis-hukum-ahli-pertama",
@@ -85,7 +85,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-analis-kebijakan-ahli-pertama",
@@ -127,7 +127,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-analis-keimigrasian-ahli-pertama",
@@ -154,7 +154,7 @@
         "toefl": null,
         "tinggi_min": "160 cm (laki-laki) / 155 cm (perempuan)",
         "tato_tindik": "Pria tidak boleh bertato/bertindik termasuk bekasnya, kecuali tato/tindik adat dengan surat keterangan ketua adat; wanita diperbolehkan 1 tindik per telinga",
-        "buta_warna": "Tidak boleh buta warna (total maupun parsial, bila mengganggu pelaksanaan pekerjaan)",
+        "buta_warna": "Tidak boleh buta warna; tidak pernah mengalami patah tulang yang dapat mengganggu pelaksanaan tugas dan fungsi jabatan",
         "akreditasi": "Program studi terakreditasi pada saat kelulusan (formasi lulusan terbaik/cum laude: akreditasi A/unggul)",
         "pengalaman_sertifikat": null,
         "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Indonesia",
@@ -169,7 +169,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-analis-kerja-sama-ahli-pertama",
@@ -212,7 +212,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-analis-pengelolaan-keuangan-apbn-ahli-pertama",
@@ -255,7 +255,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-analis-pengembangan-kompetensi-asn-ahli-pertama",
@@ -297,7 +297,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-analis-sumber-daya-manusia-aparatur-ahli-pertama",
@@ -340,7 +340,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-apoteker-ahli-pertama",
@@ -382,7 +382,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-arsiparis-ahli-pertama",
@@ -425,7 +425,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-arsiparis-terampil",
@@ -467,7 +467,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-asesor-sumber-daya-manusia-aparatur-ahli-pertama",
@@ -509,7 +509,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-asisten-apoteker-terampil",
@@ -551,7 +551,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-asisten-pembimbing-kemasyarakatan-terampil",
@@ -578,7 +578,7 @@
         "toefl": null,
         "tinggi_min": "160 cm (laki-laki) / 155 cm (perempuan)",
         "tato_tindik": "Pria tidak boleh bertato/bertindik termasuk bekasnya, kecuali tato/tindik adat dengan surat keterangan ketua adat; wanita diperbolehkan 1 tindik per telinga",
-        "buta_warna": "Tidak boleh buta warna (total maupun parsial, bila mengganggu pelaksanaan pekerjaan)",
+        "buta_warna": "Tidak boleh buta warna; tidak pernah mengalami patah tulang yang dapat mengganggu pelaksanaan tugas dan fungsi jabatan",
         "akreditasi": "Program studi terakreditasi pada saat kelulusan (formasi lulusan terbaik/cum laude: akreditasi A/unggul)",
         "pengalaman_sertifikat": null,
         "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Indonesia",
@@ -593,7 +593,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026. Catatan: badan pengumuman menyebut jabatan ini 'Asisten Pembimbing Kemasyarakatan Pemula' pada syarat buta warna, sedangkan Lampiran mencantumkannya sebagai 'Terampil'; syarat buta warna diterapkan pada jabatan ini."
     },
     {
       "id": "kemenimipas-asisten-penata-anestesi-terampil",
@@ -635,7 +635,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-asisten-statistisi-terampil",
@@ -677,7 +677,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-auditor-ahli-pertama",
@@ -720,7 +720,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-auditor-terampil",
@@ -762,7 +762,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-bidan-ahli-pertama",
@@ -804,7 +804,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-bidan-terampil",
@@ -846,7 +846,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-dokter-ahli-pertama",
@@ -888,7 +888,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-dokter-gigi-ahli-pertama",
@@ -930,7 +930,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-dokumentalis-hukum",
@@ -972,7 +972,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-epidemiolog-kesehatan-ahli-pertama",
@@ -1000,9 +1000,9 @@
         "toefl": null,
         "tinggi_min": "160 cm (laki-laki) / 155 cm (perempuan)",
         "tato_tindik": "Pria tidak boleh bertato/bertindik termasuk bekasnya, kecuali tato/tindik adat dengan surat keterangan ketua adat; wanita diperbolehkan 1 tindik per telinga",
-        "buta_warna": null,
+        "buta_warna": "Tidak boleh buta warna (total maupun parsial, bila mengganggu pelaksanaan pekerjaan)",
         "akreditasi": "Program studi terakreditasi pada saat kelulusan (formasi lulusan terbaik/cum laude: akreditasi A/unggul)",
-        "pengalaman_sertifikat": null,
+        "pengalaman_sertifikat": "Wajib memiliki Surat Tanda Registrasi (STR)/sertifikat profesi sesuai jabatan yang dilamar dan masih berlaku pada saat pelamaran",
         "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Indonesia",
         "jadwal_pendaftaran": "27 November–21 Desember 2026",
         "tahapan_seleksi": "Seleksi Administrasi → SKD (CAT BKN, bobot 40%) → SKB (bobot 60%)",
@@ -1015,7 +1015,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-fisioterapis-ahli-pertama",
@@ -1057,7 +1057,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-fisioterapis-terampil",
@@ -1099,7 +1099,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-manggala-informatika-ahli-pertama",
@@ -1142,7 +1142,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-nutrisionis-ahli-pertama",
@@ -1185,7 +1185,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-nutrisionis-terampil",
@@ -1212,9 +1212,9 @@
         "toefl": null,
         "tinggi_min": "160 cm (laki-laki) / 155 cm (perempuan)",
         "tato_tindik": "Pria tidak boleh bertato/bertindik termasuk bekasnya, kecuali tato/tindik adat dengan surat keterangan ketua adat; wanita diperbolehkan 1 tindik per telinga",
-        "buta_warna": null,
+        "buta_warna": "Tidak boleh buta warna (total maupun parsial, bila mengganggu pelaksanaan pekerjaan)",
         "akreditasi": "Program studi terakreditasi pada saat kelulusan (formasi lulusan terbaik/cum laude: akreditasi A/unggul)",
-        "pengalaman_sertifikat": null,
+        "pengalaman_sertifikat": "Wajib memiliki Surat Tanda Registrasi (STR)/sertifikat profesi sesuai jabatan yang dilamar dan masih berlaku pada saat pelamaran",
         "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Indonesia",
         "jadwal_pendaftaran": "27 November–21 Desember 2026",
         "tahapan_seleksi": "Seleksi Administrasi → SKD (CAT BKN, bobot 40%) → SKB (bobot 60%)",
@@ -1227,7 +1227,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-pembimbing-kemasyarakatan-ahli-pertama",
@@ -1254,7 +1254,7 @@
         "toefl": null,
         "tinggi_min": "160 cm (laki-laki) / 155 cm (perempuan)",
         "tato_tindik": "Pria tidak boleh bertato/bertindik termasuk bekasnya, kecuali tato/tindik adat dengan surat keterangan ketua adat; wanita diperbolehkan 1 tindik per telinga",
-        "buta_warna": "Tidak boleh buta warna (total maupun parsial, bila mengganggu pelaksanaan pekerjaan)",
+        "buta_warna": "Tidak boleh buta warna; tidak pernah mengalami patah tulang yang dapat mengganggu pelaksanaan tugas dan fungsi jabatan",
         "akreditasi": "Program studi terakreditasi pada saat kelulusan (formasi lulusan terbaik/cum laude: akreditasi A/unggul)",
         "pengalaman_sertifikat": null,
         "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Indonesia",
@@ -1269,7 +1269,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-pembimbing-kesehatan-kerja-ahli-pertama",
@@ -1297,9 +1297,9 @@
         "toefl": null,
         "tinggi_min": "160 cm (laki-laki) / 155 cm (perempuan)",
         "tato_tindik": "Pria tidak boleh bertato/bertindik termasuk bekasnya, kecuali tato/tindik adat dengan surat keterangan ketua adat; wanita diperbolehkan 1 tindik per telinga",
-        "buta_warna": null,
+        "buta_warna": "Tidak boleh buta warna (total maupun parsial, bila mengganggu pelaksanaan pekerjaan)",
         "akreditasi": "Program studi terakreditasi pada saat kelulusan (formasi lulusan terbaik/cum laude: akreditasi A/unggul)",
-        "pengalaman_sertifikat": null,
+        "pengalaman_sertifikat": "Wajib memiliki Surat Tanda Registrasi (STR)/sertifikat profesi sesuai jabatan yang dilamar dan masih berlaku pada saat pelamaran",
         "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Indonesia",
         "jadwal_pendaftaran": "27 November–21 Desember 2026",
         "tahapan_seleksi": "Seleksi Administrasi → SKD (CAT BKN, bobot 40%) → SKB (bobot 60%)",
@@ -1312,7 +1312,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-pembina-keamanan-pemasyarakatan-ahli-pertama",
@@ -1340,7 +1340,7 @@
         "toefl": null,
         "tinggi_min": "160 cm (laki-laki) / 155 cm (perempuan)",
         "tato_tindik": "Pria tidak boleh bertato/bertindik termasuk bekasnya, kecuali tato/tindik adat dengan surat keterangan ketua adat; wanita diperbolehkan 1 tindik per telinga",
-        "buta_warna": "Tidak boleh buta warna (total maupun parsial, bila mengganggu pelaksanaan pekerjaan)",
+        "buta_warna": "Tidak boleh buta warna; tidak pernah mengalami patah tulang yang dapat mengganggu pelaksanaan tugas dan fungsi jabatan",
         "akreditasi": "Program studi terakreditasi pada saat kelulusan (formasi lulusan terbaik/cum laude: akreditasi A/unggul)",
         "pengalaman_sertifikat": null,
         "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Indonesia",
@@ -1355,7 +1355,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-pemeriksa-keimigrasian-pemula",
@@ -1382,7 +1382,7 @@
         "toefl": null,
         "tinggi_min": "168 cm (laki-laki) / 160 cm (perempuan)",
         "tato_tindik": "Pria tidak boleh bertato/bertindik termasuk bekasnya, kecuali tato/tindik adat dengan surat keterangan ketua adat; wanita diperbolehkan 1 tindik per telinga",
-        "buta_warna": "Tidak boleh buta warna (total maupun parsial, bila mengganggu pelaksanaan pekerjaan)",
+        "buta_warna": "Tidak boleh buta warna; tidak pernah mengalami patah tulang yang dapat mengganggu pelaksanaan tugas dan fungsi jabatan",
         "akreditasi": null,
         "pengalaman_sertifikat": null,
         "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Indonesia",
@@ -1397,7 +1397,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-penelaah-teknis-kebijakan",
@@ -1439,7 +1439,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-pengadministrasi-perkantoran",
@@ -1481,7 +1481,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-pengaman-pemasyarakatan-pemula",
@@ -1508,7 +1508,7 @@
         "toefl": null,
         "tinggi_min": "168 cm (laki-laki) / 160 cm (perempuan)",
         "tato_tindik": "Pria tidak boleh bertato/bertindik termasuk bekasnya, kecuali tato/tindik adat dengan surat keterangan ketua adat; wanita diperbolehkan 1 tindik per telinga",
-        "buta_warna": "Tidak boleh buta warna (total maupun parsial, bila mengganggu pelaksanaan pekerjaan)",
+        "buta_warna": "Tidak boleh buta warna; tidak pernah mengalami patah tulang yang dapat mengganggu pelaksanaan tugas dan fungsi jabatan",
         "akreditasi": null,
         "pengalaman_sertifikat": null,
         "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Indonesia",
@@ -1523,7 +1523,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-pengelola-pengadaan-barang-jasa-ahli-pertama",
@@ -1565,7 +1565,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-pengolah-data-dan-informasi",
@@ -1607,7 +1607,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-penyuluh-hukum-ahli-pertama",
@@ -1649,7 +1649,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-perawat-ahli-pertama",
@@ -1692,7 +1692,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-perawat-terampil",
@@ -1734,7 +1734,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-perekam-medis-ahli-pertama",
@@ -1777,7 +1777,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-perekam-medis-terampil",
@@ -1819,7 +1819,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-pranata-hubungan-masyarakat-ahli-pertama",
@@ -1862,7 +1862,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-pranata-hubungan-masyarakat-terampil",
@@ -1904,7 +1904,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-pranata-keuangan-apbn-terampil",
@@ -1946,7 +1946,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-pranata-komputer-ahli-pertama",
@@ -1989,7 +1989,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-pranata-komputer-terampil",
@@ -2031,7 +2031,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-pranata-laboratorium-kesehatan-ahli-pertama",
@@ -2074,7 +2074,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-pranata-laboratorium-kesehatan-terampil",
@@ -2116,7 +2116,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-pranata-sumber-daya-manusia-aparatur-terampil",
@@ -2159,7 +2159,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-psikolog-klinis-ahli-pertama",
@@ -2201,7 +2201,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-radiografer-ahli-pertama",
@@ -2243,7 +2243,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-radiografer-terampil",
@@ -2285,7 +2285,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-statistisi-ahli-pertama",
@@ -2328,7 +2328,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-teknisi-elektromedis-ahli-pertama",
@@ -2370,7 +2370,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-teknisi-elektromedis-terampil",
@@ -2412,7 +2412,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-tenaga-promosi-kesehatan-dan-ilmu-perilaku-ahli-pertama",
@@ -2455,7 +2455,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-tenaga-promosi-kesehatan-dan-ilmu-perilaku-terampil",
@@ -2482,9 +2482,9 @@
         "toefl": null,
         "tinggi_min": "160 cm (laki-laki) / 155 cm (perempuan)",
         "tato_tindik": "Pria tidak boleh bertato/bertindik termasuk bekasnya, kecuali tato/tindik adat dengan surat keterangan ketua adat; wanita diperbolehkan 1 tindik per telinga",
-        "buta_warna": null,
+        "buta_warna": "Tidak boleh buta warna (total maupun parsial, bila mengganggu pelaksanaan pekerjaan)",
         "akreditasi": "Program studi terakreditasi pada saat kelulusan (formasi lulusan terbaik/cum laude: akreditasi A/unggul)",
-        "pengalaman_sertifikat": null,
+        "pengalaman_sertifikat": "Wajib memiliki Surat Tanda Registrasi (STR)/sertifikat profesi sesuai jabatan yang dilamar dan masih berlaku pada saat pelamaran",
         "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Indonesia",
         "jadwal_pendaftaran": "27 November–21 Desember 2026",
         "tahapan_seleksi": "Seleksi Administrasi → SKD (CAT BKN, bobot 40%) → SKB (bobot 60%)",
@@ -2497,7 +2497,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-tenaga-sanitasi-lingkungan-ahli-pertama",
@@ -2524,9 +2524,9 @@
         "toefl": null,
         "tinggi_min": "160 cm (laki-laki) / 155 cm (perempuan)",
         "tato_tindik": "Pria tidak boleh bertato/bertindik termasuk bekasnya, kecuali tato/tindik adat dengan surat keterangan ketua adat; wanita diperbolehkan 1 tindik per telinga",
-        "buta_warna": null,
+        "buta_warna": "Tidak boleh buta warna (total maupun parsial, bila mengganggu pelaksanaan pekerjaan)",
         "akreditasi": "Program studi terakreditasi pada saat kelulusan (formasi lulusan terbaik/cum laude: akreditasi A/unggul)",
-        "pengalaman_sertifikat": null,
+        "pengalaman_sertifikat": "Wajib memiliki Surat Tanda Registrasi (STR)/sertifikat profesi sesuai jabatan yang dilamar dan masih berlaku pada saat pelamaran",
         "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Indonesia",
         "jadwal_pendaftaran": "27 November–21 Desember 2026",
         "tahapan_seleksi": "Seleksi Administrasi → SKD (CAT BKN, bobot 40%) → SKB (bobot 60%)",
@@ -2539,7 +2539,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-tenaga-sanitasi-lingkungan-terampil",
@@ -2566,9 +2566,9 @@
         "toefl": null,
         "tinggi_min": "160 cm (laki-laki) / 155 cm (perempuan)",
         "tato_tindik": "Pria tidak boleh bertato/bertindik termasuk bekasnya, kecuali tato/tindik adat dengan surat keterangan ketua adat; wanita diperbolehkan 1 tindik per telinga",
-        "buta_warna": null,
+        "buta_warna": "Tidak boleh buta warna (total maupun parsial, bila mengganggu pelaksanaan pekerjaan)",
         "akreditasi": "Program studi terakreditasi pada saat kelulusan (formasi lulusan terbaik/cum laude: akreditasi A/unggul)",
-        "pengalaman_sertifikat": null,
+        "pengalaman_sertifikat": "Wajib memiliki Surat Tanda Registrasi (STR)/sertifikat profesi sesuai jabatan yang dilamar dan masih berlaku pada saat pelamaran",
         "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Indonesia",
         "jadwal_pendaftaran": "27 November–21 Desember 2026",
         "tahapan_seleksi": "Seleksi Administrasi → SKD (CAT BKN, bobot 40%) → SKB (bobot 60%)",
@@ -2581,7 +2581,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-terapis-gigi-dan-mulut-ahli-pertama",
@@ -2623,7 +2623,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-terapis-gigi-dan-mulut-terampil",
@@ -2665,7 +2665,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     },
     {
       "id": "kemenimipas-widyaiswara-ahli-pertama",
@@ -2707,7 +2707,7 @@
         "tanggal": "2026-11-27",
         "label": "PDF resmi instansi"
       },
-      "catatan": "PDF pengumuman SDM/SA.02.01/19/2026 belum diperoleh saat build ini dibuat (30 Nov 2026); nilai syarat mengikuti verifikasi parent dari pengumuman dan wajib dicek ulang terhadap PDF resmi."
+      "catatan": "Syarat diverifikasi ulang terhadap PDF pengumuman resmi SDM/SA.02.01/19/2026 (27 Nov 2026) pada 30 Nov 2026."
     }
   ]
 }
