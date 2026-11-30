@@ -269,15 +269,7 @@
     panel.appendChild(el("p", "mikasa-note",
       "Gratis, maks 10 pertanyaan/hari. Jawaban hanya dari data portal — bila tidak ada di data, Mikasa akan bilang begitu."));
     root.appendChild(panel);
-    // Dipasang di header (topbar-actions) bila ada — panel terbuka ke bawah.
-    // Tanpa header (fallback), tetap mengambang di kiri bawah.
-    var actions = document.querySelector(".topbar-actions");
-    if (actions) {
-      root.classList.add("mikasa-in-topbar");
-      actions.appendChild(root);
-    } else {
-      document.body.appendChild(root);
-    }
+    document.body.appendChild(root);
 
     state.remaining = loadRemaining();
     updateMeter();
