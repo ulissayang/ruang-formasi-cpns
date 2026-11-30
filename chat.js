@@ -1,4 +1,4 @@
-// Mikasa Ackerman — chat AI portal Ruang Formasi CPNS (branch feature/chat-mikasa).
+// Mikasa Ackerman — chat AI portal Ruang Formasi CPNS (halaman khusus chat.html).
 // Cara kerja: pertanyaan dicocokkan dulu ke data JSON portal di browser,
 // hanya entri yang cocok dikirim sebagai konteks ke Worker
 // (https://mikasa-ackerman-chat.ulissleksmart.workers.dev). Jawaban dirangkum
@@ -190,25 +190,14 @@
   var root, panel, messagesEl, inputEl, sendBtn, meterEl, chipsEl;
 
   function buildUI() {
-    root = el("div", "mikasa-chat");
-    root.id = "mikasa-chat";
-
-    var fab = el("button", "mikasa-fab");
-    fab.type = "button";
-    fab.setAttribute("aria-label", "Buka chat Mikasa Ackerman");
-    fab.setAttribute("aria-expanded", "false");
-    var img = document.createElement("img");
-    img.src = "assets/guide.webp";
-    img.alt = "";
-    img.width = 56; img.height = 56;
-    img.loading = "lazy"; img.decoding = "async";
-    fab.appendChild(img);
-    fab.appendChild(el("span", "mikasa-fab-label", "Mikasa Ackerman"));
-    fab.addEventListener("click", togglePanel);
-    root.appendChild(fab);
+    // Halaman khusus chat (chat.html): tampil penuh di #mikasa-page.
+    // Di halaman lain tidak ada chat mengambang lagi — buka lewat tautan "Chat Mikasa".
+    var pageHost = document.getElementById("mikasa-page");
+    if (!pageHost) return;
+    root = pageHost;
+    root.classList.add("mikasa-chat");
 
     panel = el("div", "mikasa-panel");
-    panel.hidden = true;
     panel.setAttribute("role", "dialog");
     panel.setAttribute("aria-label", "Chat Mikasa Ackerman");
 
@@ -269,11 +258,12 @@
     panel.appendChild(el("p", "mikasa-note",
       "Gratis, maks 10 pertanyaan/hari. Jawaban hanya dari data portal — bila tidak ada di data, Mikasa akan bilang begitu."));
     root.appendChild(panel);
-    document.body.appendChild(root);
 
+    state.open = true;
     state.remaining = loadRemaining();
     updateMeter();
     addMessage("mikasa", "Halo! Aku <strong>Mikasa Ackerman</strong>, pemandumu di sini. Tanya saja — misalnya jabatan di suatu kementerian, syarat suatu jabatan, atau formasi yang cocok untuk jurusanmu. Jawabanku hanya dari data portal ini.");
+    ensureData();
   }
 
   function updateMeter() {
@@ -289,7 +279,8 @@
   function togglePanel() {
     state.open = !state.open;
     panel.hidden = !state.open;
-    root.querySelector(".mikasa-fab").setAttribute("aria-expanded", String(state.open));
+    var fab = root.querySelector(".mikasa-fab");
+    if (fab) fab.setAttribute("aria-expanded", String(state.open));
     if (state.open) {
       ensureData();
       inputEl.focus();

@@ -1,29 +1,19 @@
-/* Mikasa Ackerman — chat portal Ruang Formasi CPNS.
+/* Mikasa Ackerman — chat portal Ruang Formasi CPNS (halaman khusus chat.html).
    Memakai variabel tema portal (--surface, --text, --accent, dst) agar ikut
-   mode terang/gelap. Tombol mengambang di kiri bawah supaya tidak bentrok
-   dengan tombol Pemandu yang sudah ada di kanan bawah. */
+   mode terang/gelap. Chat tampil sebagai satu halaman penuh, bukan tombol
+   mengambang — dibuka lewat tautan "Chat Mikasa" di navigasi. */
 
-.mikasa-chat { position: fixed; left: 16px; bottom: 16px; z-index: 60; }
+body[data-page="chat"] { display: flex; flex-direction: column; min-height: 100dvh; }
+body[data-page="chat"] main.wrap { flex: 1; display: flex; flex-direction: column; width: 100%; }
 
-.mikasa-fab {
-  display: flex; align-items: center; gap: 10px;
-  background: var(--surface); color: var(--text);
-  border: 2px solid var(--accent); border-radius: 999px;
-  padding: 4px 14px 4px 4px; cursor: pointer; box-shadow: var(--shadow);
-  font: inherit; font-weight: 700; font-size: .95rem;
+.mikasa-page {
+  flex: 1; min-height: 480px; width: 100%; max-width: 780px;
+  margin: 20px auto; display: flex; flex-direction: column;
 }
-.mikasa-fab:hover { border-color: var(--gold); }
-.mikasa-fab img {
-  width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
-  object-position: top center; background: var(--surface-2);
-}
-.mikasa-fab-label { white-space: nowrap; }
+.mikasa-page .mikasa-close { display: none; }
 
 .mikasa-panel {
-  position: absolute; left: 0; bottom: 64px;
-  width: min(380px, calc(100vw - 32px));
-  height: min(560px, calc(100dvh - 120px));
-  display: flex; flex-direction: column;
+  display: flex; flex-direction: column; flex: 1; min-height: 0;
   background: var(--surface); color: var(--text);
   border: 1px solid var(--border); border-radius: var(--radius);
   box-shadow: var(--shadow); overflow: hidden;
@@ -118,7 +108,5 @@
 }
 
 @media (max-width: 560px) {
-  .mikasa-fab-label { display: none; }
-  .mikasa-fab { padding: 4px; }
-  .mikasa-panel { bottom: 60px; height: min(520px, calc(100dvh - 110px)); }
+  .mikasa-page { min-height: 420px; margin: 12px auto; }
 }
