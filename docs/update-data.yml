@@ -24,11 +24,14 @@ jobs:
       - name: Jalankan skrip pembaruan data
         run: node scripts/fetch-sscasn.mjs
 
+      - name: Bangun ulang indeks ringkas & instansi
+        run: node scripts/build-ringkas.mjs
+
       - name: Commit perubahan data (bila ada)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/formasi.json
+          git add data/
           if git diff --cached --quiet; then
             echo "Tidak ada perubahan data."
           else
