@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peta Formasi — Ruang Formasi CPNS</title>
+<meta name="description" content="Peta formasi CPNS 2026: saring jabatan berdasarkan instansi, jenjang, jurusan, gaji, SKB, dan jumlah pelamar. Syarat lengkap dari pengumuman resmi instansi.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L27 7 V16 C27 23 22 27 16 29 C10 27 5 23 5 16 V7 Z' fill='%233d4a2e'/%3E%3Cpath d='M16 8 C13 11 10 12 8 12 C11 13 13 15 14 18 L16 21 L18 18 C19 15 21 13 24 12 C22 12 19 11 16 8Z' fill='%23d8c49a'/%3E%3C/svg%3E">
+</head>
+<body data-page="formasi" data-guide-img="assets/armin.webp" data-guide-thumb="assets/armin-160.webp" data-guide-name="Armin">
+
+<header class="topbar wall">
+  <div class="wall-battlements" aria-hidden="true"></div>
+  <span class="torch torch-left" aria-hidden="true"></span><span class="torch torch-right" aria-hidden="true"></span>
+  <div class="wrap topbar-inner">
+    <a class="brand brand-link" href="index.html">
+      <svg class="emblem" viewBox="0 0 64 64" role="img" aria-label="Emblem Ruang Formasi CPNS">
+        <path d="M32 4 L56 12 V32 C56 46 46 55 32 60 C18 55 8 46 8 32 V12 Z" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path class="emblem-wings" d="M32 14 C27 19 21 21 15 21 C20 24 24 28 27 33 L32 40 L37 33 C40 28 44 24 49 21 C43 21 37 19 32 14 Z" fill="currentColor"/>
+        <path d="M32 44 L32 50" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span>
+        <span class="brand-title">Ruang Formasi CPNS</span>
+        <span class="tagline">Peta Formasi CPNS 2026 — data dari pengumuman resmi instansi</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="Navigasi utama">
+      <a href="index.html" class="topnav-link" data-nav="home">Home</a>
+      <a href="formasi.html" class="topnav-link is-active" data-nav="formasi">Peta Formasi</a>
+      <a href="fitur.html" class="topnav-link" data-nav="fitur">Fitur</a>
+      <a href="konteks.html" class="topnav-link" data-nav="konteks">Konteks</a>
+    </nav>
+    <div class="topbar-actions">
+      <button type="button" class="btn-ghost" id="btn-guide-toggle" aria-pressed="true">Pemandu: Aktif</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="page-hero reveal" aria-label="Peta Formasi">
+    <div class="page-hero-text">
+      <p class="hero-kicker">Peta Formasi</p>
+      <h2 class="page-hero-title">Saring peta, temukan kursimu.</h2>
+      <p class="hero-desc">Armin menyusun strategi di ruang peta: gunakan filter instansi, jenjang, jurusan, gaji, SKB, dan jumlah pelamar. Daftar tampil per halaman agar ringan, detail syarat dimuat saat kartu dibuka.</p>
+      <div class="hero-cta">
+        <a class="btn hero-btn" href="#peta">Mulai Menyaring</a>
+        <a class="btn-ghost hero-btn-ghost" href="fitur.html">Cara Pakai Filter</a>
+      </div>
+    </div>
+    <figure class="page-hero-media float-slow">
+      <img src="assets/armin.webp" alt="Armin Arlert menunjuk peta besar di ruang strategi" width="640" height="960" loading="lazy" decoding="async">
+      <figcaption>Armin Arlert — penyusun strategi peta formasi</figcaption>
+    </figure>
+  </section>
+
+  <section class="stats" aria-label="Ringkasan data">
+    <div class="stat-card"><span class="stat-num" id="stat-instansi">–</span><span class="stat-label">Instansi Terverifikasi</span></div>
+    <div class="stat-card"><span class="stat-num" id="stat-formasi">–</span><span class="stat-label">Jabatan/Formasi</span></div>
+    <div class="stat-card"><span class="stat-num" id="stat-kuota">–</span><span class="stat-label">Total Kuota</span></div>
+    <div class="stat-card"><span class="stat-num stat-small" id="stat-updated">–</span><span class="stat-label">Terakhir Diperbarui</span><button type="button" class="tip-btn" data-guide="update" aria-label="Penjelasan pembaruan data">?</button></div>
+  </section>
+  <p class="sscasn-note" id="sscasn-note"></p>
+
+  <section class="panel reveal" id="peta" aria-label="Pencarian dan filter">
+    <div class="panel-head"><h2>Peta Formasi</h2><button type="button" class="tip-btn" data-guide="filter" aria-label="Penjelasan filter">?</button></div>
+    <div class="filters">
+      <label class="field field-wide"><span>Cari jabatan / kata kunci</span><input type="search" id="f-search" placeholder="mis. Pranata Komputer, Auditor, Sandiman" autocomplete="off"></label>
+      <label class="field"><span>Instansi</span><select id="f-instansi"><option value="">Semua instansi</option></select></label>
+      <label class="field"><span>Jenjang pendidikan</span><select id="f-jenjang"><option value="">Semua jenjang</option><option value="SLTA">SLTA/sederajat</option><option value="D-III">D-III</option><option value="D-IV">D-IV</option><option value="S-1">S-1</option><option value="S-2">S-2</option><option value="Profesi">Profesi</option></select></label>
+      <label class="field"><span>Jurusan (kata kunci)</span><input type="search" id="f-jurusan" placeholder="mis. Teknik Informatika" autocomplete="off"></label>
+      <label class="field"><span>Jenis kebutuhan</span><select id="f-kebutuhan"><option value="">Semua jenis</option><option value="umum">Umum</option><option value="disabilitas">Penyandang Disabilitas</option><option value="cumlaude">Cum Laude</option><option value="papua">Putra/Putri Papua</option></select></label>
+      <label class="field"><span>SKB Tambahan</span><select id="f-skb"><option value="">Semua</option><option value="ada">Ada SKB Tambahan</option><option value="tidak">Hanya SKB CAT</option></select></label>
+      <label class="field"><span>Jumlah pelamar</span><select id="f-pelamar"><option value="">Semua pelamar</option><option value="sedikit">Sedikit pelamar (rasio &lt; 10 per kursi)</option><option value="banyak">Banyak pelamar (rasio ≥ 20 per kursi)</option><option value="belum">Belum ada data pelamar</option></select></label>
+      <label class="field"><span>Gaji minimum (Rp)</span><input type="number" id="f-gaji" min="0" step="500000" placeholder="mis. 8000000"></label>
+      <label class="field"><span>Urutkan</span><select id="f-sort"><option value="kuota">Kuota terbesar</option><option value="gaji">Gaji tertinggi</option><option value="nama">Nama jabatan (A–Z)</option><option value="pelamar-sedikit">Pelamar tersedikit</option><option value="pelamar-banyak">Pelamar terbanyak</option><option value="rasio-rendah">Rasio persaingan terendah</option><option value="rasio-tinggi">Rasio persaingan tertinggi</option></select></label>
+      <div class="field field-btn"><button type="button" class="btn" id="btn-reset">Atur Ulang Filter</button></div>
+    </div>
+    <p class="result-count" id="result-count" role="status"></p>
+  </section>
+
+  <section aria-label="Daftar formasi">
+    <div class="grid" id="grid" aria-live="polite">
+      <div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div>
+      <div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div>
+    </div>
+    <p class="empty" id="empty" hidden>Tidak ada formasi yang cocok dengan filter. Coba longgarkan kata kunci atau atur ulang filter.</p>
+    <div class="pagination-bar" id="pagination-bar">
+      <label class="show-entries">Show <select id="f-perpage" aria-label="Jumlah entri per halaman"><option value="12" selected>12</option><option value="24">24</option><option value="48">48</option><option value="96">96</option></select> entries</label>
+      <p class="page-info" id="page-info" role="status"></p>
+      <nav class="pagination" id="pagination" aria-label="Halaman daftar formasi"></nav>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p><strong>Ruang Formasi CPNS</strong> — portal analisa mandiri. Data bersumber dari pengumuman resmi masing-masing instansi; field yang tidak tercantum dalam pengumuman ditampilkan sebagai "Tidak tercantum di pengumuman instansi". Selalu periksa dokumen resmi instansi dan laman SSCASN sebelum mendaftar.</p>
+    <p class="footer-guide"><button type="button" class="btn-ghost" id="btn-guide-on" hidden>Nyalakan Pemandu</button></p>
+  </footer>
+</main>
+
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button type="button" class="modal-close" id="modal-close" aria-label="Tutup detail">×</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<div class="guide" id="guide">
+  <div class="guide-bubble" id="guide-bubble" hidden>
+    <button type="button" class="guide-close" id="guide-close" aria-label="Tutup pemandu">×</button>
+    <div class="guide-body">
+      <img class="guide-img" id="guide-img" src="assets/armin.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <p class="guide-text" id="guide-text"></p>
+    </div>
+    <button type="button" class="guide-off" id="guide-off">Matikan pemandu</button>
+  </div>
+  <button type="button" class="guide-btn" id="guide-btn" aria-label="Buka pemandu" aria-expanded="false">
+    <img src="assets/armin-160.webp" alt="" width="48" height="48" loading="lazy" decoding="async" onerror="this.remove()"><span aria-hidden="true">?</span>
+  </button>
+</div>
+<script src="app.js" defer></script>
+</body>
+</html>
