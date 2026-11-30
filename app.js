@@ -1,5 +1,6 @@
 "use strict";
-/* Ruang Formasi CPNS — logika portal (vanilla JS, tanpa library).
+/* Ruang Formasi CPNS — logika portal (vanilla JS; ekspor PDF memakai
+   jsPDF + AutoTable dari assets/, dimuat hanya saat tombol ekspor diklik).
    Data: data/formasi.json (syarat dari pengumuman resmi masing-masing instansi).
    Pemandu bersifat opsional dan tidak memengaruhi fungsi utama. */
 
@@ -429,14 +430,179 @@ if (els.btnReset) els.btnReset.addEventListener("click", () => {
   if (els.fFavorit) els.fFavorit.value = "";
   render(true);
 });
-if (els.btnEkspor) els.btnEkspor.addEventListener("click", () => {
-  const rows = [["Instansi","Jabatan","Jenjang","Kualifikasi","Kuota","Gaji Min","Gaji Max","Penempatan","IPK Min","TOEFL","Tinggi","SKB Tambahan"]];
-  for (const f of LAST_FILTERED) rows.push([f.instansi, f.jabatan, (f.jenjang||[]).join("/"), f.kualifikasi_pendidikan||"", f.kuota_total, f.gaji_min??"", f.gaji_max??"", f.penempatan||"", f.ipk_min??"", f.toefl??"", f.tinggi_min??"", f.skb_tambahan_flag??""]);
-  const csv = rows.map((r) => r.map((c) => `"${String(c).replaceAll('"','""')}"`).join(";")).join("\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["\ufeff"+csv], { type: "text/csv;charset=utf-8" }));
-  a.download = "ruang-formasi-cpns.csv"; a.click(); URL.revokeObjectURL(a.href);
-});
+if (els.btnEkspor) els.btnEkspor.addEventListener("click", exportPdf);
+
+/* ---------------- Ekspor PDF (tabel + kop sesuai filter) ---------------- */
+/* jsPDF + AutoTable (assets/, dimuat hanya saat tombol ekspor diklik). */
+const PDF_LIB = ["assets/jspdf.umd.min.js", "assets/jspdf.plugin.autotable.min.js"];
+let pdfLibLoaded = false;
+let pdfLibPromise = null;
+function loadPdfLib() {
+  if (pdfLibLoaded) return Promise.resolve();
+  if (pdfLibPromise) return pdfLibPromise;
+  pdfLibPromise = (async () => {
+    for (const src of PDF_LIB) {
+      await new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = () => reject(new Error("Gagal memuat pustaka PDF (" + src + ")"));
+        document.head.appendChild(s);
+      });
+    }
+    if (!window.jspdf || !window.jspdf.jsPDF) throw new Error("Pustaka PDF tidak tersedia");
+    pdfLibLoaded = true;
+  })();
+  return pdfLibPromise;
+}
+function instansiNama(code) {
+  if (!code) return "";
+  const hit = (DATA.formasi || []).find((f) => f.instansi === code);
+  return (hit && hit.instansi_nama) || code;
+}
+function filterSummary() {
+  const selText = (el) => {
+    if (!el) return "";
+    if (el.tagName === "SELECT") {
+      const o = el.options[el.selectedIndex];
+      return o && o.value !== "" ? o.textContent.trim() : "";
+    }
+    return (el.value || "").trim();
+  };
+  const items = [];
+  const add = (label, value) => { if (value) items.push(label + ": " + value); };
+  add("Pencarian", selText(els.fSearch));
+  if (els.fInstansi && els.fInstansi.value) add("Instansi", instansiNama(els.fInstansi.value));
+  add("Jenjang", selText(els.fJenjang));
+  add("Jurusan", selText(els.fJurusan));
+  add("Jenis kebutuhan", selText(els.fKebutuhan));
+  add("SKB Tambahan", selText(els.fSkb));
+  add("Jumlah pelamar", selText(els.fPelamar));
+  if (els.fGaji && els.fGaji.value !== "") add("Gaji minimum", fmtRp(Number(els.fGaji.value)));
+  add("Sertifikat bahasa Inggris", selText(els.fToefl));
+  if (els.fIpk && els.fIpk.value !== "") add("IPK maks", String(els.fIpk.value).replace(".", ","));
+  add("Tinggi badan", selText(els.fTinggi));
+  add("Penempatan", selText(els.fPenempatan));
+  add("Favorit", selText(els.fFavorit));
+  return items;
+}
+function fmtTanggalUnduh(d) {
+  return d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) +
+    ", " + d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }).replace(":", ".") + " WIT";
+}
+function pdfKop() {
+  const filters = filterSummary();
+  const inst = els.fInstansi ? els.fInstansi.value : "";
+  const instNama = inst ? instansiNama(inst) : "";
+  const totalKuota = LAST_FILTERED.reduce((s, f) => s + (Number(f.kuota_total) || 0), 0);
+  return {
+    title: instNama ? "Daftar Formasi CPNS 2026 — " + instNama : "Daftar Formasi CPNS 2026 — Semua Instansi",
+    filters,
+    meta: fmtNum(LAST_FILTERED.length) + " formasi  ·  Total kuota: " + fmtNum(totalKuota) +
+      "  ·  Diunduh: " + fmtTanggalUnduh(new Date()) + "  ·  Sumber: pengumuman resmi instansi",
+  };
+}
+function pdfGaji(f) {
+  const mn = f.gaji_min, mx = f.gaji_max;
+  if (mn === null || mn === undefined) return (mx === null || mx === undefined) ? "–" : "s.d. " + fmtRp(mx);
+  if (mx === null || mx === undefined) return fmtRp(mn);
+  return fmtRp(mn) + " – " + fmtRp(mx);
+}
+function pdfSkb(f) {
+  const ada = skbAda(f);
+  return ada === null ? "–" : (ada ? "Ada" : "Tidak ada");
+}
+function pdfFilename() {
+  const inst = els.fInstansi ? els.fInstansi.value : "";
+  const slug = (inst ? instansiNama(inst) : "semua instansi").toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return "ruang-formasi-cpns-2026-" + (slug || "semua-instansi") + ".pdf";
+}
+async function exportPdf() {
+  const btn = els.btnEkspor;
+  if (!btn) return;
+  if (!LAST_FILTERED.length) {
+    const old = btn.textContent;
+    btn.textContent = "Tidak ada data untuk diekspor";
+    btn.disabled = true;
+    setTimeout(() => { btn.textContent = old; btn.disabled = false; }, 2500);
+    return;
+  }
+  const oldLabel = btn.textContent;
+  btn.disabled = true; btn.textContent = "Menyiapkan PDF…";
+  try {
+    await loadPdfLib();
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+    const pageW = doc.internal.pageSize.getWidth();
+    const pageH = doc.internal.pageSize.getHeight();
+    const margin = 12;
+    /* Kop: judul + filter aktif + info unduhan. */
+    const kop = pdfKop();
+    doc.setTextColor(61, 74, 46);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(14);
+    doc.text("Ruang Formasi CPNS", margin, 14);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(10);
+    doc.text("Portal Analisa CPNS 2026", pageW - margin, 14, { align: "right" });
+    doc.setDrawColor(216, 196, 154); doc.setLineWidth(0.8);
+    doc.line(margin, 17, pageW - margin, 17);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.setTextColor(30, 30, 30);
+    doc.text(kop.title, margin, 24);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(90, 90, 90);
+    let y = 29;
+    const filterText = kop.filters.length ? "Filter: " + kop.filters.join("  ·  ") : "Tanpa filter — seluruh formasi";
+    const filterLines = doc.splitTextToSize(filterText, pageW - margin * 2);
+    doc.text(filterLines, margin, y);
+    y += filterLines.length * 4.5;
+    doc.text(kop.meta, margin, y + 2);
+    /* Tabel hasil filter. */
+    const head = [["No", "Instansi", "Jabatan", "Jenjang", "Kualifikasi", "Kuota", "Gaji", "Penempatan", "IPK Min", "SKB"]];
+    const body = LAST_FILTERED.map((f, i) => [
+      String(i + 1),
+      f.instansi_nama || f.instansi,
+      f.jabatan,
+      (f.jenjang || []).join("/"),
+      f.kualifikasi_pendidikan || "–",
+      fmtNum(f.kuota_total),
+      pdfGaji(f),
+      f.penempatan || "–",
+      (f.ipk_min === null || f.ipk_min === undefined || f.ipk_min === "") ? "–" : String(f.ipk_min),
+      pdfSkb(f),
+    ]);
+    doc.autoTable({
+      head, body, startY: y + 7,
+      margin: { left: margin, right: margin, top: 12, bottom: 14 },
+      styles: { font: "helvetica", fontSize: 8, cellPadding: 1.8, lineColor: [200, 200, 200], lineWidth: 0.2, textColor: [30, 30, 30] },
+      headStyles: { fillColor: [61, 74, 46], textColor: [255, 255, 255], fontSize: 8.5, fontStyle: "bold" },
+      alternateRowStyles: { fillColor: [245, 244, 238] },
+      columnStyles: {
+        0: { halign: "center", cellWidth: 9 },
+        1: { cellWidth: 30 },
+        2: { cellWidth: 42 },
+        3: { halign: "center", cellWidth: 13 },
+        4: { cellWidth: 42 },
+        5: { halign: "right", cellWidth: 13 },
+        6: { cellWidth: 30 },
+        7: { cellWidth: 38 },
+        8: { halign: "center", cellWidth: 16 },
+        9: { halign: "center", cellWidth: 15 },
+      },
+      didDrawPage: function (data) {
+        doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(120, 120, 120);
+        doc.text("Ruang Formasi CPNS by Ulax — data dari pengumuman resmi instansi", margin, pageH - 7);
+        doc.text("Halaman " + data.pageNumber + " dari {total}", pageW - margin, pageH - 7, { align: "right" });
+      },
+    });
+    doc.putTotalPages("{total}");
+    doc.save(pdfFilename());
+  } catch (e) {
+    pdfLibPromise = null;
+    btn.textContent = "Gagal membuat PDF — coba lagi";
+    setTimeout(() => { btn.textContent = oldLabel; btn.disabled = false; }, 3000);
+    return;
+  }
+  btn.textContent = oldLabel; btn.disabled = false;
+}
 function applyUrlParams() {
   const p = new URLSearchParams(location.search);
   if (p.get("jurusan") && els.fJurusan) els.fJurusan.value = p.get("jurusan");
