@@ -15,7 +15,11 @@ GitHub lalu di-online-kan lewat Cloudflare Pages.
 | `styles.css` | Tema visual (hijau militer + perkamen, terang/gelap mengikuti sistem) |
 | `app.js` | Logika filter, kartu, detail, dan pemandu |
 | `data/formasi.json` | Dataset formasi (sumber kebenaran portal) |
+| `data/ringkas.json` | Indeks ringkas untuk filter + pagination (dibangun `scripts/build-ringkas.mjs`) |
+| `data/formasi-<n>.json` | Chunk detail per kelompok instansi, dimuat lazy saat kartu dibuka |
+| `docs/arsitektur-data.md` | Catatan lazy loading vs database server-side (D1 + Worker) |
 | `scripts/fetch-sscasn.mjs` | Kerangka pembaruan data berkala (lihat catatan di bawah) |
+| `scripts/build-ringkas.mjs` | Membangun ulang `data/ringkas.json` dari chunk |
 | `.github/workflows/update-data.yml` | Cron GitHub Actions tiap 6 jam untuk menjalankan skrip pembaruan |
 | `assets/` | Slot gambar tokoh pemandu (`guide.png`, `guide-<konteks>.png`) |
 
@@ -81,3 +85,9 @@ tersimpan di `localStorage`.
 - Tekstur kertas dibuat dengan gradasi CSS, bukan gambar latar.
 - Gambar pemandu dimuat `lazy` dan tidak memblokir render; kegagalan gambar tidak mengganggu
   data, filter, maupun detail.
+- Daftar formasi memakai **Show entries + pagination di bawah** (12/24/48/96) — hanya satu
+  halaman kartu yang digambar browser.
+- Data dimuat **lazy**: indeks ringkas dulu, detail syarat per chunk hanya saat kartu dibuka
+  (lihat `docs/arsitektur-data.md` untuk pilihan database server-side D1 + Worker).
+- Filter **Sedikit pelamar** (rasio < 10/kursi) dan **Banyak pelamar** (rasio ≥ 20/kursi)
+  tersedia; aktif begitu data pelamar SSCASN tersedia.
