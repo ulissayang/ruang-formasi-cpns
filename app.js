@@ -503,13 +503,25 @@ function ageFrom(dob) {
   if (now < new Date(now.getFullYear(), t.getMonth(), t.getDate())) a -= 1;
   return a;
 }
+/** Umur persis (tahun-bulan-hari) pada tanggal patokan. */
+function ageExact(dob, ref) {
+  const t = new Date(dob + "T00:00:00"), r = new Date(ref + "T00:00:00");
+  let y = r.getFullYear() - t.getFullYear(), m = r.getMonth() - t.getMonth(), d = r.getDate() - t.getDate();
+  if (d < 0) { m -= 1; d += new Date(r.getFullYear(), r.getMonth(), 0).getDate(); }
+  if (m < 0) { y -= 1; m += 12; }
+  return { y, m, d };
+}
+function ageText(a) { return `${a.y} tahun ${a.m} bulan ${a.d} hari`; }
 function evalKelayakan(f, p) {
   const reasons = [];
   const add = (label, status, note) => reasons.push({ label, status, note });
   if (p.age !== null) {
+    const ex = p.ageExact, refTxt = p.refLabel;
     if (f.usia_min == null && f.usia_max == null) add("Usia", "cek", "Batas usia tidak tercantum di pengumuman instansi");
-    else if (p.age >= (f.usia_min ?? 0) && p.age <= (f.usia_max ?? 999)) add("Usia", "ok", `${p.age} tahun, dalam rentang ${f.usia_min ?? "–"}–${f.usia_max ?? "–"}`);
-    else add("Usia", "gagal", `${p.age} tahun, di luar rentang ${f.usia_min ?? "–"}–${f.usia_max ?? "–"}`);
+    else if (f.usia_min != null && ex.y < f.usia_min) add("Usia", "gagal", `Umur ${ageText(ex)} per ${refTxt} — belum genap ${f.usia_min} tahun`);
+    else if (f.usia_max != null && ex.y > f.usia_max) add("Usia", "gagal", `Umur ${ageText(ex)} per ${refTxt} — sudah genap ${f.usia_max + 1} tahun, melewati batas ${f.usia_max} tahun`);
+    else if (f.usia_max != null && ex.y === f.usia_max && (ex.m > 0 || ex.d > 0)) add("Usia", "cek", `Umur ${ageText(ex)} per ${refTxt} — sudah lewat ${f.usia_max} tahun tepat, tetapi dalam tahun penuh masih ${f.usia_max} (belum genap ${f.usia_max + 1}). Pengumuman berbunyi "paling tinggi ${f.usia_max} tahun pada saat mendaftar" — umumnya dihitung tahun penuh, tetapi periksa redaksi instansi ini`);
+    else add("Usia", "ok", `Umur ${ageText(ex)} per ${refTxt}, dalam rentang ${f.usia_min ?? "–"}–${f.usia_max ?? "–"} tahun`);
   }
   if (p.jenjang) add("Jenjang", (f.jenjang || []).includes(p.jenjang) ? "ok" : "gagal", `Dibutuhkan: ${(f.jenjang || []).join(", ") || "–"}`);
   if (p.jurusan) add("Jurusan", (f.kualifikasi_pendidikan || "").toLowerCase().includes(p.jurusan) ? "ok" : "gagal", "Kata kunci jurusan pada kualifikasi pendidikan");
@@ -535,12 +547,12 @@ function evalKelayakan(f, p) {
   const status = reasons.some((r) => r.status === "gagal") ? "gagal" : reasons.some((r) => r.status === "cek") ? "cek" : "lolos";
   return { status, reasons };
 }
-let K_RESULTS = [], K_TAB = "lolos";
+let K_RESULTS = [], K_TAB = "lolos", K_AGE_NOTE = "";
 function renderKelayakan() {
   const grid = $("k-grid"), empty = $("k-empty"), count = $("k-count");
   const list = K_RESULTS.filter((r) => r.status === K_TAB);
   const n = (s) => K_RESULTS.filter((r) => r.status === s).length;
-  count.textContent = K_RESULTS.length ? `Lolos ${n("lolos")} · Perlu Dicek ${n("cek")} · Tidak Lolos ${n("gagal")} dari ${K_RESULTS.length} formasi.` : "";
+  count.textContent = K_RESULTS.length ? `Lolos ${n("lolos")} · Perlu Dicek ${n("cek")} · Tidak Lolos ${n("gagal")} dari ${K_RESULTS.length} formasi.${K_AGE_NOTE ? " " + K_AGE_NOTE : ""}` : "";
   empty.hidden = list.length !== 0;
   if (!list.length) empty.textContent = K_RESULTS.length ? "Tidak ada formasi pada kategori ini." : "Belum ada hasil. Isi profil lalu tekan Cek Kelayakan.";
   grid.innerHTML = list.map(({ f, reasons }) => `
@@ -558,8 +570,11 @@ function initKelayakan() {
   }));
   $("btn-cek").addEventListener("click", () => {
     const dob = $("k-lahir").value;
+    const ref = $("k-patokan").value || "2026-12-21";
     const p = {
       age: dob ? ageFrom(dob) : null,
+      ageExact: dob ? ageExact(dob, ref) : null,
+      refLabel: new Date(ref + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }),
       gender: $("k-gender").value,
       jenjang: $("k-jenjang").value,
       jurusan: $("k-jurusan").value.trim().toLowerCase(),
@@ -567,6 +582,7 @@ function initKelayakan() {
       toefl: $("k-toefl").value === "" ? null : Number($("k-toefl").value),
       tinggi: $("k-tinggi").value === "" ? null : Number($("k-tinggi").value),
     };
+    K_AGE_NOTE = p.ageExact ? `Umurmu per ${p.refLabel}: ${ageText(p.ageExact)}.` : "";
     K_RESULTS = DATA.formasi.map((f) => ({ f, ...evalKelayakan(f, p) }));
     renderKelayakan();
   });
