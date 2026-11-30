@@ -352,7 +352,7 @@ body { animation: pageIn .45s ease both; }
 .topnav-link { transition: opacity .2s, background .2s, transform .2s; }
 .topnav-link:hover { transform: translateY(-1px); }
 
-/* Hero HP: gambar di atas, teks di bawah — gambar Mikasa terlihat penuh */
+/* Hero HP: gambar di atas, teks di bawah — gambar hero terlihat penuh */
 @media (max-width: 720px) {
   .hero { display: flex; flex-direction: column; min-height: 0; }
   .hero-media { order: 1; }
@@ -373,7 +373,7 @@ body { animation: pageIn .45s ease both; }
 .bird-2 { top: 66px; animation-duration: 24s; animation-delay: 5s; font-size: .8rem; }
 @keyframes birdFly { from { transform: translate(0,0); } 50% { transform: translate(55vw,-14px); } to { transform: translate(115vw,0); } }
 
-/* Hero halaman dalam (Armin/Hange/Erwin) */
+/* Hero halaman dalam */
 .page-hero { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 20px 0 16px; align-items: center; }
 @media (min-width: 760px) { .page-hero { grid-template-columns: 1.25fr .75fr; } }
 .page-hero-title { margin: 0 0 10px; font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.15; }
@@ -384,16 +384,6 @@ body { animation: pageIn .45s ease both; }
 .float-slow { animation: floatSlow 5s ease-in-out infinite; }
 @keyframes floatSlow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
-/* Kartu tokoh di Home */
-.char-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
-@media (min-width: 760px) { .char-grid { grid-template-columns: repeat(4, 1fr); } }
-.char-card { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: inherit; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 10px 14px; transition: transform .25s, border-color .25s; }
-.char-card:hover { transform: translateY(-4px) scale(1.02); border-color: var(--accent-2); }
-.char-card img { width: 92px; height: 92px; object-fit: cover; object-position: top center; border-radius: 50%; border: 2px solid var(--gold); animation: charBob 3.4s ease-in-out infinite; }
-.char-card:nth-child(2) img { animation-delay: .5s; } .char-card:nth-child(3) img { animation-delay: 1s; } .char-card:nth-child(4) img { animation-delay: 1.5s; }
-@keyframes charBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-.char-name { font-weight: 800; font-size: 1rem; }
-.char-role { font-size: .8rem; color: var(--muted); text-align: center; line-height: 1.4; }
 
 .steps { margin: 8px 0 4px; padding-left: 22px; line-height: 1.65; }
 .steps li { margin-bottom: 8px; }
