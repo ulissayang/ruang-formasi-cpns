@@ -727,7 +727,7 @@ if (["instansi", "jadwal"].includes(PAGE_NAME)) {
       var el = document.createElement("div");
       el.className = "visit-counts";
       el.style.cssText = "margin-top:6px;font-size:12px;opacity:.75";
-      el.textContent = "Pengunjung — Ruang Formasi CPNS: " + Number(v.portal || 0).toLocaleString("id-ID") + " · Ruang CPNS (tryout): " + Number(v.tryout || 0).toLocaleString("id-ID");
+      el.textContent = "Pengunjung: " + Number(v.portal || 0).toLocaleString("id-ID");
       foot.appendChild(el);
     })
     .catch(function () {});
