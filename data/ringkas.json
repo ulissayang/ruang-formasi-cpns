@@ -2,10 +2,10 @@
   "meta": {
     "judul": "Ruang Formasi CPNS",
     "deskripsi": "Portal analisa formasi CPNS 2026: jabatan, kualifikasi, kuota, penempatan, gaji, dan syarat lengkap dari pengumuman resmi masing-masing instansi.",
-    "updated_at": "2026-12-01T08:18:00.112+09:00",
+    "updated_at": "2026-12-01T08:31:09.599+09:00",
     "total_instansi": 20,
     "total_formasi": 525,
-    "total_kuota": 128561,
+    "total_kuota": 128544,
     "sumber_data": "Pengumuman resmi instansi (PDF) yang telah diverifikasi. Syarat lamaran diambil dari pengumuman masing-masing instansi, bukan syarat umum KemenPANRB.",
     "catatan_sscasn": "Verifikasi API SSCASN pada 1 Desember 2026: Seleksi CASN Nasional 2026 menampilkan 21 instansi dengan total 20.200 entri formasi (per lokasi). Portal ini memuat 20 instansi. Data BPS, Kementerian Agama, dan BKKBN ditarik dari SSCASN. Syarat lamaran Kementerian Agama sudah diisi dari pengumuman resmi 1/SJ/KP.00.1/Peng/11/2026; syarat BPS baru terisi sebagian dari pengumuman B-2/02000/KP.100/2026; syarat BKKBN sudah diisi dari pengumuman resmi 7608/KP.02.02/B4/2026. Kolom jumlah pelamar/lulus verifikasi belum tersedia di SSCASN, sehingga jumlah pelamar dan rasio persaingan belum dapat ditampilkan. Data Kementerian Kehutanan dari pengumuman resmi PG.2/MENHUT-SETJEN/ROSDM/PEG.02/11/2026. Data Kementerian Imigrasi dan Pemasyarakatan dari SSCASN dan pengumuman resmi SDM/SA.02.01/19/2026 (syarat diverifikasi ulang terhadap PDF pengumuman pada 30 Nov 2026). Data Badan Intelijen Negara (300 kuota) dan Kementerian Kesehatan (12.612 kuota) ditarik dari SSCASN; syarat lamaran sudah diisi dari pengumuman resmi BIN PENG-01/PANSEL CPNS/XI/2026 (27 Nov 2026, beserta lampiran rincian formasi) dan Kemenkes KP.01.02/A/19423/2026 (30 Nov 2026; STR per jabatan dari Lampiran II pengumuman, SE HK.02.02/F/4023/2026). Kepolisian Negara (750 kuota) belum dimuat karena pengumuman resmi Peng/33/XI/KEP./2026 belum diperoleh.",
     "konteks_nasional": {
@@ -7998,12 +7998,12 @@
         "D-III"
       ],
       "kualifikasi_pendidikan": "D-III Perikanan Budidaya | D-III Teknologi dan Manajemen Perikanan Budidaya | D-III Budi Daya Kelautan | D-III Kimia | D-III Teknologi Budidaya Ikan | D- III Budi Daya Ikan | D-III Lingkungan | D-III Biologi | D-III Budidaya Perikanan",
-      "kuota_total": 78,
-      "kuota_umum": 78,
+      "kuota_total": 61,
+      "kuota_umum": 61,
       "kuota_disabilitas": 0,
       "kuota_cumlaude": 0,
       "kuota_papua": 0,
-      "penempatan": "4 unit kerja penempatan; terbesar: Direktorat Jenderal Perikanan Budi Daya A (36), Direktorat Jenderal Perikanan Budi Daya B (34), Direktorat Jenderal Perikanan Budi Daya | Balai Perikanan Budidaya Laut Lombok (4), Direktorat Jenderal Perikanan Budi Daya | Balai Perikanan Budidaya Laut Ambon (4). Rincian lengkap di Lampiran I pengumuman.",
+      "penempatan": "4 unit kerja penempatan: DIREKTORAT JENDERAL PERIKANAN BUDI DAYA A (33), DIREKTORAT JENDERAL PERIKANAN BUDI DAYA B (20), Kementerian Kelautan dan Perikanan | DIREKTORAT JENDERAL PERIKANAN BUDI DAYA | BALAI PERIKANAN BUDIDAYA LAUT AMBON (4), Kementerian Kelautan dan Perikanan | DIREKTORAT JENDERAL PERIKANAN BUDI DAYA | BALAI PERIKANAN BUDIDAYA LAUT LOMBOK (4)",
       "gaji_min": 6400000,
       "gaji_max": 6900000,
       "pelamar_ms": null,
