@@ -468,3 +468,5 @@ a.btn, a.btn-ghost, .btn, .btn-ghost, .hero-btn, .hero-btn-ghost, .topnav-link, 
 .topnav::-webkit-scrollbar { display: none; }
 .topnav-link { flex: 0 0 auto; }
 .topnav-link:hover { transform: none; }
+
+.field-info { display: block; font-size: .72rem; line-height: 1.35; color: var(--muted); margin-top: 3px; font-weight: 400; }
