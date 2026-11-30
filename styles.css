@@ -332,8 +332,8 @@ body { animation: pageIn .45s ease both; }
   overflow: visible;
 }
 .wall-battlements {
-  position: absolute; left: 0; right: 0; top: -14px; height: 14px; pointer-events: none;
-  background: repeating-linear-gradient(90deg, #55603f 0 34px, transparent 34px 58px);
+  position: absolute; left: 0; right: 0; bottom: -13px; height: 13px; pointer-events: none; z-index: 3;
+  background: repeating-linear-gradient(90deg, #3d4a2e 0 34px, transparent 34px 58px);
 }
 .topbar { position: sticky; }
 .torch {
