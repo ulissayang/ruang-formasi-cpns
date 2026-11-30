@@ -21,6 +21,9 @@ const els = {
 };
 
 let DATA = { meta: {}, formasi: [] };
+let LAST_FILTERED = [];
+const FAVS = new Set(JSON.parse(localStorage.getItem("rfc-fav") || "[]"));
+function toggleFav(id) { FAVS.has(id) ? FAVS.delete(id) : FAVS.add(id); localStorage.setItem("rfc-fav", JSON.stringify([...FAVS])); }
 let PAGE = 1;
 let PER_PAGE = 12;
 const DETAIL_CACHE = new Map();
@@ -46,6 +49,9 @@ function esc(s) {
 function valOrNull(v) {
   return v === null || v === undefined || v === "" ? `<span class="null-note">${NULL_TEXT}</span>` : esc(v);
 }
+function parseNum(v) { if (v === null || v === undefined || v === "") return null; const m = String(v).replace(",", ".").match(/\d+(?:\.\d+)?/); return m ? Number(m[0]) : null; }
+function toeflMin(f) { if (!f.toefl) return null; const m = String(f.toefl).match(/(?:ITP|PBT)[^0-9]*(\d{3})/i); return m ? Number(m[1]) : -1; }
+function tinggiMin(f, gender) { if (!f.tinggi_min) return null; const t = String(f.tinggi_min); const re = gender === "wanita" ? /(?:wanita|putri)[^0-9]*(\d{3})/i : /(?:pria|putra)[^0-9]*(\d{3})/i; const m = t.match(re) || t.match(/(\d{3})\s*cm/i); return m ? Number(m[1]) : -1; }
 function skbAda(f) {
   if (f.skb_tambahan_flag) return f.skb_tambahan_flag === "ada";
   const s = f.syarat && f.syarat.skb_tambahan;
@@ -128,6 +134,13 @@ function applyFilters() {
       if (skb === "tidak" && ada !== false) return false;
     }
     if (pel && pelamarKategori(f) !== pel) return false;
+    if (els.fToefl && els.fToefl.value === "tanpa" && f.toefl) return false;
+    if (els.fToefl && els.fToefl.value === "wajib" && !f.toefl) return false;
+    if (els.fIpk && els.fIpk.value !== "") { const im = parseNum(f.ipk_min); if (im !== null && im > Number(els.fIpk.value)) return false; }
+    if (els.fTinggi && els.fTinggi.value === "tanpa" && f.tinggi_min) return false;
+    if (els.fTinggi && els.fTinggi.value === "ada" && !f.tinggi_min) return false;
+    if (els.fPenempatan && els.fPenempatan.value.trim() && !(f.penempatan || "").toLowerCase().includes(els.fPenempatan.value.trim().toLowerCase())) return false;
+    if (els.fFavorit && els.fFavorit.value === "fav" && !FAVS.has(f.id)) return false;
     if (gajiMin !== null && !(f.gaji_max !== null && f.gaji_max >= gajiMin)) return false;
     return true;
   });
@@ -164,7 +177,7 @@ function cardHtml(f, i) {
   <button type="button" class="card" data-id="${esc(f.id)}" aria-haspopup="dialog" style="animation-delay:${delay}ms">
     <span class="card-head">
       <span class="card-instansi">${esc(f.instansi)}</span>
-      <span class="chip chip-kuota">Kuota ${fmtNum(f.kuota_total)}</span>
+      <span class="chip chip-kuota">Kuota ${fmtNum(f.kuota_total)}</span><span class="fav-star${FAVS.has(f.id) ? " is-fav" : ""}" data-fav="${esc(f.id)}" role="button" aria-label="Tandai favorit" title="Favorit">${FAVS.has(f.id) ? "★" : "☆"}</span>
     </span>
     <span class="card-instansi-nama">${esc(f.instansi_nama)}</span>
     <h3>${esc(f.jabatan)}</h3>
@@ -216,6 +229,7 @@ function renderPagination(totalItems) {
 function render(resetPage = true) {
   if (resetPage) PAGE = 1;
   const list = applyFilters();
+  LAST_FILTERED = list;
   const totalPages = Math.max(1, Math.ceil(list.length / PER_PAGE));
   if (PAGE > totalPages) PAGE = totalPages;
   const slice = list.slice((PAGE - 1) * PER_PAGE, PAGE * PER_PAGE);
@@ -224,7 +238,11 @@ function render(resetPage = true) {
   els.resultCount.textContent = `${fmtNum(list.length)} jabatan/formasi cocok dengan filter (total data ${fmtNum(DATA.formasi.length)}).`;
   renderPagination(list.length);
   els.grid.querySelectorAll(".card").forEach((c) => {
-    c.addEventListener("click", () => openDetail(c.dataset.id));
+    c.addEventListener("click", (e) => {
+      const star = e.target.closest("[data-fav]");
+      if (star) { toggleFav(star.dataset.fav); render(false); return; }
+      openDetail(c.dataset.id);
+    });
   });
 }
 
@@ -319,6 +337,11 @@ const GUIDE_TEXTS = {
   pelamar: "Filter Sedikit Pelamar memakai rasio di bawah 10 per kursi, Banyak Pelamar rasio 20 ke atas. Saat ini laman publik SSCASN Daftar Formasi belum menyediakan kolom jumlah pelamar/lulus verifikasi, jadi semua formasi masih berstatus Belum ada data pelamar. Begitu kolom itu tersedia, filter dan urutan pelamar langsung aktif.",
   gaji: "Rentang gaji hanya ditampilkan bila tercantum dalam pengumuman instansi. Beberapa instansi tidak mencantumkannya, sehingga tertulis \"Tidak tercantum di pengumuman instansi\".",
   update: "Data diperbarui berkala dari dokumen resmi instansi. Tanggal pada kartu ini menunjukkan pembaruan terakhir dataset portal.",
+  kelayakan: "Isi profilmu lalu tekan Cek Kelayakan. Lolos berarti semua syarat yang tercantum terpenuhi, Perlu Dicek berarti ada syarat yang tidak tercantum di pengumuman instansi, dan Tidak Lolos berarti ada syarat yang tidak terpenuhi.",
+  banding: "Pilih sampai tiga formasi untuk membandingkan kuota, gaji, syarat, dan tahapannya berdampingan.",
+  statistik: "Grafik dihitung langsung dari dataset formasi yang sama dengan Peta Formasi.",
+  instansi: "Pilih instansi untuk melihat seluruh formasinya beserta dokumen sumber pengumuman resminya.",
+  jadwal: "Jadwal dan tahapan diambil dari pengumuman instansi masing-masing; yang tidak tercantum ditampilkan apa adanya.",
 };
 const guide = {
   root: $("guide"), bubble: $("guide-bubble"), text: $("guide-text"),
@@ -328,7 +351,7 @@ const guide = {
 };
 let guideEnabled = localStorage.getItem("rfc-guide") !== "off";
 const PAGE_NAME = document.body.dataset.page || "home";
-const PAGE_GUIDE = { home: "beranda", formasi: "filter", fitur: "filter", konteks: "update" };
+const PAGE_GUIDE = { home: "beranda", formasi: "filter", fitur: "filter", konteks: "update", kelayakan: "kelayakan", banding: "banding", statistik: "statistik", instansi: "instansi", jadwal: "jadwal" };
 
 function showGuide(context) {
   if (!guideEnabled || !guide.bubble) return;
@@ -374,7 +397,7 @@ function bindTipButtons(scope) {
 /* ---------------- Init ---------------- */
 let debounce = null;
 const renderDebounced = () => { clearTimeout(debounce); debounce = setTimeout(() => render(true), 150); };
-for (const el of [els.fSearch, els.fInstansi, els.fJenjang, els.fJurusan, els.fKebutuhan, els.fSkb, els.fPelamar, els.fGaji, els.fSort]) {
+for (const el of [els.fSearch, els.fInstansi, els.fJenjang, els.fJurusan, els.fKebutuhan, els.fSkb, els.fPelamar, els.fGaji, els.fSort, els.fToefl, els.fIpk, els.fTinggi, els.fPenempatan, els.fFavorit]) {
   if (!el) continue;
   el.addEventListener("input", renderDebounced);
   el.addEventListener("change", () => render(true));
@@ -390,7 +413,18 @@ if (els.btnReset) els.btnReset.addEventListener("click", () => {
   els.fJurusan.value = ""; els.fKebutuhan.value = ""; els.fSkb.value = "";
   if (els.fPelamar) els.fPelamar.value = "";
   els.fGaji.value = ""; els.fSort.value = "kuota";
+  if (els.fToefl) els.fToefl.value = ""; if (els.fIpk) els.fIpk.value = "";
+  if (els.fTinggi) els.fTinggi.value = ""; if (els.fPenempatan) els.fPenempatan.value = "";
+  if (els.fFavorit) els.fFavorit.value = "";
   render(true);
+});
+if (els.btnEkspor) els.btnEkspor.addEventListener("click", () => {
+  const rows = [["Instansi","Jabatan","Jenjang","Kualifikasi","Kuota","Gaji Min","Gaji Max","Penempatan","IPK Min","TOEFL","Tinggi","SKB Tambahan"]];
+  for (const f of LAST_FILTERED) rows.push([f.instansi, f.jabatan, (f.jenjang||[]).join("/"), f.kualifikasi_pendidikan||"", f.kuota_total, f.gaji_min??"", f.gaji_max??"", f.penempatan||"", f.ipk_min??"", f.toefl??"", f.tinggi_min??"", f.skb_tambahan_flag??""]);
+  const csv = rows.map((r) => r.map((c) => `"${String(c).replaceAll('"','""')}"`).join(";")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff"+csv], { type: "text/csv;charset=utf-8" }));
+  a.download = "ruang-formasi-cpns.csv"; a.click(); URL.revokeObjectURL(a.href);
 });
 function applyUrlParams() {
   const p = new URLSearchParams(location.search);
@@ -434,6 +468,7 @@ if (PAGE_NAME === "formasi") {
     .then((json) => {
       DATA = json;
       renderStats();
+      if (els.pelamarStatus) els.pelamarStatus.textContent = (DATA.meta.catatan_sscasn || "Status pantauan pelamar belum tersedia.") + " Terakhir diperbarui: " + fmtDate(DATA.meta.updated_at) + ". Filter Sedikit/Banyak Pelamar aktif otomatis begitu data pelamar tersedia.";
       fillInstansi();
       applyUrlParams();
       render(true);
@@ -447,4 +482,195 @@ if (PAGE_NAME === "formasi") {
     .then((r) => { if (!r.ok) throw new Error("meta"); return r.json(); })
     .then((idx) => { DATA = { meta: idx.meta, formasi: [] }; renderStats(); })
     .catch(() => {});
+}
+
+/* ---------------- Halaman Kelayakan ---------------- */
+function ageFrom(dob) {
+  const t = new Date(dob), now = new Date();
+  let a = now.getFullYear() - t.getFullYear();
+  if (now < new Date(now.getFullYear(), t.getMonth(), t.getDate())) a -= 1;
+  return a;
+}
+function evalKelayakan(f, p) {
+  const reasons = [];
+  const add = (label, status, note) => reasons.push({ label, status, note });
+  if (p.age !== null) {
+    if (f.usia_min == null && f.usia_max == null) add("Usia", "cek", "Batas usia tidak tercantum di pengumuman instansi");
+    else if (p.age >= (f.usia_min ?? 0) && p.age <= (f.usia_max ?? 999)) add("Usia", "ok", `${p.age} tahun, dalam rentang ${f.usia_min ?? "–"}–${f.usia_max ?? "–"}`);
+    else add("Usia", "gagal", `${p.age} tahun, di luar rentang ${f.usia_min ?? "–"}–${f.usia_max ?? "–"}`);
+  }
+  if (p.jenjang) add("Jenjang", (f.jenjang || []).includes(p.jenjang) ? "ok" : "gagal", `Dibutuhkan: ${(f.jenjang || []).join(", ") || "–"}`);
+  if (p.jurusan) add("Jurusan", (f.kualifikasi_pendidikan || "").toLowerCase().includes(p.jurusan) ? "ok" : "gagal", "Kata kunci jurusan pada kualifikasi pendidikan");
+  if (p.ipk !== null) {
+    const im = parseNum(f.ipk_min);
+    if (im === null) add("IPK", "cek", "IPK minimum tidak tercantum di pengumuman instansi");
+    else add("IPK", p.ipk >= im ? "ok" : "gagal", `IPK-mu ${p.ipk}, minimum ${String(f.ipk_min)}`);
+  }
+  if (p.toefl !== null || f.toefl) {
+    const tm = toeflMin(f);
+    if (tm === null) add("Bahasa Inggris", "ok", "Tidak ada syarat sertifikat");
+    else if (tm === -1) add("Bahasa Inggris", "cek", `Syarat: ${f.toefl}`);
+    else if (p.toefl === null) add("Bahasa Inggris", "gagal", `Wajib sertifikat, minimum ITP/PBT ${tm}`);
+    else add("Bahasa Inggris", p.toefl >= tm ? "ok" : "gagal", `Skormu ${p.toefl}, minimum ${tm}`);
+  }
+  if (p.tinggi !== null || f.tinggi_min) {
+    const hm = tinggiMin(f, p.gender);
+    if (hm === null) add("Tinggi badan", "ok", "Tidak ada syarat tinggi");
+    else if (hm === -1) add("Tinggi badan", "cek", `Syarat: ${f.tinggi_min}`);
+    else if (p.tinggi === null) add("Tinggi badan", "cek", `Minimum ${hm} cm, tinggi badan belum diisi`);
+    else add("Tinggi badan", p.tinggi >= hm ? "ok" : "gagal", `Tinggimu ${p.tinggi} cm, minimum ${hm} cm`);
+  }
+  const status = reasons.some((r) => r.status === "gagal") ? "gagal" : reasons.some((r) => r.status === "cek") ? "cek" : "lolos";
+  return { status, reasons };
+}
+let K_RESULTS = [], K_TAB = "lolos";
+function renderKelayakan() {
+  const grid = $("k-grid"), empty = $("k-empty"), count = $("k-count");
+  const list = K_RESULTS.filter((r) => r.status === K_TAB);
+  const n = (s) => K_RESULTS.filter((r) => r.status === s).length;
+  count.textContent = K_RESULTS.length ? `Lolos ${n("lolos")} · Perlu Dicek ${n("cek")} · Tidak Lolos ${n("gagal")} dari ${K_RESULTS.length} formasi.` : "";
+  empty.hidden = list.length !== 0;
+  if (!list.length) empty.textContent = K_RESULTS.length ? "Tidak ada formasi pada kategori ini." : "Belum ada hasil. Isi profil lalu tekan Cek Kelayakan.";
+  grid.innerHTML = list.map(({ f, reasons }) => `
+    <article class="card k-card">
+      <span class="card-head"><span class="card-instansi">${esc(f.instansi)}</span><span class="chip chip-kuota">Kuota ${fmtNum(f.kuota_total)}</span></span>
+      <h3>${esc(f.jabatan)}</h3>
+      <ul class="k-reasons">${reasons.map((r) => `<li class="k-${r.status}"><b>${esc(r.label)}:</b> ${esc(r.note)}</li>`).join("")}</ul>
+    </article>`).join("");
+}
+function initKelayakan() {
+  document.querySelectorAll("[data-ktab]").forEach((b) => b.addEventListener("click", () => {
+    K_TAB = b.dataset.ktab;
+    document.querySelectorAll("[data-ktab]").forEach((x) => x.classList.toggle("is-active", x === b));
+    renderKelayakan();
+  }));
+  $("btn-cek").addEventListener("click", () => {
+    const dob = $("k-lahir").value;
+    const p = {
+      age: dob ? ageFrom(dob) : null,
+      gender: $("k-gender").value,
+      jenjang: $("k-jenjang").value,
+      jurusan: $("k-jurusan").value.trim().toLowerCase(),
+      ipk: $("k-ipk").value === "" ? null : Number($("k-ipk").value),
+      toefl: $("k-toefl").value === "" ? null : Number($("k-toefl").value),
+      tinggi: $("k-tinggi").value === "" ? null : Number($("k-tinggi").value),
+    };
+    K_RESULTS = DATA.formasi.map((f) => ({ f, ...evalKelayakan(f, p) }));
+    renderKelayakan();
+  });
+}
+
+/* ---------------- Halaman Banding ---------------- */
+function initBanding() {
+  const selects = [...document.querySelectorAll(".b-select")];
+  const fill = (sel, q) => {
+    const cur = sel.value;
+    const list = DATA.formasi.filter((f) => !q || `${f.jabatan} ${f.instansi}`.toLowerCase().includes(q)).slice(0, 60);
+    sel.innerHTML = `<option value="">— pilih formasi —</option>` + list.map((f) => `<option value="${esc(f.id)}">${esc(f.instansi)} — ${esc(f.jabatan)}</option>`).join("");
+    if (cur) sel.value = cur;
+  };
+  selects.forEach((s) => fill(s, ""));
+  document.querySelectorAll(".b-search").forEach((inp) => inp.addEventListener("input", () => {
+    fill(document.querySelector(`.b-select[data-b="${inp.dataset.b}"]`), inp.value.trim().toLowerCase());
+  }));
+  const render = async () => {
+    const ids = selects.map((s) => s.value).filter(Boolean);
+    const wrap = $("b-wrap"), count = $("b-count");
+    count.textContent = ids.length ? `${ids.length} formasi dipilih.` : "";
+    if (ids.length < 2) { wrap.innerHTML = `<p class="empty">Pilih minimal dua formasi untuk mulai membandingkan.</p>`; return; }
+    wrap.innerHTML = `<p class="modal-loading">Memuat detail…</p>`;
+    const items = [];
+    for (const id of ids) { try { items.push(await loadDetail(id)); } catch { items.push(DATA.formasi.find((x) => x.id === id)); } }
+    const row = (label, fn) => `<tr><th>${label}</th>${items.map((f) => `<td>${fn(f)}</td>`).join("")}</tr>`;
+    const v = (x) => x === null || x === undefined || x === "" ? `<span class="null-note">${NULL_TEXT}</span>` : esc(x);
+    wrap.innerHTML = `<div class="compare-scroll"><table class="compare-table">
+      <tr><th></th>${items.map((f) => `<th>${esc(f.instansi)}<br>${esc(f.jabatan)}</th>`).join("")}</tr>
+      ${row("Kuota total", (f) => fmtNum(f.kuota_total))}
+      ${row("Rincian kuota", (f) => kuotaLine(f))}
+      ${row("Jenjang", (f) => v((f.jenjang || []).join(", ")))}
+      ${row("Kualifikasi", (f) => v(f.kualifikasi_pendidikan))}
+      ${row("Gaji", (f) => f.gaji_min === null ? v(null) : `${fmtRp(f.gaji_min)} – ${fmtRp(f.gaji_max)}`)}
+      ${row("Penempatan", (f) => v(f.penempatan))}
+      ${row("IPK minimum", (f) => v(f.syarat?.ipk_min ?? f.ipk_min))}
+      ${row("Bahasa Inggris", (f) => v(f.syarat?.toefl ?? f.toefl))}
+      ${row("Tinggi badan", (f) => v(f.syarat?.tinggi_min ?? f.tinggi_min))}
+      ${row("SKB Tambahan", (f) => v(f.syarat?.skb_tambahan))}
+      ${row("Ikatan kerja", (f) => v(f.syarat?.ikatan_kerja ?? f.ikatan_kerja))}
+      ${row("Pelamar", (f) => esc(pelamarText(f)))}
+    </table></div>`;
+  };
+  selects.forEach((s) => s.addEventListener("change", render));
+}
+
+/* ---------------- Halaman Statistik ---------------- */
+function barChart(title, entries, fmt) {
+  const max = Math.max(1, ...entries.map((e) => e[1]));
+  return `<section class="panel reveal is-in"><h2>${title}</h2><div class="bars">${entries.map(([label, val]) => `
+    <div class="bar-row"><span class="bar-label">${esc(label)}</span><span class="bar-track"><span class="bar-fill" style="width:${Math.round(val / max * 100)}%"></span></span><span class="bar-val">${fmt(val)}</span></div>`).join("")}</div></section>`;
+}
+function initStatistik() {
+  renderStats();
+  const F = DATA.formasi;
+  const byInst = {}, byJen = {}, gajiBuckets = { "< 5 jt": 0, "5–8 jt": 0, "8–11 jt": 0, "> 11 jt": 0, "Tidak tercantum": 0 };
+  let skbAda = 0, skbTidak = 0, skbUnknown = 0;
+  const keb = { Umum: 0, Disabilitas: 0, "Cum Laude": 0, Papua: 0 };
+  for (const f of F) {
+    byInst[f.instansi] = (byInst[f.instansi] || 0) + (f.kuota_total || 0);
+    for (const j of f.jenjang || []) byJen[j] = (byJen[j] || 0) + 1;
+    const g = f.gaji_max;
+    if (g === null || g === undefined) gajiBuckets["Tidak tercantum"] += 1;
+    else if (g < 5e6) gajiBuckets["< 5 jt"] += 1; else if (g < 8e6) gajiBuckets["5–8 jt"] += 1; else if (g <= 11e6) gajiBuckets["8–11 jt"] += 1; else gajiBuckets["> 11 jt"] += 1;
+    const a = skbAda(f); if (a === true) skbAda += 1; else if (a === false) skbTidak += 1; else skbUnknown += 1;
+    keb.Umum += f.kuota_umum || 0; keb.Disabilitas += f.kuota_disabilitas || 0; keb["Cum Laude"] += f.kuota_cumlaude || 0; keb.Papua += f.kuota_papua || 0;
+  }
+  $("charts").innerHTML =
+    barChart("Total Kuota per Instansi", Object.entries(byInst).sort((a, b) => b[1] - a[1]), fmtNum) +
+    barChart("Jumlah Formasi per Jenjang", Object.entries(byJen).sort((a, b) => b[1] - a[1]), fmtNum) +
+    barChart("Kuota per Jenis Kebutuhan", Object.entries(keb), fmtNum) +
+    barChart("Sebaran Gaji Maksimum", Object.entries(gajiBuckets), fmtNum) +
+    barChart("SKB Tambahan", [["Ada SKB Tambahan", skbAda], ["Hanya SKB CAT", skbTidak], ["Tidak tercantum", skbUnknown]], fmtNum);
+}
+
+/* ---------------- Halaman Instansi & Jadwal ---------------- */
+function initInstansi() {
+  const grid = $("i-grid"), detail = $("i-detail");
+  grid.innerHTML = DATA.instansi.map((p) => `
+    <button type="button" class="card" data-instansi="${esc(p.instansi)}">
+      <span class="card-head"><span class="card-instansi">${esc(p.instansi)}</span><span class="chip chip-kuota">Kuota ${fmtNum(p.total_kuota)}</span></span>
+      <h3>${esc(p.instansi_nama)}</h3>
+      <span class="card-row"><span class="card-label">Formasi</span><span>${fmtNum(p.jumlah_formasi)} jabatan</span></span>
+      <span class="card-detail-link">Lihat semua formasi <span aria-hidden="true">→</span></span>
+    </button>`).join("");
+  grid.querySelectorAll("[data-instansi]").forEach((c) => c.addEventListener("click", () => {
+    const p = DATA.instansi.find((x) => x.instansi === c.dataset.instansi);
+    const list = DATA.formasi.filter((f) => f.instansi === p.instansi);
+    detail.hidden = false;
+    detail.innerHTML = `<h2>${esc(p.instansi_nama)}</h2>
+      <p>${fmtNum(p.jumlah_formasi)} jabatan · total kuota ${fmtNum(p.total_kuota)}</p>
+      ${p.sumber.map((s) => `<div class="sumber-box"><p><strong>Sumber dokumen:</strong> ${esc(s.file_pdf || "–")}</p><p>Nomor: ${esc(s.nomor_pengumuman || "–")} · Tanggal: ${esc(s.tanggal || "–")}</p></div>`).join("")}
+      <div class="grid">${list.map((f, i) => cardHtml(f, i)).join("")}</div>`;
+    detail.querySelectorAll(".card").forEach((card) => card.addEventListener("click", () => { location.href = "formasi.html?q=" + encodeURIComponent(card.querySelector("h3").textContent); }));
+    detail.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }));
+}
+function initJadwal() {
+  $("j-list").innerHTML = DATA.instansi.map((p) => `
+    <article class="jadwal-item">
+      <h3>${esc(p.instansi)} — ${esc(p.instansi_nama)}</h3>
+      <p><strong>Pendaftaran:</strong> ${p.jadwal.length ? p.jadwal.map(esc).join("; ") : `<span class="null-note">${NULL_TEXT}</span>`}</p>
+      <p><strong>Tahapan:</strong> ${p.tahapan.length ? p.tahapan.map(esc).join("; ") : `<span class="null-note">${NULL_TEXT}</span>`}</p>
+    </article>`).join("");
+}
+
+/* ---------------- Init halaman baru ---------------- */
+if (["kelayakan", "banding", "statistik"].includes(PAGE_NAME)) {
+  fetch("data/ringkas.json").then((r) => { if (!r.ok) throw new Error("ringkas"); return r.json(); })
+    .then((json) => { DATA = json; ({ kelayakan: initKelayakan, banding: initBanding, statistik: initStatistik })[PAGE_NAME](); })
+    .catch(() => {});
+}
+if (["instansi", "jadwal"].includes(PAGE_NAME)) {
+  Promise.all([
+    fetch("data/ringkas.json").then((r) => r.json()),
+    fetch("data/instansi.json").then((r) => r.json()),
+  ]).then(([ringkas, inst]) => { DATA = { ...ringkas, instansi: inst.instansi }; PAGE_NAME === "instansi" ? initInstansi() : initJadwal(); }).catch(() => {});
 }
