@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Peta Formasi — Ruang Formasi CPNS</title>
 <meta name="description" content="Peta formasi CPNS 2026: saring jabatan berdasarkan instansi, jenjang, jurusan, gaji, SKB, dan jumlah pelamar. Syarat lengkap dari pengumuman resmi instansi.">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L27 7 V16 C27 23 22 27 16 29 C10 27 5 23 5 16 V7 Z' fill='%233d4a2e'/%3E%3Cpath d='M16 8 C13 11 10 12 8 12 C11 13 13 15 14 18 L16 21 L18 18 C19 15 21 13 24 12 C22 12 19 11 16 8Z' fill='%23d8c49a'/%3E%3C/svg%3E">
 </head>
 <body data-page="formasi" data-guide-img="assets/armin.webp" data-guide-thumb="assets/armin-160.webp">
@@ -74,20 +74,20 @@
   <section class="panel reveal" id="peta" aria-label="Pencarian dan filter">
     <div class="panel-head"><h2>Peta Formasi</h2><button type="button" class="tip-btn" data-guide="filter" aria-label="Penjelasan filter">?</button></div>
     <div class="filters">
-      <label class="field field-wide"><span>Cari jabatan / kata kunci</span><input type="search" id="f-search" placeholder="mis. Pranata Komputer, Auditor, Sandiman" autocomplete="off"></label>
-      <label class="field"><span>Instansi</span><select id="f-instansi"><option value="">Semua instansi</option></select></label>
-      <label class="field"><span>Jenjang pendidikan</span><select id="f-jenjang"><option value="">Semua jenjang</option><option value="SLTA">SLTA/sederajat</option><option value="D-III">D-III</option><option value="D-IV">D-IV</option><option value="S-1">S-1</option><option value="S-2">S-2</option><option value="Profesi">Profesi</option></select></label>
-      <label class="field"><span>Jurusan (kata kunci)</span><input type="search" id="f-jurusan" placeholder="mis. Teknik Informatika" autocomplete="off"></label>
-      <label class="field"><span>Jenis kebutuhan</span><select id="f-kebutuhan"><option value="">Semua jenis</option><option value="umum">Umum</option><option value="disabilitas">Penyandang Disabilitas</option><option value="cumlaude">Cum Laude</option><option value="papua">Putra/Putri Papua</option></select></label>
-      <label class="field"><span>SKB Tambahan</span><select id="f-skb"><option value="">Semua</option><option value="ada">Ada SKB Tambahan</option><option value="tidak">Hanya SKB CAT</option></select></label>
-      <label class="field"><span>Jumlah pelamar</span><select id="f-pelamar"><option value="">Semua pelamar</option><option value="sedikit">Sedikit pelamar (rasio &lt; 10 per kursi)</option><option value="banyak">Banyak pelamar (rasio ≥ 20 per kursi)</option><option value="belum">Belum ada data pelamar</option></select></label>
-      <label class="field"><span>Gaji minimum (Rp)</span><input type="number" id="f-gaji" min="0" step="500000" placeholder="mis. 8000000"></label>
-      <label class="field"><span>Urutkan</span><select id="f-sort"><option value="kuota">Kuota terbesar</option><option value="gaji">Gaji tertinggi</option><option value="nama">Nama jabatan (A–Z)</option><option value="pelamar-sedikit">Pelamar tersedikit</option><option value="pelamar-banyak">Pelamar terbanyak</option><option value="rasio-rendah">Rasio persaingan terendah</option><option value="rasio-tinggi">Rasio persaingan tertinggi</option></select></label>
-      <label class="field"><span>Sertifikat bahasa Inggris</span><select id="f-toefl"><option value="">Semua</option><option value="tanpa">Tanpa syarat TOEFL/IELTS</option><option value="wajib">Wajib TOEFL/IELTS</option></select></label>
-      <label class="field"><span>IPK minimum maksimal</span><input type="number" id="f-ipk" min="0" max="4" step="0.25" placeholder="mis. 3,00"></label>
-      <label class="field"><span>Tinggi badan</span><select id="f-tinggi"><option value="">Semua</option><option value="tanpa">Tanpa syarat tinggi</option><option value="ada">Ada syarat tinggi</option></select></label>
-      <label class="field"><span>Penempatan (kata kunci)</span><input type="search" id="f-penempatan" placeholder="mis. Maluku" autocomplete="off"></label>
-      <label class="field"><span>Favorit saya</span><select id="f-favorit"><option value="">Semua formasi</option><option value="fav">Hanya favorit</option></select></label>
+      <label class="field field-wide"><span>Cari jabatan / kata kunci</span><input type="search" id="f-search" placeholder="mis. Pranata Komputer, Auditor, Sandiman" autocomplete="off"><small class="field-info">Ketik nama jabatan atau kata kunci, misalnya "Pranata Komputer".</small></label>
+      <label class="field"><span>Instansi</span><select id="f-instansi"><option value="">Semua instansi</option></select><small class="field-info">Ketik nama jabatan atau kata kunci, misalnya "Pranata Komputer".</small></label>
+      <label class="field"><span>Jenjang pendidikan</span><select id="f-jenjang"><option value="">Semua jenjang</option><option value="SLTA">SLTA/sederajat</option><option value="D-III">D-III</option><option value="D-IV">D-IV</option><option value="S-1">S-1</option><option value="S-2">S-2</option><option value="Profesi">Profesi</option></select><small class="field-info">Tampilkan formasi dari satu instansi saja, misalnya BPKP.</small></label>
+      <label class="field"><span>Jurusan (kata kunci)</span><input type="search" id="f-jurusan" placeholder="mis. Teknik Informatika" autocomplete="off"><small class="field-info">Kata kunci jurusan pada kualifikasi pendidikan, misalnya "Teknik Informatika".</small></label>
+      <label class="field"><span>Jenis kebutuhan</span><select id="f-kebutuhan"><option value="">Semua jenis</option><option value="umum">Umum</option><option value="disabilitas">Penyandang Disabilitas</option><option value="cumlaude">Cum Laude</option><option value="papua">Putra/Putri Papua</option></select><small class="field-info">Jenjang pendidikan yang dibutuhkan formasi, misalnya S-1 atau SLTA.</small></label>
+      <label class="field"><span>SKB Tambahan</span><select id="f-skb"><option value="">Semua</option><option value="ada">Ada SKB Tambahan</option><option value="tidak">Hanya SKB CAT</option></select><small class="field-info">Kata kunci jurusan pada kualifikasi pendidikan, misalnya "Teknik Informatika".</small></label>
+      <label class="field"><span>Jumlah pelamar</span><select id="f-pelamar"><option value="">Semua pelamar</option><option value="sedikit">Sedikit pelamar (rasio &lt; 10 per kursi)</option><option value="banyak">Banyak pelamar (rasio ≥ 20 per kursi)</option><option value="belum">Belum ada data pelamar</option></select><small class="field-info">Jalur kuota: Umum, Disabilitas, Cum Laude, atau Putra/Putri Papua.</small></label>
+      <label class="field"><span>Gaji minimum (Rp)</span><input type="number" id="f-gaji" min="0" step="500000" placeholder="mis. 8000000"><small class="field-info">Hanya tampilkan formasi dengan gaji maksimum minimal sebesar ini (dari pengumuman instansi).</small></label>
+      <label class="field"><span>Urutkan</span><select id="f-sort"><option value="kuota">Kuota terbesar</option><option value="gaji">Gaji tertinggi</option><option value="nama">Nama jabatan (A–Z)</option><option value="pelamar-sedikit">Pelamar tersedikit</option><option value="pelamar-banyak">Pelamar terbanyak</option><option value="rasio-rendah">Rasio persaingan terendah</option><option value="rasio-tinggi">Rasio persaingan tertinggi</option></select><small class="field-info">Ada SKB Tambahan berarti ada tes selain SKB CAT (psikotes, wawancara, dll). "Hanya SKB CAT" berarti tesnya hanya CAT.</small><small class="field-info">Urutan tampil kartu: kuota, gaji, nama, atau rasio persaingan.</small></label>
+      <label class="field"><span>Sertifikat bahasa Inggris</span><select id="f-toefl"><option value="">Semua</option><option value="tanpa">Tanpa syarat TOEFL/IELTS</option><option value="wajib">Wajib TOEFL/IELTS</option></select><small class="field-info">Sedikit = rasio di bawah 10 pelamar per kursi, Banyak = 20 ke atas. Aktif bila data pelamar tersedia di SSCASN.</small></label>
+      <label class="field"><span>IPK minimum maksimal</span><input type="number" id="f-ipk" min="0" max="4" step="0.25" placeholder="mis. 3,00"><small class="field-info">Hanya tampilkan formasi yang IPK minimumnya tidak lebih dari angka ini, misalnya 3,00.</small></label>
+      <label class="field"><span>Tinggi badan</span><select id="f-tinggi"><option value="">Semua</option><option value="tanpa">Tanpa syarat tinggi</option><option value="ada">Ada syarat tinggi</option></select><small class="field-info">Hanya tampilkan formasi dengan gaji maksimum minimal sebesar ini (dari pengumuman instansi).</small></label>
+      <label class="field"><span>Penempatan (kata kunci)</span><input type="search" id="f-penempatan" placeholder="mis. Maluku" autocomplete="off"><small class="field-info">Kata kunci unit/lokasi penempatan, misalnya "Maluku" atau "Jakarta".</small></label>
+      <label class="field"><span>Favorit saya</span><select id="f-favorit"><option value="">Semua formasi</option><option value="fav">Hanya favorit</option></select><small class="field-info">Urutan tampil kartu: kuota, gaji, nama, atau rasio persaingan.</small></label>
       <div class="field field-btn"><button type="button" class="btn" id="btn-reset">Atur Ulang Filter</button> <button type="button" class="btn-ghost" id="btn-ekspor">Ekspor CSV</button></div>
     </div>
     <p class="result-count" id="result-count" role="status"></p>
@@ -100,7 +100,7 @@
     </div>
     <p class="empty" id="empty" hidden>Tidak ada formasi yang cocok dengan filter. Coba longgarkan kata kunci atau atur ulang filter.</p>
     <div class="pagination-bar" id="pagination-bar">
-      <label class="show-entries">Show <select id="f-perpage" aria-label="Jumlah entri per halaman"><option value="12" selected>12</option><option value="24">24</option><option value="48">48</option><option value="96">96</option></select> entries</label>
+      <label class="show-entries">Show <select id="f-perpage" aria-label="Jumlah entri per halaman" title="Jumlah kartu yang tampil per halaman"><option value="12" selected>12</option><option value="24">24</option><option value="48">48</option><option value="96">96</option></select> entries</label>
       <p class="page-info" id="page-info" role="status"></p>
       <nav class="pagination" id="pagination" aria-label="Halaman daftar formasi"></nav>
     </div>
@@ -132,6 +132,6 @@
     <img src="assets/armin-160.webp" alt="" width="48" height="48" loading="lazy" decoding="async" onerror="this.remove()"><span aria-hidden="true">?</span>
   </button>
 </div>
-<script src="app.js?v=11" defer></script>
+<script src="app.js?v=12" defer></script>
 </body>
 </html>
