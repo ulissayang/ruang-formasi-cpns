@@ -158,6 +158,10 @@ function applyFilters() {
   return out;
 }
 
+function tesLine(f) {
+  const tes = f.tes || [];
+  return tes.length ? tes.map((t) => `<span class="chip chip-tes">${esc(t)}</span>`).join(" ") : `<span class="null-note">${NULL_TEXT}</span>`;
+}
 function kuotaLine(f) {
   const parts = [];
   if (f.kuota_umum) parts.push(`Umum <b>${fmtNum(f.kuota_umum)}</b>`);
@@ -185,6 +189,7 @@ function cardHtml(f, i) {
     <span class="card-rows">
       <span class="card-row"><span class="card-label">Kebutuhan</span><span>${kuotaLine(f)}</span></span>
       ${gaji}
+      <span class="card-row"><span class="card-label">Tes</span><span>${tesLine(f)}</span></span>
       <span class="card-row"><span class="card-label">Pelamar</span><span class="${f.pelamar_ms == null ? "null-note" : ""}">${esc(pelamarText(f))}${f.pelamar_ms != null ? ` <span class="chip chip-pelamar chip-pelamar-${pelamarKategori(f)}">${{sedikit:"Sedikit pelamar",banyak:"Banyak pelamar",sedang:"Pelamar sedang",belum:""}[pelamarKategori(f)]}</span>` : ""}</span></span>
     </span>
     <span class="card-detail-link">Lihat syarat lengkap <span aria-hidden="true">→</span></span>
@@ -264,7 +269,9 @@ async function loadDetail(id) {
     CHUNK_CACHE.set(chunkPath, json.formasi || []);
     for (const item of json.formasi || []) DETAIL_CACHE.set(item.id, item);
   }
-  return DETAIL_CACHE.get(id) || ringkas;
+  const detail = DETAIL_CACHE.get(id) || ringkas;
+  if (!detail.tes && ringkas.tes) detail.tes = ringkas.tes;
+  return detail;
 }
 
 async function openDetail(id) {
@@ -309,6 +316,7 @@ async function openDetail(id) {
       ${row("Pengalaman / sertifikat khusus", valOrNull(s.pengalaman_sertifikat))}
       ${row("Ikatan wajib kerja", valOrNull(s.ikatan_kerja))}
       ${row("Jadwal pendaftaran", valOrNull(s.jadwal_pendaftaran))}
+      ${row("Tes yang dilalui", tesLine(f))}
       ${row("Tahapan seleksi", valOrNull(s.tahapan_seleksi))}
       ${row("SKB Tambahan", valOrNull(s.skb_tambahan))}
       ${row("Syarat formasi disabilitas", valOrNull(s.syarat_disabilitas))}
@@ -594,6 +602,7 @@ function initBanding() {
       ${row("IPK minimum", (f) => v(f.syarat?.ipk_min ?? f.ipk_min))}
       ${row("Bahasa Inggris", (f) => v(f.syarat?.toefl ?? f.toefl))}
       ${row("Tinggi badan", (f) => v(f.syarat?.tinggi_min ?? f.tinggi_min))}
+      ${row("Tes yang dilalui", (f) => (f.tes || []).length ? esc(f.tes.join(" · ")) : v(null))}
       ${row("SKB Tambahan", (f) => v(f.syarat?.skb_tambahan))}
       ${row("Ikatan kerja", (f) => v(f.syarat?.ikatan_kerja ?? f.ikatan_kerja))}
       ${row("Pelamar", (f) => esc(pelamarText(f)))}
@@ -647,6 +656,8 @@ function initInstansi() {
     detail.hidden = false;
     detail.innerHTML = `<h2>${esc(p.instansi_nama)}</h2>
       <p>${fmtNum(p.jumlah_formasi)} jabatan · total kuota ${fmtNum(p.total_kuota)}</p>
+      <p><strong>Tes yang dilalui:</strong> ${(p.tes || []).length ? p.tes.map((t) => `<span class="chip chip-tes">${esc(t)}</span>`).join(" ") : `<span class="null-note">${NULL_TEXT}</span>`}</p>
+      ${(p.skb || []).map((t) => `<p class="konteks-note">SKB: ${esc(t)}</p>`).join("")}
       ${p.sumber.map((s) => `<div class="sumber-box"><p><strong>Sumber dokumen:</strong> ${esc(s.file_pdf || "–")}</p><p>Nomor: ${esc(s.nomor_pengumuman || "–")} · Tanggal: ${esc(s.tanggal || "–")}</p></div>`).join("")}
       <div class="grid">${list.map((f, i) => cardHtml(f, i)).join("")}</div>`;
     detail.querySelectorAll(".card").forEach((card) => card.addEventListener("click", () => { location.href = "formasi.html?q=" + encodeURIComponent(card.querySelector("h3").textContent); }));
@@ -659,6 +670,7 @@ function initJadwal() {
       <h3>${esc(p.instansi)} — ${esc(p.instansi_nama)}</h3>
       <p><strong>Pendaftaran:</strong> ${p.jadwal.length ? p.jadwal.map(esc).join("; ") : `<span class="null-note">${NULL_TEXT}</span>`}</p>
       <p><strong>Tahapan:</strong> ${p.tahapan.length ? p.tahapan.map(esc).join("; ") : `<span class="null-note">${NULL_TEXT}</span>`}</p>
+      <p><strong>Tes yang dilalui:</strong> ${(p.tes || []).length ? p.tes.map((t) => `<span class="chip chip-tes">${esc(t)}</span>`).join(" ") : `<span class="null-note">${NULL_TEXT}</span>`}</p>
     </article>`).join("");
 }
 
