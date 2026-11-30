@@ -28,6 +28,11 @@
     <nav class="topnav" aria-label="Navigasi utama">
       <a href="index.html" class="topnav-link" data-nav="home">Home</a>
       <a href="formasi.html" class="topnav-link is-active" data-nav="formasi">Peta Formasi</a>
+      <a href="kelayakan.html" class="topnav-link" data-nav="kelayakan">Kelayakan</a>
+      <a href="banding.html" class="topnav-link" data-nav="banding">Banding</a>
+      <a href="statistik.html" class="topnav-link" data-nav="statistik">Statistik</a>
+      <a href="instansi.html" class="topnav-link" data-nav="instansi">Instansi</a>
+      <a href="jadwal.html" class="topnav-link" data-nav="jadwal">Jadwal</a>
       <a href="fitur.html" class="topnav-link" data-nav="fitur">Fitur</a>
       <a href="konteks.html" class="topnav-link" data-nav="konteks">Konteks</a>
     </nav>
@@ -62,6 +67,11 @@
   </section>
   <p class="sscasn-note" id="sscasn-note"></p>
 
+  <section class="panel reveal" aria-label="Pantauan pelamar">
+    <div class="panel-head"><h2>Pantauan Pelamar</h2><button type="button" class="tip-btn" data-guide="pelamar" aria-label="Penjelasan data pelamar">?</button></div>
+    <p class="konteks-note" id="pelamar-status">Memuat status pantauan…</p>
+  </section>
+
   <section class="panel reveal" id="peta" aria-label="Pencarian dan filter">
     <div class="panel-head"><h2>Peta Formasi</h2><button type="button" class="tip-btn" data-guide="filter" aria-label="Penjelasan filter">?</button></div>
     <div class="filters">
@@ -74,7 +84,12 @@
       <label class="field"><span>Jumlah pelamar</span><select id="f-pelamar"><option value="">Semua pelamar</option><option value="sedikit">Sedikit pelamar (rasio &lt; 10 per kursi)</option><option value="banyak">Banyak pelamar (rasio ≥ 20 per kursi)</option><option value="belum">Belum ada data pelamar</option></select></label>
       <label class="field"><span>Gaji minimum (Rp)</span><input type="number" id="f-gaji" min="0" step="500000" placeholder="mis. 8000000"></label>
       <label class="field"><span>Urutkan</span><select id="f-sort"><option value="kuota">Kuota terbesar</option><option value="gaji">Gaji tertinggi</option><option value="nama">Nama jabatan (A–Z)</option><option value="pelamar-sedikit">Pelamar tersedikit</option><option value="pelamar-banyak">Pelamar terbanyak</option><option value="rasio-rendah">Rasio persaingan terendah</option><option value="rasio-tinggi">Rasio persaingan tertinggi</option></select></label>
-      <div class="field field-btn"><button type="button" class="btn" id="btn-reset">Atur Ulang Filter</button></div>
+      <label class="field"><span>Sertifikat bahasa Inggris</span><select id="f-toefl"><option value="">Semua</option><option value="tanpa">Tanpa syarat TOEFL/IELTS</option><option value="wajib">Wajib TOEFL/IELTS</option></select></label>
+      <label class="field"><span>IPK minimum maksimal</span><input type="number" id="f-ipk" min="0" max="4" step="0.25" placeholder="mis. 3,00"></label>
+      <label class="field"><span>Tinggi badan</span><select id="f-tinggi"><option value="">Semua</option><option value="tanpa">Tanpa syarat tinggi</option><option value="ada">Ada syarat tinggi</option></select></label>
+      <label class="field"><span>Penempatan (kata kunci)</span><input type="search" id="f-penempatan" placeholder="mis. Maluku" autocomplete="off"></label>
+      <label class="field"><span>Favorit saya</span><select id="f-favorit"><option value="">Semua formasi</option><option value="fav">Hanya favorit</option></select></label>
+      <div class="field field-btn"><button type="button" class="btn" id="btn-reset">Atur Ulang Filter</button> <button type="button" class="btn-ghost" id="btn-ekspor">Ekspor CSV</button></div>
     </div>
     <p class="result-count" id="result-count" role="status"></p>
   </section>
