@@ -460,3 +460,5 @@ a.btn, a.btn-ghost, .btn, .btn-ghost, .hero-btn, .hero-btn-ghost, .topnav-link, 
 .jadwal-item:first-of-type { border-top: none; }
 .jadwal-item h3 { margin: 0 0 6px; font-size: 1rem; }
 .jadwal-item p { margin: 4px 0; line-height: 1.6; }
+
+.chip-tes { background: var(--surface-2); border: 1px solid var(--border); font-size: .72rem; margin: 1px 2px 1px 0; }
