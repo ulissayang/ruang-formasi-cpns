@@ -7,7 +7,7 @@
  * (verifikasi 30 November 2026: halaman daftar-formasi tidak memperlihatkan
  * endpoint JSON, dan belum ada kolom jumlah pelamar/lulus verifikasi).
  * Sesuai aturan proyek: JANGAN menebak endpoint. Skrip ini saat ini hanya:
- *   1. memvalidasi data/formasi.json yang ada,
+ *   1. memvalidasi data/index.json + chunk data/formasi-*.json yang ada,
  *   2. memperbarui meta.updated_at,
  *   3. melaporkan apakah field pelamar/rasio sudah terisi.
  *
@@ -20,14 +20,14 @@
  *     Bila belum muncul, biarkan null (portal menampilkan "Belum tersedia di SSCASN").
  *   - JANGAN menimpa syarat lamaran dari PDF instansi; SSCASN hanya melengkapi
  *     gaji/usia/kebutuhan per penempatan dengan label sumber per field.
- *   - Tulis ulang data/formasi.json (JSON kompak) hanya bila ada perubahan.
+ *   - Tulis ulang chunk data/formasi-*.json hanya bila ada perubahan.
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const dataPath = join(root, "data", "formasi.json");
+const indexPath = join(root, "data", "index.json");
 
 const REQUIRED_TOP = ["meta", "formasi"];
 const REQUIRED_FORMASI = ["id", "instansi", "jabatan", "kualifikasi_pendidikan", "syarat", "sumber"];
@@ -51,8 +51,15 @@ async function fetchSscasn() {
 }
 
 async function main() {
-  const raw = await readFile(dataPath, "utf8");
-  const data = JSON.parse(raw);
+  const idx = JSON.parse(await readFile(indexPath, "utf8"));
+  const chunks = idx.files || idx.chunks || idx.meta?.chunks || [];
+  const formasi = [];
+  for (const c of chunks) {
+    const name = (typeof c === "string" ? c : c.file).replace(/^data\//, "");
+    const part = JSON.parse(await readFile(join(root, "data", name), "utf8"));
+    formasi.push(...(part.formasi || []));
+  }
+  const data = { meta: idx.meta, formasi };
   const errors = validate(data);
   if (errors.length) {
     console.error("Validasi GAGAL:\n- " + errors.join("\n- "));
@@ -67,9 +74,9 @@ async function main() {
 
   const now = new Date();
   const wit = new Date(now.getTime() + 9 * 60 * 60 * 1000);
-  data.meta.updated_at = wit.toISOString().replace("Z", "+09:00");
-  await writeFile(dataPath, JSON.stringify(data), "utf8");
-  console.log("meta.updated_at diperbarui:", data.meta.updated_at);
+  idx.meta.updated_at = wit.toISOString().replace("Z", "+09:00");
+  await writeFile(indexPath, JSON.stringify(idx), "utf8");
+  console.log("meta.updated_at diperbarui:", idx.meta.updated_at);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });
