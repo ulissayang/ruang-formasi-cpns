@@ -706,3 +706,29 @@ if (["instansi", "jadwal"].includes(PAGE_NAME)) {
     fetch("data/instansi.json").then((r) => r.json()),
   ]).then(([ringkas, inst]) => { DATA = { ...ringkas, instansi: inst.instansi }; PAGE_NAME === "instansi" ? initInstansi() : initJadwal(); }).catch(() => {});
 }
+
+/* Penghitung pengunjung kedua situs (Ruang Formasi CPNS + Ruang CPNS tryout).
+   Kunjungan dicatat sekali per hari per perangkat; angka tampil di footer. */
+(function () {
+  var API = "https://cpns-tryout-api.ulissleksmart.workers.dev";
+  try {
+    var day = new Date().toISOString().slice(0, 10);
+    if (localStorage.getItem("rfc_visit_day") !== day) {
+      localStorage.setItem("rfc_visit_day", day);
+      fetch(API + "/api/v1/stats/visit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ site: "portal" }) }).catch(function () {});
+    }
+  } catch (e) {}
+  fetch(API + "/api/v1/stats/visits")
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var v = d && d.data; if (!v) return;
+      var foot = document.querySelector("footer.footer") || document.querySelector("footer");
+      if (!foot) return;
+      var el = document.createElement("div");
+      el.className = "visit-counts";
+      el.style.cssText = "margin-top:6px;font-size:12px;opacity:.75";
+      el.textContent = "Pengunjung — Ruang Formasi CPNS: " + Number(v.portal || 0).toLocaleString("id-ID") + " · Ruang CPNS (tryout): " + Number(v.tryout || 0).toLocaleString("id-ID");
+      foot.appendChild(el);
+    })
+    .catch(function () {});
+})();
