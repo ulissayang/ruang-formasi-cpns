@@ -277,8 +277,10 @@ els.btnReset.addEventListener("click", () => {
 setGuideEnabled(guideEnabled);
 bindTipButtons(document);
 
-fetch("data/formasi.json")
+fetch("data/index.json")
   .then((r) => { if (!r.ok) throw new Error("Gagal memuat data"); return r.json(); })
+  .then((idx) => Promise.all(idx.files.map((f) => fetch(f).then((r) => { if (!r.ok) throw new Error("Gagal memuat data"); return r.json(); })))
+    .then((parts) => ({ meta: idx.meta, formasi: parts.flatMap((p) => p.formasi) })))
   .then((json) => {
     DATA = json;
     renderStats();
