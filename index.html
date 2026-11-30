@@ -24,6 +24,12 @@
         <p class="tagline">Peta Formasi CPNS 2026 — data dari pengumuman resmi instansi</p>
       </div>
     </div>
+    <nav class="topnav" aria-label="Navigasi utama">
+      <a href="#home" class="topnav-link is-active">Home</a>
+      <a href="#peta" class="topnav-link">Peta Formasi</a>
+      <a href="#fitur" class="topnav-link">Fitur</a>
+      <a href="#konteks" class="topnav-link">Konteks</a>
+    </nav>
     <div class="topbar-actions">
       <button type="button" class="btn-ghost" id="btn-guide-toggle" aria-pressed="true">Pemandu: Aktif</button>
     </div>
@@ -31,6 +37,53 @@
 </header>
 
 <main class="wrap">
+
+  <!-- Home / Beranda -->
+  <section class="hero reveal" id="home" aria-label="Beranda Ruang Formasi CPNS">
+    <picture class="hero-media">
+      <source srcset="assets/hero-800.webp" media="(max-width: 720px)">
+      <img src="assets/hero.webp" alt="Mikasa Ackerman memegang peta formasi di depan gerbang kota berdinding" width="1600" height="533" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="hero-overlay">
+      <p class="hero-kicker">Portal Analisa CPNS 2026</p>
+      <h2 class="hero-title">Temukan formasi yang benar-benar cocok untukmu.</h2>
+      <p class="hero-desc">Jabatan, kuota, gaji, dan syarat lengkap diambil dari pengumuman resmi tiap instansi — bukan syarat umum. Saring berdasarkan jurusan, jenjang, gaji, dan SKB, lalu buka detailnya satu per satu.</p>
+      <div class="hero-cta">
+        <a class="btn hero-btn" href="#peta">Jelajahi Peta Formasi</a>
+        <button type="button" class="btn-ghost hero-btn-ghost" id="btn-preset-ti">Cari Teknik Informatika</button>
+        <button type="button" class="btn-ghost hero-btn-ghost" id="btn-preset-s1">Formasi S-1 Saja</button>
+        <button type="button" class="btn-ghost hero-btn-ghost" id="btn-preset-sepi">Sedikit Pelamar</button>
+      </div>
+      <p class="hero-note">Data dimuat ringan: daftar tampil per halaman, detail syarat baru dimuat saat kartu dibuka.</p>
+    </div>
+  </section>
+
+  <section class="features reveal" id="fitur" aria-label="Fitur portal">
+    <article class="feature-card">
+      <span class="feature-ico" aria-hidden="true">⌖</span>
+      <h3>Filter Lengkap</h3>
+      <p>Instansi, jenjang, jurusan, jenis kebutuhan, gaji minimum, dan SKB Tambahan.</p>
+      <button type="button" class="tip-btn" data-guide="filter" aria-label="Penjelasan filter">?</button>
+    </article>
+    <article class="feature-card">
+      <span class="feature-ico" aria-hidden="true">▤</span>
+      <h3>Syarat per Instansi</h3>
+      <p>Usia, IPK, TOEFL, tinggi, ikatan kerja, dan tahapan — persis dari PDF instansi.</p>
+      <button type="button" class="tip-btn" data-guide="syarat" aria-label="Penjelasan syarat">?</button>
+    </article>
+    <article class="feature-card">
+      <span class="feature-ico" aria-hidden="true">◈</span>
+      <h3>Kuota &amp; Gaji</h3>
+      <p>Kuota dipecah Umum, Disabilitas, Cum Laude, dan Papua, lengkap dengan rentang gaji bila tercantum.</p>
+      <button type="button" class="tip-btn" data-guide="gaji" aria-label="Penjelasan gaji">?</button>
+    </article>
+    <article class="feature-card">
+      <span class="feature-ico" aria-hidden="true">◎</span>
+      <h3>Pantauan Pelamar</h3>
+      <p>Jumlah pelamar dan rasio persaingan ditampilkan begitu kolomnya tersedia di SSCASN.</p>
+      <button type="button" class="tip-btn" data-guide="pelamar" aria-label="Penjelasan data pelamar">?</button>
+    </article>
+  </section>
 
   <!-- Markas Data: statistik -->
   <section class="stats" aria-label="Ringkasan data">
@@ -56,7 +109,7 @@
   <p class="sscasn-note" id="sscasn-note"></p>
 
   <!-- Pencarian & Filter -->
-  <section class="panel" aria-label="Pencarian dan filter">
+  <section class="panel reveal" id="peta" aria-label="Pencarian dan filter">
     <div class="panel-head">
       <h2>Peta Formasi</h2>
       <button type="button" class="tip-btn" data-guide="filter" aria-label="Penjelasan filter">?</button>
@@ -105,6 +158,15 @@
         </select>
       </label>
       <label class="field">
+        <span>Jumlah pelamar</span>
+        <select id="f-pelamar">
+          <option value="">Semua pelamar</option>
+          <option value="sedikit">Sedikit pelamar (rasio &lt; 10 per kursi)</option>
+          <option value="banyak">Banyak pelamar (rasio ≥ 20 per kursi)</option>
+          <option value="belum">Belum ada data pelamar</option>
+        </select>
+      </label>
+      <label class="field">
         <span>Gaji minimum (Rp)</span>
         <input type="number" id="f-gaji" min="0" step="500000" placeholder="mis. 8000000">
       </label>
@@ -114,6 +176,10 @@
           <option value="kuota">Kuota terbesar</option>
           <option value="gaji">Gaji tertinggi</option>
           <option value="nama">Nama jabatan (A–Z)</option>
+          <option value="pelamar-sedikit">Pelamar tersedikit</option>
+          <option value="pelamar-banyak">Pelamar terbanyak</option>
+          <option value="rasio-rendah">Rasio persaingan terendah</option>
+          <option value="rasio-tinggi">Rasio persaingan tertinggi</option>
         </select>
       </label>
       <div class="field field-btn">
@@ -125,12 +191,28 @@
 
   <!-- Daftar formasi -->
   <section aria-label="Daftar formasi">
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid" aria-live="polite">
+      <div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div>
+      <div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div>
+    </div>
     <p class="empty" id="empty" hidden>Tidak ada formasi yang cocok dengan filter. Coba longgarkan kata kunci atau atur ulang filter.</p>
+    <div class="pagination-bar" id="pagination-bar">
+      <label class="show-entries">Show
+        <select id="f-perpage" aria-label="Jumlah entri per halaman">
+          <option value="12" selected>12</option>
+          <option value="24">24</option>
+          <option value="48">48</option>
+          <option value="96">96</option>
+        </select>
+        entries
+      </label>
+      <p class="page-info" id="page-info" role="status"></p>
+      <nav class="pagination" id="pagination" aria-label="Halaman daftar formasi"></nav>
+    </div>
   </section>
 
   <!-- Konteks nasional -->
-  <section class="panel konteks" aria-label="Konteks mekanisme nasional">
+  <section class="panel konteks reveal" id="konteks" aria-label="Konteks mekanisme nasional">
     <h2 id="konteks-judul">Konteks Nasional</h2>
     <p id="konteks-isi"></p>
     <p class="konteks-note">Bagian ini hanya konteks mekanisme seleksi nasional (KepmenPANRB 674/2026) dan <strong>bukan</strong> syarat lamaran per jabatan. Syarat yang berlaku untuk setiap formasi adalah syarat pada pengumuman instansi masing-masing, sebagaimana ditampilkan pada detail formasi.</p>
@@ -155,7 +237,7 @@
   <div class="guide-bubble" id="guide-bubble" hidden>
     <button type="button" class="guide-close" id="guide-close" aria-label="Tutup pemandu">×</button>
     <div class="guide-body">
-      <img class="guide-img" id="guide-img" src="assets/guide.png" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <img class="guide-img" id="guide-img" src="assets/guide.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
       <svg class="guide-fallback" id="guide-fallback" viewBox="0 0 72 72" aria-hidden="true" hidden>
         <circle cx="36" cy="26" r="12" fill="currentColor" opacity=".85"/>
         <path d="M14 62 C16 46 24 40 36 40 C48 40 56 46 58 62 Z" fill="currentColor" opacity=".85"/>
@@ -166,7 +248,7 @@
     <button type="button" class="guide-off" id="guide-off">Matikan pemandu</button>
   </div>
   <button type="button" class="guide-btn" id="guide-btn" aria-label="Buka pemandu" aria-expanded="false">
-    <img src="assets/guide.png" alt="" width="48" height="48" loading="lazy" decoding="async" onerror="this.remove()">
+    <img src="assets/guide-160.webp" alt="" width="48" height="48" loading="lazy" decoding="async" onerror="this.remove()">
     <span aria-hidden="true">?</span>
   </button>
 </div>
