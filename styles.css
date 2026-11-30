@@ -424,3 +424,39 @@ body { animation: pageIn .45s ease both; }
 
 /* Semua tombol/tautan tombol tanpa garis bawah */
 a.btn, a.btn-ghost, .btn, .btn-ghost, .hero-btn, .hero-btn-ghost, .topnav-link, .guide-off, .page-btn { text-decoration: none; }
+
+/* Navigasi banyak halaman: geser horizontal di layar kecil */
+.topnav { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: thin; padding-bottom: 4px; }
+.topnav-link { white-space: nowrap; }
+
+/* Bintang favorit pada kartu */
+.fav-star { font-size: 1.15rem; line-height: 1; color: var(--muted); cursor: pointer; padding: 2px 4px; }
+.fav-star.is-fav { color: #d9a521; }
+
+/* Kelayakan */
+.k-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 12px; }
+.k-tab { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 8px 16px; cursor: pointer; font: inherit; }
+.k-tab.is-active { background: var(--accent); color: var(--on-accent, #fff); border-color: var(--accent); }
+.k-card { text-align: left; cursor: default; }
+.k-reasons { margin: 8px 0 0; padding-left: 18px; line-height: 1.55; font-size: .88rem; }
+.k-ok { color: #2e7d32; } .k-gagal { color: #b3261e; } .k-cek { color: #8a6d1a; }
+@media (prefers-color-scheme: dark) { .k-ok { color: #81c784; } .k-gagal { color: #ef9a9a; } .k-cek { color: #ffd54f; } }
+
+/* Banding */
+.compare-scroll { overflow-x: auto; }
+.compare-table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .9rem; }
+.compare-table th, .compare-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; line-height: 1.5; }
+.compare-table th { background: var(--surface-2); }
+
+/* Statistik: batang CSS */
+.bars { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.bar-row { display: grid; grid-template-columns: minmax(110px, 1fr) 2fr 64px; gap: 10px; align-items: center; font-size: .88rem; }
+.bar-track { background: var(--surface-2); border-radius: 999px; height: 16px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); border-radius: 999px; transition: width .6s ease; }
+.bar-val { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Jadwal */
+.jadwal-item { border-top: 1px solid var(--border); padding: 12px 0; }
+.jadwal-item:first-of-type { border-top: none; }
+.jadwal-item h3 { margin: 0 0 6px; font-size: 1rem; }
+.jadwal-item p { margin: 4px 0; line-height: 1.6; }
