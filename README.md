@@ -11,7 +11,10 @@ GitHub lalu di-online-kan lewat Cloudflare Pages.
 
 | Berkas | Fungsi |
 |---|---|
-| `index.html` | Struktur halaman portal |
+| `index.html` | Halaman Home (Mikasa) — hero, statistik, pintasan fitur & tokoh |
+| `formasi.html` | Halaman Peta Formasi (Armin) — filter, daftar Show entries, detail |
+| `fitur.html` | Halaman Fitur (Hange) — penjelasan fitur & cara memakai |
+| `konteks.html` | Halaman Konteks Nasional (Erwin) — konteks KepmenPANRB 674/2026 |
 | `styles.css` | Tema visual (hijau militer + perkamen, terang/gelap mengikuti sistem) |
 | `app.js` | Logika filter, kartu, detail, dan pemandu |
 | `data/formasi.json` | Dataset formasi (sumber kebenaran portal) |
