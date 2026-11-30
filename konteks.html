@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konteks Nasional — Ruang Formasi CPNS</title>
+<meta name="description" content="Konteks mekanisme seleksi CPNS 2026 nasional (KepmenPANRB 674/2026): ambang SKD dan bobot SKD/SKB. Bukan syarat lamaran per jabatan.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L27 7 V16 C27 23 22 27 16 29 C10 27 5 23 5 16 V7 Z' fill='%233d4a2e'/%3E%3Cpath d='M16 8 C13 11 10 12 8 12 C11 13 13 15 14 18 L16 21 L18 18 C19 15 21 13 24 12 C22 12 19 11 16 8Z' fill='%23d8c49a'/%3E%3C/svg%3E">
+</head>
+<body data-page="konteks" data-guide-img="assets/erwin.webp" data-guide-thumb="assets/erwin-160.webp" data-guide-name="Erwin">
+
+<header class="topbar wall">
+  <div class="wall-battlements" aria-hidden="true"></div>
+  <span class="torch torch-left" aria-hidden="true"></span><span class="torch torch-right" aria-hidden="true"></span>
+  <div class="wrap topbar-inner">
+    <a class="brand brand-link" href="index.html">
+      <svg class="emblem" viewBox="0 0 64 64" role="img" aria-label="Emblem Ruang Formasi CPNS"><path d="M32 4 L56 12 V32 C56 46 46 55 32 60 C18 55 8 46 8 32 V12 Z" fill="none" stroke="currentColor" stroke-width="3"/><path class="emblem-wings" d="M32 14 C27 19 21 21 15 21 C20 24 24 28 27 33 L32 40 L37 33 C40 28 44 24 49 21 C43 21 37 19 32 14 Z" fill="currentColor"/><path d="M32 44 L32 50" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      <span><span class="brand-title">Ruang Formasi CPNS</span><span class="tagline">Peta Formasi CPNS 2026 — data dari pengumuman resmi instansi</span></span>
+    </a>
+    <nav class="topnav" aria-label="Navigasi utama">
+      <a href="index.html" class="topnav-link" data-nav="home">Home</a>
+      <a href="formasi.html" class="topnav-link" data-nav="formasi">Peta Formasi</a>
+      <a href="fitur.html" class="topnav-link" data-nav="fitur">Fitur</a>
+      <a href="konteks.html" class="topnav-link is-active" data-nav="konteks">Konteks</a>
+    </nav>
+    <div class="topbar-actions"><button type="button" class="btn-ghost" id="btn-guide-toggle" aria-pressed="true">Pemandu: Aktif</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="page-hero reveal" aria-label="Konteks nasional">
+    <div class="page-hero-text">
+      <p class="hero-kicker">Konteks Nasional</p>
+      <h2 class="page-hero-title">Lihat tembok besarnya sebelum memilih gerbang.</h2>
+      <p class="hero-desc">Erwin berdiri di atas tembok: halaman ini hanya konteks mekanisme seleksi nasional. Syarat yang menentukan kelolosan lamaranmu tetap syarat pada pengumuman instansi masing-masing.</p>
+      <div class="hero-cta"><a class="btn hero-btn" href="formasi.html">Kembali ke Peta Formasi</a></div>
+    </div>
+    <figure class="page-hero-media float-slow">
+      <img src="assets/erwin.webp" alt="Erwin Smith berdiri di atas tembok kota saat senja" width="640" height="960" loading="lazy" decoding="async">
+      <figcaption>Erwin Smith — komandan konteks nasional</figcaption>
+    </figure>
+  </section>
+
+  <section class="panel konteks reveal" aria-label="Konteks mekanisme nasional">
+    <h2 id="konteks-judul">Konteks Nasional</h2>
+    <p id="konteks-isi">Memuat konteks nasional…</p>
+    <p class="konteks-note">Bagian ini hanya konteks mekanisme seleksi nasional (KepmenPANRB 674/2026) dan <strong>bukan</strong> syarat lamaran per jabatan. Syarat yang berlaku untuk setiap formasi adalah syarat pada pengumuman instansi masing-masing, sebagaimana ditampilkan pada detail formasi.</p>
+  </section>
+
+  <section class="panel reveal" aria-label="Ambang SKD">
+    <h2>Ambang SKD (Konteks Nasional)</h2>
+    <div class="detail-grid">
+      <div class="detail-row"><dt>TWK</dt><dd>65 dari 150 (30 soal) — jalur umum</dd></div>
+      <div class="detail-row"><dt>TIU</dt><dd>80 dari 175 (35 soal) — jalur umum</dd></div>
+      <div class="detail-row"><dt>TKP</dt><dd>166 dari 225 (45 soal) — jalur umum</dd></div>
+      <div class="detail-row"><dt>Bobot</dt><dd>SKD 40% dan SKB 60%</dd></div>
+    </div>
+    <p class="konteks-note">Angka di atas adalah konteks dari KepmenPANRB 674/2026. Ketentuan khusus per jalur dan per instansi mengikuti dokumen resmi masing-masing.</p>
+  </section>
+
+  <footer class="footer">
+    <p><strong>Ruang Formasi CPNS</strong> — portal analisa mandiri. Selalu periksa dokumen resmi instansi dan laman SSCASN sebelum mendaftar.</p>
+    <p class="footer-guide"><button type="button" class="btn-ghost" id="btn-guide-on" hidden>Nyalakan Pemandu</button></p>
+  </footer>
+</main>
+
+<div class="guide" id="guide">
+  <div class="guide-bubble" id="guide-bubble" hidden>
+    <button type="button" class="guide-close" id="guide-close" aria-label="Tutup pemandu">×</button>
+    <div class="guide-body">
+      <img class="guide-img" id="guide-img" src="assets/erwin.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <p class="guide-text" id="guide-text"></p>
+    </div>
+    <button type="button" class="guide-off" id="guide-off">Matikan pemandu</button>
+  </div>
+  <button type="button" class="guide-btn" id="guide-btn" aria-label="Buka pemandu" aria-expanded="false"><img src="assets/erwin-160.webp" alt="" width="48" height="48" loading="lazy" decoding="async" onerror="this.remove()"><span aria-hidden="true">?</span></button>
+</div>
+<script src="app.js" defer></script>
+</body>
+</html>
