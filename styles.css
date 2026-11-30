@@ -398,3 +398,12 @@ body { animation: pageIn .45s ease both; }
 .stat-card:hover { transform: translateY(-3px); }
 .guide-img { object-position: top center; }
 .guide-body { align-items: flex-start; }
+
+/* Kontras header: teks terang di atas latar gelap agar terbaca jelas */
+.topbar.wall { color: #f6f0dc; }
+.topbar.wall .brand-title { color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,.45); }
+.topbar.wall .tagline { color: #ece2c6; }
+.topbar.wall .emblem { color: #f0dfae; }
+.topbar.wall .topnav-link { color: #f6f0dc; }
+.topbar.wall .topnav-link.is-active { color: #26301c; }
+.topbar.wall .btn-ghost { color: #f6f0dc; border-color: #d8c49a; background: rgba(0,0,0,.18); }
