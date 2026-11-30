@@ -420,8 +420,8 @@ bindTipButtons(document);
 
 /* Data per halaman:
    - formasi: indeks ringkas (lazy), detail per chunk saat kartu dibuka
-   - home/konteks: hanya meta dari index.json (ringan)
-   - fitur: statis, tanpa fetch data */
+   - konteks: hanya meta dari index.json (ringan)
+   - home/fitur: statis, tanpa fetch data */
 if (PAGE_NAME === "formasi") {
   fetch("data/ringkas.json")
     .then((r) => { if (!r.ok) throw new Error("ringkas"); return r.json(); })
@@ -442,7 +442,7 @@ if (PAGE_NAME === "formasi") {
       if (els.grid) els.grid.innerHTML = "";
       if (els.resultCount) els.resultCount.textContent = "Data formasi gagal dimuat. Periksa koneksi lalu muat ulang halaman.";
     });
-} else if (PAGE_NAME === "home" || PAGE_NAME === "konteks") {
+} else if (PAGE_NAME === "konteks") {
   fetch("data/index.json")
     .then((r) => { if (!r.ok) throw new Error("meta"); return r.json(); })
     .then((idx) => { DATA = { meta: idx.meta, formasi: [] }; renderStats(); })
