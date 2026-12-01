@@ -8,6 +8,20 @@ const NULL_TEXT = "Tidak tercantum di pengumuman instansi";
 const PELAMAR_TEXT = "Belum tersedia di SSCASN";
 
 const $ = (id) => document.getElementById(id);
+/* Komponen modal dipakai ulang di semua halaman — dibuat sekali oleh JS bila belum ada,
+   jadi markup-nya tidak perlu disalin ke tiap file HTML (satu sumber, dipakai berulang). */
+function ensureModal() {
+  if (document.getElementById("modal-backdrop")) return;
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button type="button" class="modal-close" id="modal-close" aria-label="Tutup detail">×</button>
+    <div id="modal-content"></div>
+  </div>
+</div>`;
+  document.body.appendChild(wrap.firstElementChild);
+}
+ensureModal();
 const els = {
   statInstansi: $("stat-instansi"), statFormasi: $("stat-formasi"),
   statKuota: $("stat-kuota"), statUpdated: $("stat-updated"),
