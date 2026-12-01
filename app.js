@@ -1016,7 +1016,11 @@ function initInstansi() {
     const dGrid = $("d-grid"), dInfo = $("d-pageinfo");
     if (!dGrid) return;
     dGrid.innerHTML = detailList.slice((detailPage - 1) * detailPerPage, detailPage * detailPerPage).map((f, i) => cardHtml(f, i)).join("");
-    dGrid.querySelectorAll(".card").forEach((card) => card.addEventListener("click", () => { location.href = "formasi.html?q=" + encodeURIComponent(card.querySelector("h3").textContent); }));
+    dGrid.querySelectorAll(".card").forEach((card) => card.addEventListener("click", (e) => {
+      const star = e.target.closest("[data-fav]");
+      if (star) { toggleFav(star.dataset.fav); renderDetailList(); return; }
+      openDetail(card.dataset.id);
+    }));
     if (dInfo) dInfo.textContent = `Menampilkan ${fmtNum(start)}–${fmtNum(end)} dari ${fmtNum(total)} entri`;
     const btn = (label, page, opts = {}) =>
       `<button type="button" class="page-btn${opts.active ? " is-active" : ""}" data-page="${page}" ${opts.disabled ? "disabled" : ""} ${opts.active ? 'aria-current="page"' : ""}>${label}</button>`;
