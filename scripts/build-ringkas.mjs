@@ -93,6 +93,10 @@ for (const file of idx.files) {
       }
       r[k] = f[k] ?? null;
     }
+    // Normalisasi: kualifikasi harus string (dipakai .toLowerCase() oleh chat.js).
+    // Satu entri KKP (Teknisi Kesehatan Ikan, ditambah dari SSCSN) sempat
+    // membawa array di sini dan membuat seluruh chat gagal ("terputus").
+    if (Array.isArray(r.kualifikasi_pendidikan)) r.kualifikasi_pendidikan = r.kualifikasi_pendidikan.join(" | ");
     const s = f.syarat?.skb_tambahan;
     r.skb_tambahan_flag = !s ? null : (s.toLowerCase().startsWith("ada") ? "ada" : "tidak");
     for (const k of SYARAT_FIELDS) r[k] = f.syarat?.[k] ?? null;

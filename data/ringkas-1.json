@@ -2,7 +2,7 @@
   "meta": {
     "judul": "Ruang Formasi CPNS",
     "deskripsi": "Portal analisa formasi CPNS 2026: jabatan, kualifikasi, kuota, penempatan, gaji, dan syarat lengkap dari pengumuman resmi masing-masing instansi.",
-    "updated_at": "2026-12-01T09:23:07.024+09:00",
+    "updated_at": "2026-12-01T09:53:12.532+09:00",
     "total_instansi": 20,
     "total_formasi": 2150,
     "total_kuota": 128561,
@@ -13952,19 +13952,7 @@
       "jenjang": [
         "D-III"
       ],
-      "kualifikasi_pendidikan": [
-        "D-III TEKNOLOGI DAN MANAJEMEN PERIKANAN BUDIDAYA",
-        "D-III TEKNIK PENANGANAN PATOLOGI PERIKANAN",
-        "D-III PERIKANAN BUDIDAYA",
-        "D-III BUDIDAYA KELAUTAN",
-        "D-III KESEHATAN LINGKUNGAN",
-        "D-III TEKNOLOGI BUDIDAYA PERIKANAN",
-        "D-III BUDIDAYA PERIKANAN",
-        "D-III ANALIS KIMIA",
-        "D-III BIOLOGI",
-        "D-III BUDI DAYA IKAN",
-        "D-III KIMIA"
-      ],
+      "kualifikasi_pendidikan": "D-III Teknologi dan Manajemen Perikanan Budidaya | D-III Teknik Penanganan Patologi Perikanan | D-III Perikanan Budidaya | D-III Budidaya Kelautan | D-III Kesehatan Lingkungan | D-III Teknologi Budidaya Perikanan | D-III Budidaya Perikanan | D-III Analis Kimia | D-III Biologi | D-III Budi Daya Ikan | D-III Kimia",
       "kuota_total": 17,
       "kuota_umum": 17,
       "kuota_disabilitas": 0,

@@ -14,12 +14,27 @@
 
   // ---------- pencocokan konteks (cermin logika worker.js) ----------
 
+  // Kata umum dalam pertanyaan (bukan kata kunci pencocokan) — bila ikut
+  // dihitung, skor jadi bias ke entri yang kebetulan mengandung kata itu
+  // (mis. "ada" cocok dengan "Badan" di nama instansi) sehingga entri dari
+  // instansi yang salah bisa mengalahkan instansi yang ditanya.
+  var STOPWORDS = {
+    ada: 1, apa: 1, saja: 1, yang: 1, di: 1, ke: 1, dari: 1, untuk: 1,
+    saya: 1, aku: 1, anda: 1, kamu: 1, jabatan: 1, formasi: 1, mana: 1,
+    berapa: 1, bagaimana: 1, apakah: 1, tolong: 1, bisa: 1, adalah: 1,
+    itu: 1, ini: 1, dan: 1, atau: 1, dengan: 1, pada: 1, dalam: 1,
+    mau: 1, ingin: 1, cari: 1, tentang: 1, daftar: 1, semua: 1, juga: 1,
+    sudah: 1, belum: 1, masih: 1, kah: 1, pun: 1, sih: 1, dong: 1, ya: 1,
+    tidak: 1, bukan: 1, mohon: 1, seperti: 1, contoh: 1, rekomendasikan: 1,
+    rekomendasi: 1, cocok: 1, baik: 1, saja: 1,
+  };
+
   function tokenize(text) {
     return text
       .toLowerCase()
       .replace(/[^a-z0-9\s]/g, " ")
       .split(/\s+/)
-      .filter(function (w) { return w.length >= 3; });
+      .filter(function (w) { return w.length >= 3 && !STOPWORDS[w]; });
   }
 
   var ALIAS_TOKENS = {
@@ -55,7 +70,9 @@
   function scoreEntry(entry, tokens, aliasTokens) {
     var instansi = ((entry.instansi_nama || "") + " " + (entry.instansi || "")).toLowerCase();
     var jabatan = (entry.jabatan || "").toLowerCase();
-    var kualifikasi = (entry.kualifikasi_pendidikan || "").toLowerCase();
+    var kualifikasi = Array.isArray(entry.kualifikasi_pendidikan)
+      ? entry.kualifikasi_pendidikan.join(" ").toLowerCase()
+      : (entry.kualifikasi_pendidikan || "").toLowerCase();
     var jenjang = Array.isArray(entry.jenjang) ? entry.jenjang.join(" ").toLowerCase() : "";
     var score = 0;
     var i, t;
@@ -333,7 +350,12 @@
     state.loadingData = p.then(function (d) {
       state.entries = d.formasi || [];
       return state.entries;
-    }).catch(function () { state.entries = []; return []; });
+    }).catch(function (err) {
+      // Jangan cache kegagalan sebagai data kosong — pertanyaan berikut
+      // akan mengunduh ulang datanya (penting di koneksi HP yang putus-nyambung).
+      state.loadingData = null;
+      throw err;
+    });
     return state.loadingData;
   }
 
@@ -344,21 +366,13 @@
     return matchEntries(question, entries);
   }
 
-  function sendQuestion(raw) {
-    var question = (raw || "").trim();
-    if (!question || state.busy) return;
-    if (state.remaining <= 0) { updateMeter(); return; }
-    if (question.length > MAX_QUESTION_CHARS) {
-      addMessage("mikasa", "Maaf, pertanyaanmu terlalu panjang (maks " + MAX_QUESTION_CHARS + " karakter). Coba persingkat, ya.");
-      return;
-    }
-    state.busy = true;
-    inputEl.value = "";
-    inputEl.disabled = true;
-    sendBtn.disabled = true;
-    addMessage("user", escapeHtml(question));
-    var typing = addMessage("mikasa", '<span class="mikasa-typing"><span></span><span></span><span></span></span>');
+  function finishSend() {
+    state.busy = false;
+    if (state.remaining > 0) { inputEl.disabled = false; sendBtn.disabled = false; }
+    inputEl.focus();
+  }
 
+  function attemptSend(question, typing, attempt) {
     ensureData().then(function (entries) {
       var context = matchContext(question, entries);
       return fetch(WORKER_URL + "/chat", {
@@ -379,14 +393,34 @@
         addMessage("mikasa", escapeHtml(body.error || "Maaf, Mikasa sedang tidak bisa menjawab. Coba lagi sebentar lagi, ya."));
         if (typeof body.remaining === "number") saveRemaining(body.remaining);
       }
+      finishSend();
     }).catch(function () {
-      typing.remove();
-      addMessage("mikasa", "Maaf, koneksi ke Mikasa terputus. Periksa internetmu lalu coba lagi, ya.");
-    }).finally(function () {
-      state.busy = false;
-      if (state.remaining > 0) { inputEl.disabled = false; sendBtn.disabled = false; }
-      inputEl.focus();
+      if (attempt < 1) {
+        // Koneksi sempat putus (umum di data HP) — coba sekali lagi otomatis.
+        setTimeout(function () { attemptSend(question, typing, attempt + 1); }, 1500);
+      } else {
+        typing.remove();
+        addMessage("mikasa", "Maaf, koneksi ke Mikasa terputus. Periksa internetmu lalu coba lagi, ya.");
+        finishSend();
+      }
     });
+  }
+
+  function sendQuestion(raw) {
+    var question = (raw || "").trim();
+    if (!question || state.busy) return;
+    if (state.remaining <= 0) { updateMeter(); return; }
+    if (question.length > MAX_QUESTION_CHARS) {
+      addMessage("mikasa", "Maaf, pertanyaanmu terlalu panjang (maks " + MAX_QUESTION_CHARS + " karakter). Coba persingkat, ya.");
+      return;
+    }
+    state.busy = true;
+    inputEl.value = "";
+    inputEl.disabled = true;
+    sendBtn.disabled = true;
+    addMessage("user", escapeHtml(question));
+    var typing = addMessage("mikasa", '<span class="mikasa-typing"><span></span><span></span><span></span></span>');
+    attemptSend(question, typing, 0);
   }
 
   if (document.readyState === "loading") {
