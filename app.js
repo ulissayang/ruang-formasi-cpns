@@ -22,6 +22,69 @@ function ensureModal() {
   document.body.appendChild(wrap.firstElementChild);
 }
 ensureModal();
+/* Kerangka (container) dipakai ulang di semua halaman — header + footer + pemandu
+   dibuat sekali oleh JS, jadi tiap file HTML hanya berisi ISINYA (main) + config di <body>
+   (data-page, data-guide-img/thumb, data-footer). Tidak ada lagi header/footer yang disalin
+   berulang ke tiap halaman. */
+const FOOTER_TEXT = {
+  standard: `Data bersumber dari pengumuman resmi masing-masing instansi. Selalu periksa dokumen resmi instansi dan laman SSCASN sebelum mendaftar.`,
+  long: `Data bersumber dari pengumuman resmi masing-masing instansi; field yang tidak tercantum dalam pengumuman ditampilkan sebagai "Tidak tercantum di pengumuman instansi". Selalu periksa dokumen resmi instansi dan laman SSCASN sebelum mendaftar.`,
+  short: `Selalu periksa dokumen resmi instansi dan laman SSCASN sebelum mendaftar.`,
+};
+function ensureShell() {
+  const main = document.querySelector("main.wrap");
+  const guideImg = document.body.dataset.guideImg || "assets/guide.webp";
+  const guideThumb = document.body.dataset.guideThumb || "assets/guide-160.webp";
+  if (!document.querySelector("header.topbar")) {
+    const h = document.createElement("header");
+    h.className = "topbar wall";
+    h.innerHTML = `<div class="wall-battlements" aria-hidden="true"></div>
+  <span class="torch torch-left" aria-hidden="true"></span><span class="torch torch-right" aria-hidden="true"></span>
+  <div class="wrap topbar-inner">
+    <a class="brand brand-link" href="index.html">
+      <svg class="emblem" viewBox="0 0 64 64" role="img" aria-label="Emblem Ruang Formasi CPNS"><path d="M32 4 L56 12 V32 C56 46 46 55 32 60 C18 55 8 46 8 32 V12 Z" fill="none" stroke="currentColor" stroke-width="3"/><path class="emblem-wings" d="M32 14 C27 19 21 21 15 21 C20 24 24 28 27 33 L32 40 L37 33 C40 28 44 24 49 21 C43 21 37 19 32 14 Z" fill="currentColor"/><path d="M32 44 L32 50" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      <span><span class="brand-title">Ruang Formasi CPNS</span><span class="tagline">Peta Formasi CPNS 2026 — data dari pengumuman resmi instansi</span></span>
+    </a>
+    <nav class="topnav" aria-label="Navigasi utama">
+      <a href="index.html" class="topnav-link" data-nav="home">Home</a>
+      <a href="formasi.html" class="topnav-link" data-nav="formasi">Peta Formasi</a>
+      <a href="kelayakan.html" class="topnav-link" data-nav="kelayakan">Kelayakan</a>
+      <a href="banding.html" class="topnav-link" data-nav="banding">Banding</a>
+      <a href="statistik.html" class="topnav-link" data-nav="statistik">Statistik</a>
+      <a href="instansi.html" class="topnav-link" data-nav="instansi">Instansi</a>
+      <a href="jadwal.html" class="topnav-link" data-nav="jadwal">Jadwal</a>
+      <a href="konteks.html" class="topnav-link" data-nav="konteks">Konteks</a>
+      <a href="chat.html" class="topnav-link" data-nav="chat">Chat Mikasa</a>
+    </nav>
+    <div class="topbar-actions"><button type="button" class="btn-ghost" id="btn-guide-toggle" aria-pressed="true">Pemandu: Aktif</button></div>
+  </div>`;
+    document.body.insertBefore(h, main || document.body.firstChild);
+  }
+  if (main && !main.querySelector("footer.footer")) {
+    const variant = document.body.dataset.footer || "standard";
+    const f = document.createElement("footer");
+    f.className = "footer";
+    f.innerHTML = `<p><strong>Ruang Formasi CPNS by Ulax</strong> — portal analisa mandiri. ${FOOTER_TEXT[variant] || FOOTER_TEXT.standard}</p>
+    <p class="footer-guide"><button type="button" class="btn-ghost" id="btn-guide-on" hidden>Nyalakan Pemandu</button></p>`;
+    main.appendChild(f);
+  }
+  if (!document.getElementById("guide")) {
+    const g = document.createElement("div");
+    g.className = "guide";
+    g.id = "guide";
+    g.innerHTML = `<div class="guide-bubble" id="guide-bubble" hidden>
+    <button type="button" class="guide-close" id="guide-close" aria-label="Tutup pemandu">×</button>
+    <div class="guide-body">
+      <img class="guide-img" id="guide-img" src="${guideImg}" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <p class="guide-text" id="guide-text"></p>
+    </div>
+    <button type="button" class="guide-off" id="guide-off">Matikan pemandu</button>
+  </div>
+  <button type="button" class="guide-btn" id="guide-btn" aria-label="Buka pemandu" aria-expanded="false"><img src="${guideThumb}" alt="" width="48" height="48" loading="lazy" decoding="async" onerror="this.remove()"><span aria-hidden="true">?</span></button>`;
+    document.body.appendChild(g);
+  }
+}
+ensureShell();
 const els = {
   statInstansi: $("stat-instansi"), statFormasi: $("stat-formasi"),
   statKuota: $("stat-kuota"), statUpdated: $("stat-updated"),
