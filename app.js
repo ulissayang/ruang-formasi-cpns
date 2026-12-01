@@ -47,6 +47,13 @@ function fmtDate(iso) {
   return d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) +
     " " + d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }).replace(":", ".") + " WIT";
 }
+function fmtDateWIB(iso) {
+  if (!iso) return "–";
+  const d = new Date(iso);
+  if (isNaN(d)) return iso;
+  return d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" }) +
+    ", " + d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }).replace(":", ".") + " WIB";
+}
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
@@ -981,11 +988,20 @@ function initStatistik() {
 /* ---------------- Halaman Instansi & Jadwal ---------------- */
 function initInstansi() {
   const grid = $("i-grid"), detail = $("i-detail");
+  const pel = DATA.pelamar;
+  if (pel && pel.meta) {
+    const note = document.createElement("p");
+    note.className = "konteks-note";
+    note.style.cssText = "margin:0 0 14px";
+    note.innerHTML = `<strong>Jumlah pendaftar per ${esc(fmtDateWIB(pel.meta.per))} (infografis resmi BKN):</strong> ${fmtNum(pel.meta.total_pelamar)} orang memilih formasi · ${fmtNum(pel.meta.total_submit)} sudah submit. Rincian per instansi di bawah; rincian per jabatan belum diterbitkan BKN.`;
+    grid.before(note);
+  }
   grid.innerHTML = DATA.instansi.map((p) => `
     <button type="button" class="card" data-instansi="${esc(p.instansi)}">
       <span class="card-head"><span class="card-instansi">${esc(p.instansi)}</span><span class="chip chip-kuota">Kuota ${fmtNum(p.total_kuota)}</span></span>
       <h3>${esc(p.instansi_nama)}</h3>
       <span class="card-row"><span class="card-label">Formasi</span><span>${fmtNum(p.jumlah_formasi)} penempatan</span></span>
+      ${p.pelamar != null ? `<span class="card-row"><span class="card-label">Pendaftar</span><span>${fmtNum(p.pelamar)} orang · ${fmtNum(p.submit)} submit · ${(p.pelamar / p.total_kuota).toLocaleString("id-ID", { maximumFractionDigits: 1 })} pelamar/kuota</span></span>` : ""}
       <span class="card-detail-link">Lihat semua formasi <span aria-hidden="true">→</span></span>
     </button>`).join("");
   grid.querySelectorAll("[data-instansi]").forEach((c) => c.addEventListener("click", () => {
@@ -994,6 +1010,7 @@ function initInstansi() {
     detail.hidden = false;
     detail.innerHTML = `<h2>${esc(p.instansi_nama)}</h2>
       <p>${fmtNum(p.jumlah_formasi)} penempatan · total kuota ${fmtNum(p.total_kuota)}</p>
+      ${p.pelamar != null ? `<p><strong>Pendaftar:</strong> ${fmtNum(p.pelamar)} orang memilih formasi · ${fmtNum(p.submit)} sudah submit · rasio ${(p.pelamar / p.total_kuota).toLocaleString("id-ID", { maximumFractionDigits: 1 })} pelamar per kuota <span class="null-note">(per ${esc(fmtDateWIB(pel.meta.per))}, infografis resmi BKN)</span></p>` : ""}
       <p><strong>Tes yang dilalui:</strong> ${(p.tes || []).length ? p.tes.map((t) => `<span class="chip chip-tes">${esc(t)}</span>`).join(" ") : `<span class="null-note">${NULL_TEXT}</span>`}</p>
       ${(p.skb || []).map((t) => `<p class="konteks-note">SKB: ${esc(t)}</p>`).join("")}
       ${p.sumber.map((s) => `<div class="sumber-box"><p><strong>Sumber dokumen:</strong> ${esc(s.file_pdf || "–")}</p><p>Nomor: ${esc(s.nomor_pengumuman || "–")} · Tanggal: ${esc(s.tanggal || "–")}</p></div>`).join("")}
@@ -1022,7 +1039,15 @@ if (["instansi", "jadwal"].includes(PAGE_NAME)) {
   Promise.all([
     loadRingkas(),
     fetch("data/instansi.json").then((r) => r.json()),
-  ]).then(([ringkas, inst]) => { DATA = { ...ringkas, instansi: inst.instansi }; PAGE_NAME === "instansi" ? initInstansi() : initJadwal(); }).catch(() => {});
+    fetch("data/pelamar.json").then((r) => r.json()).catch(() => null),
+  ]).then(([ringkas, inst, pel]) => {
+    DATA = { ...ringkas, instansi: inst.instansi, pelamar: pel };
+    if (pel && Array.isArray(pel.instansi)) {
+      const byCode = new Map(pel.instansi.map((x) => [x.instansi, x]));
+      DATA.instansi.forEach((p) => { const m = byCode.get(p.instansi); if (m) { p.pelamar = m.pelamar; p.submit = m.submit; } });
+    }
+    PAGE_NAME === "instansi" ? initInstansi() : initJadwal();
+  }).catch(() => {});
 }
 
 /* Penghitung pengunjung kedua situs (Ruang Formasi CPNS + Ruang CPNS tryout).
