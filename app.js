@@ -1004,18 +1004,62 @@ function initInstansi() {
       ${p.pelamar != null ? `<span class="card-row"><span class="card-label">Pendaftar</span><span>${fmtNum(p.pelamar)} orang · ${fmtNum(p.submit)} submit · ${(p.pelamar / p.total_kuota).toLocaleString("id-ID", { maximumFractionDigits: 1 })} pelamar/kuota</span></span>` : ""}
       <span class="card-detail-link">Lihat semua formasi <span aria-hidden="true">→</span></span>
     </button>`).join("");
+  /* Detail instansi: daftar formasi dipaginasi + "Show entries" (sama seperti halaman Formasi),
+     supaya panel tidak merender ratusan kartu sekaligus (halaman jadi sangat panjang). */
+  let detailList = [], detailPage = 1, detailPerPage = 12;
+  function renderDetailList() {
+    const total = detailList.length;
+    const totalPages = Math.max(1, Math.ceil(total / detailPerPage));
+    if (detailPage > totalPages) detailPage = totalPages;
+    const start = total === 0 ? 0 : (detailPage - 1) * detailPerPage + 1;
+    const end = Math.min(total, detailPage * detailPerPage);
+    const dGrid = $("d-grid"), dInfo = $("d-pageinfo");
+    if (!dGrid) return;
+    dGrid.innerHTML = detailList.slice((detailPage - 1) * detailPerPage, detailPage * detailPerPage).map((f, i) => cardHtml(f, i)).join("");
+    dGrid.querySelectorAll(".card").forEach((card) => card.addEventListener("click", () => { location.href = "formasi.html?q=" + encodeURIComponent(card.querySelector("h3").textContent); }));
+    if (dInfo) dInfo.textContent = `Menampilkan ${fmtNum(start)}–${fmtNum(end)} dari ${fmtNum(total)} entri`;
+    const btn = (label, page, opts = {}) =>
+      `<button type="button" class="page-btn${opts.active ? " is-active" : ""}" data-page="${page}" ${opts.disabled ? "disabled" : ""} ${opts.active ? 'aria-current="page"' : ""}>${label}</button>`;
+    let html = btn("‹ Prev", detailPage - 1, { disabled: detailPage <= 1 });
+    for (const p of pageWindow(detailPage, totalPages)) {
+      html += p === "…" ? `<span class="page-ellipsis">…</span>` : btn(String(p), p, { active: p === detailPage });
+    }
+    html += btn("Next ›", detailPage + 1, { disabled: detailPage >= totalPages });
+    for (const nav of document.querySelectorAll("#d-pagination, #d-pagination-bottom")) {
+      nav.innerHTML = html;
+      nav.querySelectorAll("[data-page]").forEach((b) => b.addEventListener("click", () => {
+        detailPage = Number(b.dataset.page);
+        renderDetailList();
+        detail.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      }));
+    }
+  }
   grid.querySelectorAll("[data-instansi]").forEach((c) => c.addEventListener("click", () => {
     const p = DATA.instansi.find((x) => x.instansi === c.dataset.instansi);
-    const list = DATA.formasi.filter((f) => f.instansi === p.instansi);
+    detailList = DATA.formasi.filter((f) => f.instansi === p.instansi);
+    detailPage = 1;
     detail.hidden = false;
+    /* Panel detail memakai .reveal (opacity 0 sampai .is-in). IntersectionObserver memakai
+       threshold 8% — untuk panel setinggi puluhan ribu px, 8% itu tidak pernah terlihat di
+       viewport HP, jadi .is-in tidak pernah ditambahkan dan panel tampak KOSONG. Paksa terlihat. */
+    detail.classList.add("is-in");
+    const perOpts = [12, 24, 48, 96].map((n) => `<option value="${n}"${n === detailPerPage ? " selected" : ""}>${n}</option>`).join("");
     detail.innerHTML = `<h2>${esc(p.instansi_nama)}</h2>
       <p>${fmtNum(p.jumlah_formasi)} penempatan · total kuota ${fmtNum(p.total_kuota)}</p>
       ${p.pelamar != null ? `<p><strong>Pendaftar:</strong> ${fmtNum(p.pelamar)} orang memilih formasi · ${fmtNum(p.submit)} sudah submit · rasio ${(p.pelamar / p.total_kuota).toLocaleString("id-ID", { maximumFractionDigits: 1 })} pelamar per kuota <span class="null-note">(per ${esc(fmtDateWIB(pel.meta.per))}, infografis resmi BKN)</span></p>` : ""}
       <p><strong>Tes yang dilalui:</strong> ${(p.tes || []).length ? p.tes.map((t) => `<span class="chip chip-tes">${esc(t)}</span>`).join(" ") : `<span class="null-note">${NULL_TEXT}</span>`}</p>
       ${(p.skb || []).map((t) => `<p class="konteks-note">SKB: ${esc(t)}</p>`).join("")}
       ${p.sumber.map((s) => `<div class="sumber-box"><p><strong>Sumber dokumen:</strong> ${esc(s.file_pdf || "–")}</p><p>Nomor: ${esc(s.nomor_pengumuman || "–")} · Tanggal: ${esc(s.tanggal || "–")}</p></div>`).join("")}
-      <div class="grid">${list.map((f, i) => cardHtml(f, i)).join("")}</div>`;
-    detail.querySelectorAll(".card").forEach((card) => card.addEventListener("click", () => { location.href = "formasi.html?q=" + encodeURIComponent(card.querySelector("h3").textContent); }));
+      <div class="pagination-bar">
+        <label class="show-entries">Show <select id="d-perpage" aria-label="Jumlah entri per halaman" title="Jumlah kartu yang tampil per halaman">${perOpts}</select> entries</label>
+        <p class="page-info" id="d-pageinfo" role="status"></p>
+        <nav class="pagination" id="d-pagination" aria-label="Halaman daftar formasi instansi"></nav>
+      </div>
+      <div class="grid" id="d-grid"></div>
+      <nav class="pagination" id="d-pagination-bottom" aria-label="Halaman daftar formasi instansi" style="justify-content:center;margin-top:14px"></nav>`;
+    const dPer = $("d-perpage");
+    if (dPer) dPer.addEventListener("change", () => { detailPerPage = Number(dPer.value) || 12; detailPage = 1; renderDetailList(); });
+    renderDetailList();
     detail.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   }));
 }
