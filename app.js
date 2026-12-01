@@ -344,7 +344,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDet
 const GUIDE_TEXTS = {
   beranda: "Selamat datang di Ruang Formasi CPNS. Di sini kamu bisa menelusuri jabatan CPNS 2026 dari pengumuman resmi tiap instansi: kuota, kualifikasi, gaji, dan syarat lengkapnya. Ketuk kartu formasi untuk melihat detail.",
   filter: "Gunakan filter untuk mempersempit peta formasi: cari nama jabatan, pilih instansi dan jenjang, ketik jurusanmu (mis. Teknik Informatika), atau saring berdasarkan gaji dan SKB Tambahan. Jumlah hasil tampil di bawah filter.",
-  kartu: "Setiap kartu adalah satu jabatan. Angka kuota dipecah menurut jenis kebutuhan: Umum, Disabilitas, Cum Laude, dan Putra/Putri Papua. Ketuk kartu untuk syarat lengkap dari pengumuman instansi.",
+  kartu: "Setiap kartu adalah satu jabatan di satu provinsi. Angka kuota dipecah menurut jenis kebutuhan: Umum, Disabilitas, Cum Laude, dan Putra/Putri Papua. Penempatan yang tidak menyebut provinsi di SSCASN tetap tampil sebagai satu kartu dengan nama jabatan aslinya. Ketuk kartu untuk syarat lengkap dari pengumuman instansi.",
   syarat: "Syarat di bagian ini diambil persis dari pengumuman instansi pemilik formasi — bukan syarat umum nasional. Bila tertulis \"Tidak tercantum di pengumuman instansi\", artinya pengumuman itu memang tidak menyebutkannya.",
   pelamar: "Filter Sedikit Pelamar memakai rasio di bawah 10 per kursi, Banyak Pelamar rasio 20 ke atas. Saat ini laman publik SSCASN Daftar Formasi belum menyediakan kolom jumlah pelamar/lulus verifikasi, jadi semua formasi masih berstatus Belum ada data pelamar. Begitu kolom itu tersedia, filter dan urutan pelamar langsung aktif.",
   gaji: "Rentang gaji hanya ditampilkan bila tercantum dalam pengumuman instansi. Beberapa instansi tidak mencantumkannya, sehingga tertulis \"Tidak tercantum di pengumuman instansi\".",
@@ -630,13 +630,40 @@ document.querySelectorAll(".topnav-link").forEach((a) => {
 setGuideEnabled(guideEnabled);
 bindTipButtons(document);
 
+/* Indeks ringkas didedup + dipecah (data/ringkas-1.json + data/ringkas-2.json).
+   Tiap bagian: {meta, files, shared, formasi}. Field yang sama di semua
+   sub-entri satu jabatan disimpan sekali di "shared" (per grup); entri yang
+   memakainya membawa kunci "s" (id grup). Saat dimuat, field bersama diisi
+   kembali ke entri (hanya field yang belum ada) dan kedua bagian digabung.
+   Satu file ringkas (7,37 MB) tidak bisa di-push (push-files gagal HTTP 413),
+   makanya dipecah — tiap file ~2,2 MB. */
+function resolveRingkasPart(part) {
+  const shared = part.shared || {};
+  for (const f of part.formasi || []) {
+    const g = f.s && shared[f.s];
+    if (g) {
+      for (const k in g) if (!(k in f)) f[k] = g[k];
+      delete f.s;
+    }
+  }
+  return part;
+}
+function loadRingkas() {
+  return Promise.all([
+    fetch("data/ringkas-1.json").then((r) => { if (!r.ok) throw new Error("ringkas-1"); return r.json(); }),
+    fetch("data/ringkas-2.json").then((r) => { if (!r.ok) throw new Error("ringkas-2"); return r.json(); }),
+  ]).then(([a, b]) => {
+    resolveRingkasPart(a); resolveRingkasPart(b);
+    return { meta: a.meta, files: a.files, formasi: a.formasi.concat(b.formasi) };
+  });
+}
+
 /* Data per halaman:
    - formasi: indeks ringkas (lazy), detail per chunk saat kartu dibuka
    - konteks: hanya meta dari index.json (ringan)
    - home/fitur: statis, tanpa fetch data */
 if (PAGE_NAME === "formasi") {
-  fetch("data/ringkas.json")
-    .then((r) => { if (!r.ok) throw new Error("ringkas"); return r.json(); })
+  loadRingkas()
     .catch(() =>
       fetch("data/index.json")
         .then((r) => { if (!r.ok) throw new Error("Gagal memuat data"); return r.json(); })
@@ -820,7 +847,7 @@ function initStatistik() {
   }
   $("charts").innerHTML =
     barChart("Total Kuota per Instansi", Object.entries(byInst).sort((a, b) => b[1] - a[1]), fmtNum) +
-    barChart("Jumlah Formasi per Jenjang", Object.entries(byJen).sort((a, b) => b[1] - a[1]), fmtNum) +
+    barChart("Jumlah Penempatan per Jenjang", Object.entries(byJen).sort((a, b) => b[1] - a[1]), fmtNum) +
     barChart("Kuota per Jenis Kebutuhan", Object.entries(keb), fmtNum) +
     barChart("Sebaran Gaji Maksimum", Object.entries(gajiBuckets), fmtNum) +
     barChart("SKB Tambahan", [["Ada SKB Tambahan", nAda], ["Hanya SKB CAT", nTidak], ["Tidak tercantum", nUnknown]], fmtNum);
@@ -833,7 +860,7 @@ function initInstansi() {
     <button type="button" class="card" data-instansi="${esc(p.instansi)}">
       <span class="card-head"><span class="card-instansi">${esc(p.instansi)}</span><span class="chip chip-kuota">Kuota ${fmtNum(p.total_kuota)}</span></span>
       <h3>${esc(p.instansi_nama)}</h3>
-      <span class="card-row"><span class="card-label">Formasi</span><span>${fmtNum(p.jumlah_formasi)} jabatan</span></span>
+      <span class="card-row"><span class="card-label">Formasi</span><span>${fmtNum(p.jumlah_formasi)} penempatan</span></span>
       <span class="card-detail-link">Lihat semua formasi <span aria-hidden="true">→</span></span>
     </button>`).join("");
   grid.querySelectorAll("[data-instansi]").forEach((c) => c.addEventListener("click", () => {
@@ -841,7 +868,7 @@ function initInstansi() {
     const list = DATA.formasi.filter((f) => f.instansi === p.instansi);
     detail.hidden = false;
     detail.innerHTML = `<h2>${esc(p.instansi_nama)}</h2>
-      <p>${fmtNum(p.jumlah_formasi)} jabatan · total kuota ${fmtNum(p.total_kuota)}</p>
+      <p>${fmtNum(p.jumlah_formasi)} penempatan · total kuota ${fmtNum(p.total_kuota)}</p>
       <p><strong>Tes yang dilalui:</strong> ${(p.tes || []).length ? p.tes.map((t) => `<span class="chip chip-tes">${esc(t)}</span>`).join(" ") : `<span class="null-note">${NULL_TEXT}</span>`}</p>
       ${(p.skb || []).map((t) => `<p class="konteks-note">SKB: ${esc(t)}</p>`).join("")}
       ${p.sumber.map((s) => `<div class="sumber-box"><p><strong>Sumber dokumen:</strong> ${esc(s.file_pdf || "–")}</p><p>Nomor: ${esc(s.nomor_pengumuman || "–")} · Tanggal: ${esc(s.tanggal || "–")}</p></div>`).join("")}
@@ -862,13 +889,13 @@ function initJadwal() {
 
 /* ---------------- Init halaman baru ---------------- */
 if (["kelayakan", "banding", "statistik"].includes(PAGE_NAME)) {
-  fetch("data/ringkas.json").then((r) => { if (!r.ok) throw new Error("ringkas"); return r.json(); })
+  loadRingkas()
     .then((json) => { DATA = json; ({ kelayakan: initKelayakan, banding: initBanding, statistik: initStatistik })[PAGE_NAME](); })
     .catch(() => {});
 }
 if (["instansi", "jadwal"].includes(PAGE_NAME)) {
   Promise.all([
-    fetch("data/ringkas.json").then((r) => r.json()),
+    loadRingkas(),
     fetch("data/instansi.json").then((r) => r.json()),
   ]).then(([ringkas, inst]) => { DATA = { ...ringkas, instansi: inst.instansi }; PAGE_NAME === "instansi" ? initInstansi() : initJadwal(); }).catch(() => {});
 }

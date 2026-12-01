@@ -309,13 +309,31 @@
   function ensureData() {
     if (state.entries) return Promise.resolve(state.entries);
     if (state.loadingData) return state.loadingData;
-    state.loadingData = fetch("data/ringkas.json")
-      .then(function (r) { if (!r.ok) throw new Error("ringkas"); return r.json(); })
-      .then(function (d) {
-        state.entries = Array.isArray(d) ? d : (d.formasi || []);
-        return state.entries;
-      })
-      .catch(function () { state.entries = []; return []; });
+    var p;
+    if (typeof loadRingkas === "function") {
+      p = loadRingkas();
+    } else {
+      // cadangan bila app.js belum termuat: muat kedua bagian langsung
+      p = Promise.all([
+        fetch("data/ringkas-1.json").then(function (r) { if (!r.ok) throw new Error("ringkas-1"); return r.json(); }),
+        fetch("data/ringkas-2.json").then(function (r) { if (!r.ok) throw new Error("ringkas-2"); return r.json(); }),
+      ]).then(function (parts) {
+        var out = { meta: parts[0].meta, files: parts[0].files, formasi: [] };
+        parts.forEach(function (part) {
+          var shared = part.shared || {};
+          (part.formasi || []).forEach(function (f) {
+            var g = f.s && shared[f.s];
+            if (g) { for (var k in g) if (!(k in f)) f[k] = g[k]; delete f.s; }
+            out.formasi.push(f);
+          });
+        });
+        return out;
+      });
+    }
+    state.loadingData = p.then(function (d) {
+      state.entries = d.formasi || [];
+      return state.entries;
+    }).catch(function () { state.entries = []; return []; });
     return state.loadingData;
   }
 
