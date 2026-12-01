@@ -278,6 +278,130 @@ async function loadDetail(id) {
   return detail;
 }
 
+/* ---------- Daftar rapi + cari di modal detail ---------- */
+const DETAIL_LIST_LIMIT = 10;
+const detailState = { kual: [], unit: [] };
+
+// Pecah string kualifikasi ("A/ B/ C" atau "A | B | C") jadi daftar program.
+function parseKualifikasi(str) {
+  if (!str) return [];
+  return String(str).split(/\s*\/\s*|\s*\|\s*/).map((s) => s.trim()).filter(Boolean);
+}
+// Kelompokkan program per jenjang dari awalan ("D-IV", "S-1", ...).
+function groupKualifikasi(programs) {
+  const groups = [], byKey = {};
+  programs.forEach((p) => {
+    const m = p.match(/^(D-IV|D-III|D-II|D-I|S-3|S-2|S-1|SLTA|SMA|SMK|MA|Profesi)\b/i);
+    const key = m ? m[1].toUpperCase() : "Lainnya";
+    if (!byKey[key]) { byKey[key] = { label: key, items: [] }; groups.push(byKey[key]); }
+    byKey[key].items.push(p);
+  });
+  return groups;
+}
+// Pecah string penempatan jadi [{nama, kuota}]. Dipisah oleh pola "Nama (kuota)"
+// (bukan oleh koma) karena nama unit bisa mengandung koma, mis. BPK
+// "Regional Sulawesi, Maluku, Papua, Bali, dan Nusa Tenggara (129)".
+// Mengembalikan null bila formatnya ringkasan (bukan daftar per unit).
+function parsePenempatan(str) {
+  if (!str) return null;
+  const m = String(str).match(/^(?:Provinsi [^—]+— )?(\d+) unit kerja penempatan: /);
+  if (!m) return null;
+  const rest = str.slice(m[0].length);
+  const out = [], re = /(.+?)\s*\((\d+)\)(?:,\s*|$)/g;
+  let hit;
+  while ((hit = re.exec(rest))) out.push({ nama: hit[1].trim(), kuota: Number(hit[2]) });
+  return out.length ? out : null;
+}
+// Buang awalan hierarki yang sama di semua unit ("Kementerian X | Direktorat Y")
+// supaya tiap baris hanya menampilkan bagian yang membedakan.
+function shortUnitNames(units) {
+  const segs = units.map((u) => u.nama.split(/\s*\|\s*/));
+  let common = 0;
+  for (;;) {
+    const s = segs[0][common];
+    if (s === undefined) break;
+    if (!segs.every((g) => g[common] === s)) break;
+    if (segs.some((g) => g.length - common <= 1)) break; // sisakan minimal 1 segmen
+    common++;
+  }
+  return units.map((u, i) => ({ nama: segs[i].slice(common).join(" | "), kuota: u.kuota }));
+}
+
+function kualifikasiSectionHtml(f) {
+  const programs = parseKualifikasi(f.kualifikasi_pendidikan);
+  if (!programs.length) return valOrNull(null);
+  const items = [];
+  groupKualifikasi(programs).forEach((g) => g.items.forEach((p) => items.push({ group: g.label, label: p })));
+  detailState.kual = items;
+  return `<div class="detail-list" data-list="kual">
+    <input type="search" class="detail-search" placeholder="Cari jurusan…" aria-label="Cari jurusan">
+    <div class="detail-list-body"></div>
+    <p class="detail-empty" hidden>Tidak ada jurusan yang cocok.</p>
+    <button type="button" class="detail-more">Lihat semua</button>
+  </div>`;
+}
+function penempatanSectionHtml(f) {
+  const units = parsePenempatan(f.penempatan);
+  if (!units) return valOrNull(f.penempatan); // format ringkasan — tampilkan apa adanya
+  detailState.unit = shortUnitNames(units).map((u) => ({ group: null, label: u.nama, kuota: u.kuota }));
+  return `<div class="detail-list" data-list="unit">
+    <input type="search" class="detail-search" placeholder="Cari tempat / unit…" aria-label="Cari tempat penempatan">
+    <div class="detail-list-body"></div>
+    <p class="detail-empty" hidden>Tidak ada unit yang cocok.</p>
+    <button type="button" class="detail-more">Lihat semua</button>
+  </div>`;
+}
+// Render isi satu daftar (dipanggil ulang tiap kali cari / lihat-semua ditekan).
+function detailListHtml(items, query, expanded) {
+  const q = (query || "").trim().toLowerCase();
+  const shown = q ? items.filter((x) => x.label.toLowerCase().includes(q)) : items;
+  const limited = !expanded && !q && shown.length > DETAIL_LIST_LIMIT;
+  const list = limited ? shown.slice(0, DETAIL_LIST_LIMIT) : shown;
+  let html = "", cur = undefined;
+  list.forEach((x) => {
+    if (x.group && x.group !== cur) {
+      if (cur !== undefined) html += "</ul>";
+      html += `<div class="detail-group">${esc(x.group)}</div><ul class="detail-items">`;
+      cur = x.group;
+    } else if (!x.group && cur !== null) {
+      if (cur !== undefined && cur !== null) html += "</ul>";
+      html += `<ul class="detail-items">`;
+      cur = null;
+    }
+    html += `<li class="detail-item"><span>${esc(x.label)}</span>` +
+      (x.kuota !== undefined ? `<b class="detail-kuota">${fmtNum(x.kuota)}</b>` : "") + "</li>";
+  });
+  if (cur !== undefined) html += "</ul>";
+  return { html, total: shown.length, limited };
+}
+function bindDetailLists() {
+  [["kual", "jurusan"], ["unit", "unit"]].forEach(([kind, semua]) => {
+    const root = els.modalContent && els.modalContent.querySelector(`.detail-list[data-list="${kind}"]`);
+    if (!root) return;
+    const items = detailState[kind] || [];
+    const input = root.querySelector(".detail-search");
+    const body = root.querySelector(".detail-list-body");
+    const more = root.querySelector(".detail-more");
+    const empty = root.querySelector(".detail-empty");
+    let query = "", expanded = false;
+    const refresh = () => {
+      const r = detailListHtml(items, query, expanded);
+      body.innerHTML = r.html;
+      if (empty) empty.hidden = r.total > 0;
+      if (more) {
+        if (query) { more.hidden = true; }
+        else {
+          more.hidden = items.length <= DETAIL_LIST_LIMIT && !expanded;
+          more.textContent = expanded ? "Tampilkan lebih sedikit" : `Lihat semua ${items.length} ${semua}`;
+        }
+      }
+    };
+    if (input) input.addEventListener("input", () => { query = input.value; expanded = false; refresh(); });
+    if (more) more.addEventListener("click", () => { expanded = !expanded; refresh(); });
+    refresh();
+  });
+}
+
 async function openDetail(id) {
   els.modalContent.innerHTML = `<p class="modal-loading">Memuat syarat lengkap…</p><div class="skeleton skeleton-wide" aria-hidden="true"></div><div class="skeleton skeleton-wide" aria-hidden="true"></div>`;
   els.modalBackdrop.hidden = false;
@@ -300,8 +424,8 @@ async function openDetail(id) {
     <p class="sub">Kuota total: <b>${fmtNum(f.kuota_total)}</b> · ${kuotaLine(f)}</p>
     <dl class="detail-grid">
       ${row("Jenjang pendidikan", esc((f.jenjang || []).join(", ") || "–"))}
-      ${row("Kualifikasi pendidikan", valOrNull(f.kualifikasi_pendidikan))}
-      ${row("Unit penempatan", valOrNull(f.penempatan))}
+      ${row("Kualifikasi pendidikan", kualifikasiSectionHtml(f))}
+      ${row("Unit penempatan", penempatanSectionHtml(f))}
       ${row("Rentang gaji", gaji)}
       ${row("Jumlah pelamar (lolos verifikasi)", f.pelamar_ms == null ? esc(PELAMAR_TEXT) : esc(fmtNum(f.pelamar_ms) + " orang"))}
       ${row("Rasio persaingan", rasioOf(f) === null ? esc(PELAMAR_TEXT) : esc(rasioOf(f).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + " per kursi (" + ({sedikit:"sedikit pelamar",banyak:"banyak pelamar",sedang:"pelamar sedang",belum:""})[pelamarKategori(f)] + ")"))}
@@ -333,6 +457,7 @@ async function openDetail(id) {
     </div>`;
   els.modalBackdrop.hidden = false;
   els.modalClose.focus();
+  bindDetailLists();
   bindTipButtons(els.modalContent);
 }
 function closeDetail() { if (els.modalBackdrop) els.modalBackdrop.hidden = true; }

@@ -302,6 +302,19 @@ h1, h2, h3, h4 { text-wrap: balance; }
 /* Teks detail lebih rapi */
 .detail-row dd { line-height: 1.55; }
 .detail-row dt { line-height: 1.45; }
+
+/* Daftar rapi + cari di modal detail */
+.detail-search { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: inherit; font: inherit; font-size: .9rem; margin-bottom: 6px; box-sizing: border-box; }
+.detail-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.detail-group { font-weight: 700; font-size: .78rem; color: var(--accent); margin: 10px 0 2px; text-transform: uppercase; letter-spacing: .04em; }
+.detail-group:first-child { margin-top: 0; }
+.detail-items { list-style: none; margin: 0 0 4px; padding: 0; }
+.detail-item { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 5px 0; border-bottom: 1px dashed var(--border); font-size: .92rem; overflow-wrap: anywhere; }
+.detail-item:last-child { border-bottom: 0; }
+.detail-kuota { flex: none; font-weight: 700; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 1px 9px; font-size: .82rem; white-space: nowrap; }
+.detail-more { margin-top: 8px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: .85rem; cursor: pointer; }
+.detail-more:hover { background: var(--surface); }
+.detail-empty { color: var(--muted); font-size: .9rem; margin: 8px 0 0; }
 .sumber-box p { line-height: 1.55; overflow-wrap: anywhere; }
 .footer p { line-height: 1.65; max-width: 75ch; }
 .konteks p { line-height: 1.65; max-width: 75ch; }
