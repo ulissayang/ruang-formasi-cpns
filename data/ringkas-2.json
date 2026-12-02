@@ -2,7 +2,7 @@
   "meta": {
     "judul": "Ruang Formasi CPNS",
     "deskripsi": "Portal analisa formasi CPNS 2026: jabatan, kualifikasi, kuota, penempatan, gaji, dan syarat lengkap dari pengumuman resmi masing-masing instansi.",
-    "updated_at": "2026-12-01T22:06:52.950+09:00",
+    "updated_at": "2026-12-02T11:11:48.619+09:00",
     "total_instansi": 21,
     "total_formasi": 2638,
     "total_kuota": 131748,
@@ -896,17 +896,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s510": {
       "jenjang": [
@@ -917,17 +921,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s511": {
       "jenjang": [
@@ -938,17 +946,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s512": {
       "jenjang": [
@@ -958,17 +970,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s514": {
       "jenjang": [
@@ -978,35 +994,46 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s518": {
-      "jenjang": [],
+      "jenjang": [
+        "D-IV",
+        "S-1"
+      ],
       "kualifikasi_pendidikan": null,
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,25 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "ada",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s520": {
       "jenjang": [
@@ -1016,17 +1043,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s522": {
       "jenjang": [
@@ -1037,17 +1068,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s523": {
       "jenjang": [
@@ -1058,17 +1093,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s525": {
       "jenjang": [
@@ -1078,17 +1117,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s527": {
       "jenjang": [
@@ -1098,17 +1141,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s528": {
       "jenjang": [
@@ -1119,17 +1166,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s529": {
       "jenjang": [
@@ -1139,17 +1190,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s530": {
       "jenjang": [
@@ -1159,17 +1214,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s533": {
       "jenjang": [
@@ -1179,17 +1238,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s534": {
       "jenjang": [
@@ -1199,17 +1262,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s536": {
       "jenjang": [
@@ -1220,17 +1287,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s539": {
       "jenjang": [
@@ -1241,17 +1312,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s541": {
       "jenjang": [
@@ -1262,17 +1337,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s542": {
       "jenjang": [
@@ -1282,17 +1361,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s543": {
       "jenjang": [
@@ -1302,17 +1385,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s544": {
       "jenjang": [
@@ -1322,17 +1409,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s546": {
       "jenjang": [
@@ -1342,17 +1433,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s547": {
       "jenjang": [
@@ -1363,17 +1458,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s548": {
       "jenjang": [
@@ -1383,17 +1482,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s549": {
       "jenjang": [
@@ -1403,17 +1506,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s550": {
       "jenjang": [
@@ -1423,17 +1530,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     },
     "s553": {
       "jenjang": [
@@ -1443,17 +1554,21 @@
       "instansi": "Kemendikdasmen",
       "instansi_nama": "Kementerian Pendidikan Dasar dan Menengah",
       "chunk": "data/formasi-21.json",
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "skb_tambahan_flag": null,
-      "tes": []
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "skb_tambahan_flag": "tidak",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ]
     }
   },
   "formasi": [
@@ -7728,17 +7843,21 @@
       "penempatan": "2 unit kerja penempatan: Kementerian Pendidikan Dasar dan Menengah | Direktorat Jenderal Pendidikan Anak Usia Dini, Pendidikan Dasar, dan Pendidikan Nonformal dan Informal | Sekretariat Direktorat Jenderal Pendidikan Anak Usia Dini, Pendidikan Dasar, dan Pendidikan Nonformal dan Informal (2), Kementerian Pendidikan Dasar dan Menengah | Direktorat Jenderal Pendidikan Menengah dan Pendidikan Khusus | Sekretariat Direktorat Jenderal Pendidikan Menengah dan Pendidikan Khusus (1)",
       "gaji_min": 6329510,
       "gaji_max": 8734850,
-      "skb_tambahan_flag": null,
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "skb_tambahan_flag": "tidak",
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-21.json"
     },
     {
@@ -7759,17 +7878,21 @@
       "penempatan": "6 unit kerja penempatan: Kementerian Pendidikan Dasar dan Menengah | Badan Kebijakan Pendidikan Dasar dan Menengah | Pusat Strategi Kebijakan Pendidikan (4), Kementerian Pendidikan Dasar dan Menengah | Badan Kebijakan Pendidikan Dasar dan Menengah | Sekretariat Badan Kebijakan Pendidikan Dasar dan Menengah (2), Kementerian Pendidikan Dasar dan Menengah | Badan Kebijakan Pendidikan Dasar dan Menengah | Pusat Asesmen Pendidikan (1), Kementerian Pendidikan Dasar dan Menengah | Direktorat Jenderal Guru dan Tenaga Kependidikan | Direktorat Guru Pendidikan Menengah dan Pendidikan Khusus (1), Kementerian Pendidikan Dasar dan Menengah | Direktorat Jenderal Guru dan Tenaga Kependidikan | Direktorat Guru Pendidikan Menengah dan Pendidikan Khusus | Subdirektorat Peningkatan Kapasitas, Pelindungan, dan Pengendalian, Direktorat Guru Pendidikan Menengah dan Pendidikan Khusus (1), Kementerian Pendidikan Dasar dan Menengah | Direktorat Jenderal Guru dan Tenaga Kependidikan | Direktorat Kepala Sekolah, Pengawas Sekolah, dan Tenaga Kependidikan (1)",
       "gaji_min": 6329510,
       "gaji_max": 8734850,
-      "skb_tambahan_flag": null,
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "skb_tambahan_flag": "tidak",
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-21.json"
     },
     {
@@ -7789,17 +7912,21 @@
       "penempatan": "2 unit kerja penempatan: Kementerian Pendidikan Dasar dan Menengah | Badan Kebijakan Pendidikan Dasar dan Menengah | Pusat Asesmen Pendidikan | Balai Pengelolaan Pengujian Pendidikan (2), Kementerian Pendidikan Dasar dan Menengah | Badan Kebijakan Pendidikan Dasar dan Menengah | Pusat Strategi Kebijakan Pendidikan | Subbagian Tata Usaha, Pusat Strategi Kebijakan Pendidikan (1)",
       "gaji_min": 6329510,
       "gaji_max": 8734850,
-      "skb_tambahan_flag": null,
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "skb_tambahan_flag": "tidak",
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-21.json"
     },
     {
@@ -8729,17 +8856,21 @@
       "penempatan": "1 unit kerja penempatan: Kementerian Pendidikan Dasar dan Menengah | Sekretariat Jenderal | Biro Umum dan Pengadaan Barang dan Jasa | Bagian Rumah Tangga, Persuratan, dan Kearsipan (2)",
       "gaji_min": 5061450,
       "gaji_max": 6824400,
-      "skb_tambahan_flag": null,
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "skb_tambahan_flag": "tidak",
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-21.json"
     },
     {
@@ -9097,17 +9228,21 @@
       "penempatan": "4 unit kerja penempatan: Kementerian Pendidikan Dasar dan Menengah | Inspektorat Jenderal | Inspektorat Investigasi (20), Kementerian Pendidikan Dasar dan Menengah | Inspektorat Jenderal | Inspektorat I (10), Kementerian Pendidikan Dasar dan Menengah | Inspektorat Jenderal | Inspektorat II (10), Kementerian Pendidikan Dasar dan Menengah | Inspektorat Jenderal | Inspektorat III (9)",
       "gaji_min": 6329510,
       "gaji_max": 8734850,
-      "skb_tambahan_flag": null,
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "skb_tambahan_flag": "tidak",
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-21.json"
     },
     {
@@ -9127,17 +9262,21 @@
       "penempatan": "1 unit kerja penempatan: Kementerian Pendidikan Dasar dan Menengah | Sekretariat Jenderal | Biro Hukum | Bagian Fasilitasi dan Advokasi Hukum (1)",
       "gaji_min": 5437600,
       "gaji_max": 6644400,
-      "skb_tambahan_flag": null,
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "skb_tambahan_flag": "tidak",
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-21.json"
     },
     {
@@ -9157,17 +9296,21 @@
       "penempatan": "1 unit kerja penempatan: Kementerian Pendidikan Dasar dan Menengah | Badan Kebijakan Pendidikan Dasar dan Menengah | Pusat Perbukuan (3)",
       "gaji_min": 6329510,
       "gaji_max": 7700650,
-      "skb_tambahan_flag": null,
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "skb_tambahan_flag": "tidak",
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-21.json"
     },
     {
@@ -9525,17 +9668,21 @@
       "penempatan": "1 unit kerja penempatan: Kementerian Pendidikan Dasar dan Menengah | Badan Kebijakan Pendidikan Dasar dan Menengah | Pusat Perbukuan (1)",
       "gaji_min": 6329510,
       "gaji_max": 7700650,
-      "skb_tambahan_flag": null,
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "skb_tambahan_flag": "tidak",
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-21.json"
     },
     {
@@ -9581,17 +9728,21 @@
       "penempatan": "2 unit kerja penempatan: Kementerian Pendidikan Dasar dan Menengah | Sekretariat Jenderal | Biro Umum dan Pengadaan Barang dan Jasa | Bagian Rumah Tangga, Persuratan, dan Kearsipan (1), Kementerian Pendidikan Dasar dan Menengah | Sekretariat Jenderal | Pusat Pelatihan Sumber Daya Manusia | Bagian Tata Usaha (1)",
       "gaji_min": 6329510,
       "gaji_max": 7700650,
-      "skb_tambahan_flag": null,
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "skb_tambahan_flag": "tidak",
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-21.json"
     },
     {
@@ -10183,17 +10334,21 @@
       "penempatan": "17 unit kerja penempatan: Kementerian Pendidikan Dasar dan Menengah | Badan Pengembangan dan Pembinaan Bahasa | Sekretariat Badan Pengembangan dan Pembinaan Bahasa | Bagian Keuangan dan Umum (3), Kementerian Pendidikan Dasar dan Menengah | Sekretariat Jenderal | Biro Umum dan Pengadaan Barang dan Jasa | Bagian Tata Usaha Pimpinan dan Protokol | Subbagian Protokol (2), Kementerian Pendidikan Dasar dan Menengah | Badan Kebijakan Pendidikan Dasar dan Menengah | Pusat Perbukuan | Subbagian Tata Usaha, Pusat Perbukuan (1), Kementerian Pendidikan Dasar dan Menengah | Badan Kebijakan Pendidikan Dasar dan Menengah | Sekretariat Badan Kebijakan Pendidikan Dasar dan Menengah | Bagian Keuangan dan Umum, Sekretariat Badan Kebijakan Pendidikan Dasar dan Menengah (1), Kementerian Pendidikan Dasar dan Menengah | Badan Pengembangan dan Pembinaan Bahasa | Pusat Pengembangan dan Pelindungan Bahasa dan Sastra | Subbagian Tata Usaha (1), Kementerian Pendidikan Dasar dan Menengah | Direktorat Jenderal Guru dan Tenaga Kependidikan | Direktorat Kepala Sekolah, Pengawas Sekolah, dan Tenaga Kependidikan | Subbagian Tata Usaha, Direktorat Kepala Sekolah, Pengawas Sekolah, dan Tenaga Kependidikan (1), Kementerian Pendidikan Dasar dan Menengah | Direktorat Jenderal Pendidikan Anak Usia Dini, Pendidikan Dasar, dan Pendidikan Nonformal dan Informal | Direktorat Sekolah Menengah Pertama | Subbagian Tata Usaha, Direktorat Sekolah Menengah Pertama (1), Kementerian Pendidikan Dasar dan Menengah | Direktorat Jenderal Pendidikan Menengah dan Pendidikan Khusus | Direktorat Kursus dan Pelatihan | Subbagian Tata Usaha, Direktorat Kursus dan Pelatihan (1), Kementerian Pendidikan Dasar dan Menengah | Direktorat Jenderal Pendidikan Menengah dan Pendidikan Khusus | Direktorat Pendidikan Khusus dan Pendidikan Layanan Khusus | Subbagian Tata Usaha, Direktorat Pendidikan Khusus dan Pendidikan Layanan Khusus (1), Kementerian Pendidikan Dasar dan Menengah | Inspektorat Jenderal | Inspektorat I | Subbagian Tata Usaha (1), Kementerian Pendidikan Dasar dan Menengah | Inspektorat Jenderal | Inspektorat II | Subbagian Tata Usaha (1), Kementerian Pendidikan Dasar dan Menengah | Inspektorat Jenderal | Inspektorat III | Subbagian Tata Usaha (1), Kementerian Pendidikan Dasar dan Menengah | Inspektorat Jenderal | Inspektorat Investigasi | Subbagian Tata Usaha (1), Kementerian Pendidikan Dasar dan Menengah | Inspektorat Jenderal | Sekretariat Inspektorat Jenderal | Bagian Umum (1), Kementerian Pendidikan Dasar dan Menengah | Sekretariat Jenderal | Biro Keuangan dan Barang Milik Negara | Bagian Pengelolaan Barang Milik Negara | Subbagian Tata Usaha (1), Kementerian Pendidikan Dasar dan Menengah | Sekretariat Jenderal | Pusat Layanan Pembiayaan Pendidikan | Subbagian Tata Usaha (1), Kementerian Pendidikan Dasar dan Menengah | Sekretariat Jenderal | Pusat Pengembangan Prestasi dan Pembinaan Karakter (1)",
       "gaji_min": 5437600,
       "gaji_max": 6644400,
-      "skb_tambahan_flag": null,
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "skb_tambahan_flag": "tidak",
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-21.json"
     },
     {
@@ -10240,17 +10395,21 @@
       "penempatan": "1 unit kerja penempatan: Kementerian Pendidikan Dasar dan Menengah | Badan Kebijakan Pendidikan Dasar dan Menengah | Pusat Perbukuan (5)",
       "gaji_min": 6329510,
       "gaji_max": 7700650,
-      "skb_tambahan_flag": null,
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "skb_tambahan_flag": "tidak",
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-21.json"
     },
     {
@@ -11609,17 +11768,21 @@
       "penempatan": "Provinsi Riau — 1 unit kerja penempatan: Kementerian Pendidikan Dasar dan Menengah | Badan Pengembangan dan Pembinaan Bahasa | Balai Bahasa Provinsi Riau (1)",
       "gaji_min": 6329510,
       "gaji_max": 8734850,
-      "skb_tambahan_flag": null,
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "skb_tambahan_flag": "tidak",
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-21.json"
     },
     {
@@ -11639,17 +11802,21 @@
       "penempatan": "Provinsi Maluku — 1 unit kerja penempatan: Kementerian Pendidikan Dasar dan Menengah | Badan Pengembangan dan Pembinaan Bahasa | Balai Bahasa Provinsi Maluku (1)",
       "gaji_min": 6329510,
       "gaji_max": 8734850,
-      "skb_tambahan_flag": null,
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "skb_tambahan_flag": "tidak",
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-21.json"
     },
     {
@@ -11773,17 +11940,21 @@
       "penempatan": "Provinsi Jawa Timur — 1 unit kerja penempatan: Kementerian Pendidikan Dasar dan Menengah | Badan Pengembangan dan Pembinaan Bahasa | Balai Bahasa Provinsi Jawa Timur (1)",
       "gaji_min": 6329510,
       "gaji_max": 8734850,
-      "skb_tambahan_flag": null,
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "skb_tambahan_flag": "tidak",
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-21.json"
     },
     {
@@ -11894,17 +12065,21 @@
       "penempatan": "1 unit kerja penempatan: Kementerian Pendidikan Dasar dan Menengah | Badan Kebijakan Pendidikan Dasar dan Menengah | Pusat Kurikulum dan Pembelajaran (9)",
       "gaji_min": 6329510,
       "gaji_max": 8734850,
-      "skb_tambahan_flag": null,
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "skb_tambahan_flag": "tidak",
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-21.json"
     },
     {
@@ -11925,17 +12100,21 @@
       "penempatan": "3 unit kerja penempatan: Kementerian Pendidikan Dasar dan Menengah | Badan Kebijakan Pendidikan Dasar dan Menengah | Pusat Asesmen Pendidikan | Balai Pengelolaan Pengujian Pendidikan (7), Kementerian Pendidikan Dasar dan Menengah | Badan Kebijakan Pendidikan Dasar dan Menengah | Pusat Asesmen Pendidikan (3), Kementerian Pendidikan Dasar dan Menengah | Badan Kebijakan Pendidikan Dasar dan Menengah | Pusat Asesmen Pendidikan | Bidang Pengembangan dan Fasilitasi Pelaksanaan Asesmen, Pusat Asesmen Pendidikan (1)",
       "gaji_min": 6329510,
       "gaji_max": 8734850,
-      "skb_tambahan_flag": null,
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "skb_tambahan_flag": "tidak",
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-21.json"
     },
     {
@@ -12137,17 +12316,21 @@
       "penempatan": "1 unit kerja penempatan: Kementerian Pendidikan Dasar dan Menengah | Sekretariat Jenderal | Biro Hukum (4)",
       "gaji_min": 6329510,
       "gaji_max": 8734850,
-      "skb_tambahan_flag": null,
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "skb_tambahan_flag": "tidak",
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-21.json"
     },
     {
@@ -13324,17 +13507,21 @@
       "penempatan": "Provinsi Sulawesi Tengah — 1 unit kerja penempatan: Kementerian Pendidikan Dasar dan Menengah | Direktorat Jenderal Pendidikan Anak Usia Dini, Pendidikan Dasar, dan Pendidikan Nonformal dan Informal | Balai Penjaminan Mutu Pendidikan Provinsi Sulawesi Tengah (1)",
       "gaji_min": 6329510,
       "gaji_max": 8734850,
-      "skb_tambahan_flag": null,
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "skb_tambahan_flag": "tidak",
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-21.json"
     },
     {
@@ -14095,17 +14282,21 @@
       "penempatan": "Provinsi Riau — 1 unit kerja penempatan: Kementerian Pendidikan Dasar dan Menengah | Direktorat Jenderal Pendidikan Anak Usia Dini, Pendidikan Dasar, dan Pendidikan Nonformal dan Informal | Balai Penjaminan Mutu Pendidikan Provinsi Riau | Subbagian Umum (1)",
       "gaji_min": 6329510,
       "gaji_max": 8734850,
-      "skb_tambahan_flag": null,
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "skb_tambahan_flag": "tidak",
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-21.json"
     },
     {
@@ -14125,17 +14316,21 @@
       "penempatan": "Provinsi Jawa Tengah — 1 unit kerja penempatan: Kementerian Pendidikan Dasar dan Menengah | Badan Pengembangan dan Pembinaan Bahasa | Balai Bahasa Provinsi Jawa Tengah (1)",
       "gaji_min": 6329510,
       "gaji_max": 8734850,
-      "skb_tambahan_flag": null,
-      "usia_min": null,
-      "usia_max": null,
-      "ipk_min": null,
+      "skb_tambahan_flag": "tidak",
+      "usia_min": 18,
+      "usia_max": 35,
+      "ipk_min": "3,00 (skala 4,00)",
       "rapor_min": null,
       "toefl": null,
       "tinggi_min": null,
       "tato_tindik": null,
       "buta_warna": null,
-      "ikatan_kerja": null,
-      "tes": [],
+      "ikatan_kerja": "Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Kemendikdasmen; bersedia ditempatkan pada unit kerja dalam cakupan wilayah regional penempatan yang dipilih bagi pelamar pada kebutuhan Sekolah Nasional Terintegrasi; bersedia mengabdi pada Kemendikdasmen dan tidak mengajukan pindah ke instansi pemerintah lain dengan alasan pribadi paling singkat selama 5 (lima) tahun terhitung sejak diangkat sebagai CPNS.",
+      "tes": [
+        "Seleksi Administrasi",
+        "SKD CAT",
+        "SKB CAT"
+      ],
       "chunk": "data/formasi-21.json"
     },
     {
