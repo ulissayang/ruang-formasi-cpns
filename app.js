@@ -366,10 +366,26 @@ async function loadDetail(id) {
 const DETAIL_LIST_LIMIT = 10;
 const detailState = { kual: [], unit: [] };
 
-// Pecah string kualifikasi ("A/ B/ C" atau "A | B | C") jadi daftar program.
+// Pecah string kualifikasi ("A/ B/ C", "A | B | C", atau "A; B; C") jadi daftar program.
+// Pemisah hanya dihitung di luar kurung — ada jurusan yang memakai pemisah di dalam
+// kurungnya sendiri, mis. "MA IPA (non-Kurikulum Merdeka; semua jurusan bila Kurikulum
+// Merdeka)", "S-1 HUKUM PIDANA ISLAM (JINAYAH; SIYASAH SYAR'IYAH; MUAMALAH)", dan
+// "D-IV (antara lain: Sistem Informasi, Teknologi Informasi/Teknik Informatika, ...)".
+// Tanpa aturan ini, 111 entri BPKP (pemisah ";") tampil sebagai satu blok teks padat,
+// dan 6 entri Kemenkeu pecah di tengah kurung.
 function parseKualifikasi(str) {
   if (!str) return [];
-  return String(str).split(/\s*\/\s*|\s*\|\s*/).map((s) => s.trim()).filter(Boolean);
+  const out = [];
+  let cur = "", depth = 0;
+  for (const ch of String(str)) {
+    if (ch === "(") depth++;
+    else if (ch === ")") depth = Math.max(0, depth - 1);
+    const isSep = depth === 0 && (ch === "/" || ch === "|" || ch === ";");
+    if (isSep) { if (cur.trim()) out.push(cur.trim()); cur = ""; }
+    else cur += ch;
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
 }
 // Kelompokkan program per jenjang dari awalan ("D-IV", "S-1", ...).
 function groupKualifikasi(programs) {
@@ -382,19 +398,37 @@ function groupKualifikasi(programs) {
   });
   return groups;
 }
-// Pecah string penempatan jadi [{nama, kuota}]. Dipisah oleh pola "Nama (kuota)"
-// (bukan oleh koma) karena nama unit bisa mengandung koma, mis. BPK
-// "Regional Sulawesi, Maluku, Papua, Bali, dan Nusa Tenggara (129)".
-// Mengembalikan null bila formatnya ringkasan (bukan daftar per unit).
+// Pecah string penempatan jadi {units:[{nama, kuota}], total, summary}.
+// Dipisah oleh pola "Nama (kuota)" (bukan oleh koma) karena nama unit bisa
+// mengandung koma, mis. BPK "Regional Sulawesi, Maluku, Papua, Bali, dan Nusa Tenggara (129)".
+// Format yang ditangani (SATU komponen untuk semua entri):
+//  1) "N unit kerja penempatan: Unit (k), ..." (+ awalan "Provinsi X — " bila ada)
+//  2) ringkasan "N unit kerja (...); terbesar: Unit (k), ... . Rincian lengkap ..."
+//     (hanya unit terbesar yang dicantumkan; summary=true agar UI menuliskannya jujur)
+//  3) satu lokasi tanpa kuota per unit (Kejaksaan/Mahkamah Agung) — satu baris tanpa badge kuota.
+// Mengembalikan null hanya bila string kosong.
 function parsePenempatan(str) {
   if (!str) return null;
-  const m = String(str).match(/^(?:Provinsi [^—]+— )?(\d+) unit kerja penempatan: /);
-  if (!m) return null;
-  const rest = str.slice(m[0].length);
-  const out = [], re = /(.+?)\s*\((\d+)\)(?:,\s*|$)/g;
+  const s = String(str);
+  let m = s.match(/^(?:Provinsi [^—]+— )?(\d+) unit kerja penempatan: (.*)$/);
+  if (m) {
+    const units = parseUnitList(m[2]);
+    if (units.length) return { units, total: Number(m[1]), summary: false };
+  }
+  m = s.match(/^(\d+) unit kerja \([^)]*\); terbesar: (.*)$/);
+  if (m) {
+    const rest = m[2].replace(/\.\s*Rincian lengkap.*$/, "");
+    const units = parseUnitList(rest);
+    if (units.length) return { units, total: Number(m[1]), summary: true };
+  }
+  return { units: [{ nama: s.trim(), kuota: undefined }], total: null, summary: false };
+}
+// Pecah "Unit (k), Unit (k)" jadi [{nama, kuota}].
+function parseUnitList(rest) {
+  const out = [], re = /(.+?)\s*\((\d+)\)(?:[,\.]\s*|$)/g;
   let hit;
   while ((hit = re.exec(rest))) out.push({ nama: hit[1].trim(), kuota: Number(hit[2]) });
-  return out.length ? out : null;
+  return out;
 }
 // Buang awalan hierarki yang sama di semua unit ("Kementerian X | Direktorat Y")
 // supaya tiap baris hanya menampilkan bagian yang membedakan.
@@ -425,10 +459,15 @@ function kualifikasiSectionHtml(f) {
   </div>`;
 }
 function penempatanSectionHtml(f) {
-  const units = parsePenempatan(f.penempatan);
-  if (!units) return valOrNull(f.penempatan); // format ringkasan — tampilkan apa adanya
-  detailState.unit = shortUnitNames(units).map((u) => ({ group: null, label: u.nama, kuota: u.kuota }));
+  const parsed = parsePenempatan(f.penempatan);
+  if (!parsed || !parsed.units.length) return valOrNull(f.penempatan);
+  detailState.unit = shortUnitNames(parsed.units).map((u) => ({ group: null, label: u.nama, kuota: u.kuota }));
+  // Format ringkasan hanya mencantumkan unit terbesar — tulis jujur agar
+  // "Lihat semua N unit" tidak dibaca sebagai seluruh unit kerja.
+  const note = parsed.summary && parsed.total
+    ? `<p class="detail-note">Unit dengan kuota terbesar (dari ${fmtNum(parsed.total)} unit kerja).</p>` : "";
   return `<div class="detail-list" data-list="unit">
+    ${note}
     <input type="search" class="detail-search" placeholder="Cari tempat / unit…" aria-label="Cari tempat penempatan">
     <div class="detail-list-body"></div>
     <p class="detail-empty" hidden>Tidak ada unit yang cocok.</p>

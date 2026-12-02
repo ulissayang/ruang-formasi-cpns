@@ -315,6 +315,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .detail-more { margin-top: 8px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: .85rem; cursor: pointer; }
 .detail-more:hover { background: var(--surface); }
 .detail-empty { color: var(--muted); font-size: .9rem; margin: 8px 0 0; }
+.detail-note { color: var(--muted); font-size: .85rem; margin: 0 0 6px; }
 .sumber-box p { line-height: 1.55; overflow-wrap: anywhere; }
 .footer p { line-height: 1.65; max-width: 75ch; }
 .konteks p { line-height: 1.65; max-width: 75ch; }
