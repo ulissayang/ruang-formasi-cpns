@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Statistik — Ruang Formasi CPNS</title>
 <meta name="description" content="Statistik formasi CPNS 2026: kuota per instansi, per jenjang, sebaran gaji, dan tahapan SKB dari pengumuman resmi instansi.">
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="styles.css?v=15">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L27 7 V16 C27 23 22 27 16 29 C10 27 5 23 5 16 V7 Z' fill='%233d4a2e'/%3E%3Cpath d='M16 8 C13 11 10 12 8 12 C11 13 13 15 14 18 L16 21 L18 18 C19 15 21 13 24 12 C22 12 19 11 16 8Z' fill='%23d8c49a'/%3E%3C/svg%3E">
 </head>
 <body data-page="statistik" data-guide-img="assets/hange.webp" data-guide-thumb="assets/hange-160.webp">
@@ -14,7 +14,7 @@
     <div class="page-hero-text">
       <p class="hero-kicker">Statistik</p>
       <h2 class="page-hero-title">Angka besarnya, sekali lihat.</h2>
-      <p class="hero-desc">Semua grafik dihitung langsung dari dataset formasi yang sama dengan Peta Formasi, jadi angkanya selalu konsisten.</p>
+      <p class="hero-desc">Semua grafik dihitung langsung dari dataset formasi yang sama dengan Peta Formasi, jadi angkanya selalu konsisten — ditambah jumlah pendaftar resmi BKN per instansi, lengkap dengan rasio persaingan dan trennya.</p>
     </div>
     <figure class="page-hero-media float-slow">
       <img src="assets/hange.webp" alt="Peneliti menunjuk papan penjelasan di laboratorium riset" width="640" height="960" loading="lazy" decoding="async">
@@ -26,9 +26,14 @@
     <div class="stat-card"><span class="stat-num" id="stat-formasi">–</span><span class="stat-label">Jabatan/Formasi</span></div>
     <div class="stat-card"><span class="stat-num" id="stat-kuota">–</span><span class="stat-label">Total Kuota</span></div>
     <div class="stat-card"><span class="stat-num stat-small" id="stat-updated">–</span><span class="stat-label">Terakhir Diperbarui</span></div>
+    <div class="stat-card"><span class="stat-num" id="stat-pelamar">–</span><span class="stat-label">Total Pelamar (BKN)</span></div>
+    <div class="stat-card"><span class="stat-num" id="stat-submit">–</span><span class="stat-label">Sudah Submit</span></div>
+    <div class="stat-card"><span class="stat-num" id="stat-rasio">–</span><span class="stat-label">Pelamar per Kuota</span></div>
+    <div class="stat-card"><span class="stat-num" id="stat-submitrate">–</span><span class="stat-label">Tingkat Submit</span></div>
   </section>
+  <div id="pelamar-section"></div>
   <div id="charts"></div>
 </main>
-<script src="app.js?v=22" defer></script>
+<script src="app.js?v=23" defer></script>
 </body>
 </html>

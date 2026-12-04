@@ -316,6 +316,13 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .detail-more:hover { background: var(--surface); }
 .detail-empty { color: var(--muted); font-size: .9rem; margin: 8px 0 0; }
 .detail-note { color: var(--muted); font-size: .85rem; margin: 0 0 6px; }
+.table-wrap { overflow-x: auto; margin: 6px 0 14px; border: 1px solid var(--border); border-radius: var(--radius); }
+.stat-table { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 560px; }
+.stat-table th, .stat-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+.stat-table th { background: var(--surface-2); font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+.stat-table td.num, .stat-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stat-table tbody tr:nth-child(even) { background: var(--surface-2); }
+.stat-table tbody tr:last-child td { border-bottom: none; }
 .sumber-box p { line-height: 1.55; overflow-wrap: anywhere; }
 .footer p { line-height: 1.65; max-width: 75ch; }
 .konteks p { line-height: 1.65; max-width: 75ch; }

@@ -88,6 +88,8 @@ ensureShell();
 const els = {
   statInstansi: $("stat-instansi"), statFormasi: $("stat-formasi"),
   statKuota: $("stat-kuota"), statUpdated: $("stat-updated"),
+  statPelamar: $("stat-pelamar"), statSubmit: $("stat-submit"),
+  statRasio: $("stat-rasio"), statSubmitRate: $("stat-submitrate"),
   sscasnNote: $("sscasn-note"), konteksJudul: $("konteks-judul"), konteksIsi: $("konteks-isi"),
   fSearch: $("f-search"), fInstansi: $("f-instansi"), fJenjang: $("f-jenjang"),
   fJurusan: $("f-jurusan"), fKebutuhan: $("f-kebutuhan"), fSkb: $("f-skb"),
@@ -181,6 +183,14 @@ function renderStats() {
   if (els.statFormasi) countUp(els.statFormasi, m.total_formasi);
   if (els.statKuota) countUp(els.statKuota, m.total_kuota);
   if (els.statUpdated) els.statUpdated.textContent = fmtDate(m.updated_at);
+  /* Kartu pendaftar (hanya ada di halaman Statistik; DATA.pelamar dimuat dari data/pelamar.json). */
+  const pel = DATA.pelamar;
+  if (pel && pel.meta) {
+    if (els.statPelamar) countUp(els.statPelamar, pel.meta.total_pelamar);
+    if (els.statSubmit) countUp(els.statSubmit, pel.meta.total_submit);
+    if (els.statRasio && m.total_kuota) els.statRasio.textContent = (pel.meta.total_pelamar / m.total_kuota).toLocaleString("id-ID", { maximumFractionDigits: 1 });
+    if (els.statSubmitRate && pel.meta.total_pelamar) els.statSubmitRate.textContent = (pel.meta.total_submit / pel.meta.total_pelamar * 100).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + "%";
+  }
   if (els.sscasnNote) els.sscasnNote.textContent = m.catatan_sscasn || "";
   const k = m.konteks_nasional || {};
   if (els.konteksJudul) els.konteksJudul.textContent = k.judul || "Konteks Nasional";
@@ -1084,16 +1094,101 @@ function initStatistik() {
   const byInst = {}, byJen = {}, gajiBuckets = { "< 5 jt": 0, "5–8 jt": 0, "8–11 jt": 0, "> 11 jt": 0, "Tidak tercantum": 0 };
   let nAda = 0, nTidak = 0, nUnknown = 0;
   const keb = { Umum: 0, Disabilitas: 0, "Cum Laude": 0, Papua: 0 };
+  const byProv = {};
+  let nProvUnmapped = 0;
+  const namaInst = {};
   for (const f of F) {
     byInst[f.instansi] = (byInst[f.instansi] || 0) + (f.kuota_total || 0);
+    if (!namaInst[f.instansi]) namaInst[f.instansi] = f.instansi_nama || f.instansi;
     for (const j of f.jenjang || []) byJen[j] = (byJen[j] || 0) + 1;
     const g = f.gaji_max;
     if (g === null || g === undefined) gajiBuckets["Tidak tercantum"] += 1;
     else if (g < 5e6) gajiBuckets["< 5 jt"] += 1; else if (g < 8e6) gajiBuckets["5–8 jt"] += 1; else if (g <= 11e6) gajiBuckets["8–11 jt"] += 1; else gajiBuckets["> 11 jt"] += 1;
     const a = skbAda(f); if (a === true) nAda += 1; else if (a === false) nTidak += 1; else nUnknown += 1;
     keb.Umum += f.kuota_umum || 0; keb.Disabilitas += f.kuota_disabilitas || 0; keb["Cum Laude"] += f.kuota_cumlaude || 0; keb.Papua += f.kuota_papua || 0;
+    const pm = (f.penempatan || "").match(/^Provinsi ([^—]+) — /);
+    if (pm) byProv[pm[1].trim()] = (byProv[pm[1].trim()] || 0) + 1; else nProvUnmapped += 1;
   }
-  $("charts").innerHTML =
+
+  /* ---- Pendaftar per instansi (data resmi BKN, data/pelamar.json) ---- */
+  const pel = DATA.pelamar;
+  const riw = DATA.pelamarRiwayat && Array.isArray(DATA.pelamarRiwayat.riwayat) ? DATA.pelamarRiwayat.riwayat : [];
+  let pelRows = [];
+  if (pel && Array.isArray(pel.instansi)) {
+    const byCode = new Map(pel.instansi.map((x) => [x.instansi, x]));
+    pelRows = Object.entries(byInst).map(([kode, kuota]) => {
+      const p = byCode.get(kode) || { pelamar: 0, submit: 0 };
+      return { kode, nama: namaInst[kode] || kode, kuota, pelamar: p.pelamar || 0, submit: p.submit || 0,
+        rasio: kuota ? p.pelamar / kuota : 0, pctSubmit: p.pelamar ? p.submit / p.pelamar * 100 : 0 };
+    });
+  }
+  const polriRow = pel && Array.isArray(pel.instansi) ? pel.instansi.find((x) => x.instansi === "Polri") : null;
+  /* Tabel pendaftar: urutan + paginasi Show entries (aturan: tiap halaman berdata pakai Show entries). */
+  const pelWrap = $("pelamar-section");
+  let pelSort = "rasio-naik", pelPage = 1, pelPerPage = 12;
+  const fmtRasio = (v) => v.toLocaleString("id-ID", { maximumFractionDigits: 1 });
+  function pelSorted() {
+    const rows = [...pelRows];
+    if (pelSort === "rasio-turun") rows.sort((a, b) => b.rasio - a.rasio);
+    else if (pelSort === "pelamar-turun") rows.sort((a, b) => b.pelamar - a.pelamar);
+    else rows.sort((a, b) => a.rasio - b.rasio);
+    return rows;
+  }
+  function renderPelamarTable() {
+    if (!pelWrap || !pelRows.length) return;
+    const rows = pelSorted();
+    const total = rows.length, totalPages = Math.max(1, Math.ceil(total / pelPerPage));
+    if (pelPage > totalPages) pelPage = totalPages;
+    const start = (pelPage - 1) * pelPerPage + 1, end = Math.min(total, pelPage * pelPerPage);
+    const page = rows.slice((pelPage - 1) * pelPerPage, pelPage * pelPerPage);
+    const btn = (label, p, opts = {}) => `<button type="button" class="page-btn${opts.active ? " is-active" : ""}" data-page="${p}" ${opts.disabled ? "disabled" : ""}>${label}</button>`;
+    let nav = btn("‹ Prev", pelPage - 1, { disabled: pelPage <= 1 });
+    for (const p of pageWindow(pelPage, totalPages)) nav += p === "…" ? `<span class="page-ellipsis">…</span>` : btn(String(p), p, { active: p === pelPage });
+    nav += btn("Next ›", pelPage + 1, { disabled: pelPage >= totalPages });
+    const perOpts = [12, 24, 48, 96].map((n) => `<option value="${n}"${n === pelPerPage ? " selected" : ""}>${n}</option>`).join("");
+    pelWrap.innerHTML = `<section class="panel reveal is-in"><h2>Pendaftar per Instansi</h2>
+      <p class="detail-note">Per ${esc(fmtDateWIB(pel.meta.per))} (infografis resmi BKN). Total mencakup Polri (${polriRow ? fmtNum(polriRow.pelamar) + " pelamar" : "–"}) yang belum ada di portal.</p>
+      <div class="table-wrap"><table class="stat-table"><thead><tr><th>Instansi</th><th class="num">Kuota</th><th class="num">Pelamar</th><th class="num">Submit</th><th class="num">Rasio</th><th class="num">% Submit</th></tr></thead><tbody>
+      ${page.map((r) => `<tr><td><strong>${esc(r.kode)}</strong><br><span class="null-note">${esc(r.nama)}</span></td><td class="num">${fmtNum(r.kuota)}</td><td class="num">${fmtNum(r.pelamar)}</td><td class="num">${fmtNum(r.submit)}</td><td class="num"><strong>${fmtRasio(r.rasio)}</strong></td><td class="num">${fmtRasio(r.pctSubmit)}%</td></tr>`).join("")}
+      </tbody></table></div>
+      <div class="pagination-bar">
+        <label class="show-entries">Show <select id="pel-perpage" aria-label="Jumlah entri per halaman">${perOpts}</select> entries</label>
+        <label class="show-entries">Urutkan <select id="pel-sort" aria-label="Urutan tabel">
+          <option value="rasio-naik"${pelSort === "rasio-naik" ? " selected" : ""}>Rasio terendah dulu</option>
+          <option value="rasio-turun"${pelSort === "rasio-turun" ? " selected" : ""}>Rasio tertinggi dulu</option>
+          <option value="pelamar-turun"${pelSort === "pelamar-turun" ? " selected" : ""}>Pelamar terbanyak dulu</option>
+        </select></label>
+        <p class="page-info" role="status">Menampilkan ${fmtNum(start)}–${fmtNum(end)} dari ${fmtNum(total)} entri</p>
+        <nav class="pagination" aria-label="Halaman tabel pendaftar">${nav}</nav>
+      </div></section>`;
+    $("pel-perpage").addEventListener("change", (e) => { pelPerPage = Number(e.target.value) || 12; pelPage = 1; renderPelamarTable(); });
+    $("pel-sort").addEventListener("change", (e) => { pelSort = e.target.value; pelPage = 1; renderPelamarTable(); });
+    pelWrap.querySelectorAll("[data-page]").forEach((b) => b.addEventListener("click", () => { pelPage = Number(b.dataset.page); renderPelamarTable(); }));
+  }
+  renderPelamarTable();
+
+  /* ---- Grafik: pendaftar dulu, lalu yang sudah ada ---- */
+  let chartsHtml = "";
+  if (pelRows.length) {
+    chartsHtml += barChart("Pelamar per Instansi", pelRows.slice().sort((a, b) => b.pelamar - a.pelamar).map((r) => [r.kode, r.pelamar]), fmtNum);
+    chartsHtml += barChart("Rasio Persaingan per Instansi (pelamar per kuota)", pelRows.slice().sort((a, b) => b.rasio - a.rasio).map((r) => [r.kode, Math.round(r.rasio * 10) / 10]), fmtRasio);
+  }
+  if (riw.length >= 2) {
+    const first = riw[0], last = riw[riw.length - 1];
+    const firstMap = new Map(first.instansi.map((x) => [x.instansi, x.pelamar]));
+    const growth = last.instansi.map((x) => {
+      const old = firstMap.get(x.instansi) || 0;
+      const d = x.pelamar - old;
+      const pct = old ? Math.round(d / old * 100) : 0;
+      return [x.instansi + " (+" + fmtNum(pct) + "%)", d];
+    }).sort((a, b) => b[1] - a[1]);
+    const days = Math.max(1, Math.round((new Date(last.per) - new Date(first.per)) / 86400000));
+    chartsHtml += barChart(`Pertumbuhan Pelamar (${fmtDate(first.per)} → ${fmtDate(last.per)})`, growth, (v) => "+" + fmtNum(v));
+    chartsHtml += `<p class="detail-note">Total pelamar naik ${fmtNum(last.total_pelamar - first.total_pelamar)} orang (+${fmtNum(Math.round((last.total_pelamar - first.total_pelamar) / first.total_pelamar * 100))}%) dalam ${fmtNum(days)} hari.</p>`;
+  }
+  chartsHtml += barChart("Penempatan per Provinsi", Object.entries(byProv).sort((a, b) => b[1] - a[1]), fmtNum);
+  if (nProvUnmapped) chartsHtml += `<p class="detail-note">${fmtNum(nProvUnmapped)} penempatan belum terpetakan ke provinsi (lokasinya tidak menyebut nama tempat).</p>`;
+  $("charts").innerHTML = chartsHtml +
     barChart("Total Kuota per Instansi", Object.entries(byInst).sort((a, b) => b[1] - a[1]), fmtNum) +
     barChart("Jumlah Penempatan per Jenjang", Object.entries(byJen).sort((a, b) => b[1] - a[1]), fmtNum) +
     barChart("Kuota per Jenis Kebutuhan", Object.entries(keb), fmtNum) +
@@ -1194,10 +1289,20 @@ function initJadwal() {
 }
 
 /* ---------------- Init halaman baru ---------------- */
-if (["kelayakan", "banding", "statistik"].includes(PAGE_NAME)) {
+if (["kelayakan", "banding"].includes(PAGE_NAME)) {
   loadRingkas()
-    .then((json) => { DATA = json; ({ kelayakan: initKelayakan, banding: initBanding, statistik: initStatistik })[PAGE_NAME](); })
+    .then((json) => { DATA = json; ({ kelayakan: initKelayakan, banding: initBanding })[PAGE_NAME](); })
     .catch(() => {});
+}
+if (PAGE_NAME === "statistik") {
+  Promise.all([
+    loadRingkas(),
+    fetch("data/pelamar.json").then((r) => r.json()).catch(() => null),
+    fetch("data/pelamar-riwayat.json").then((r) => r.json()).catch(() => null),
+  ]).then(([ringkas, pel, riw]) => {
+    DATA = { ...ringkas, pelamar: pel, pelamarRiwayat: riw };
+    initStatistik();
+  }).catch(() => {});
 }
 if (["instansi", "jadwal"].includes(PAGE_NAME)) {
   Promise.all([
