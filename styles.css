@@ -316,13 +316,19 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .detail-more:hover { background: var(--surface); }
 .detail-empty { color: var(--muted); font-size: .9rem; margin: 8px 0 0; }
 .detail-note { color: var(--muted); font-size: .85rem; margin: 0 0 6px; }
-.table-wrap { overflow-x: auto; margin: 6px 0 14px; border: 1px solid var(--border); border-radius: var(--radius); }
-.stat-table { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 560px; }
+.table-wrap { overflow: auto; max-height: 930px; margin: 6px 0 14px; border: 1px solid var(--border); border-radius: var(--radius); }
+.stat-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .92rem; min-width: 560px; }
 .stat-table th, .stat-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); }
 .stat-table th { background: var(--surface-2); font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
 .stat-table td.num, .stat-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .stat-table tbody tr:nth-child(even) { background: var(--surface-2); }
 .stat-table tbody tr:last-child td { border-bottom: none; }
+/* Header + kolom pertama tetap di tempat saat tabel di-scroll */
+.stat-table thead th { position: sticky; top: 0; z-index: 2; }
+.stat-table th:first-child, .stat-table td:first-child { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 var(--border); }
+.stat-table thead th:first-child { z-index: 3; }
+.stat-table td:first-child { background: var(--surface); }
+.stat-table tbody tr:nth-child(even) td:first-child { background: var(--surface-2); }
 .sumber-box p { line-height: 1.55; overflow-wrap: anywhere; }
 .footer p { line-height: 1.65; max-width: 75ch; }
 .konteks p { line-height: 1.65; max-width: 75ch; }
