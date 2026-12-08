@@ -1147,7 +1147,7 @@ function initStatistik() {
     nav += btn("Next ›", pelPage + 1, { disabled: pelPage >= totalPages });
     const perOpts = [12, 24, 48, 96].map((n) => `<option value="${n}"${n === pelPerPage ? " selected" : ""}>${n}</option>`).join("");
     pelWrap.innerHTML = `<section class="panel reveal is-in"><h2>Pendaftar per Instansi</h2>
-      <p class="detail-note">Per ${esc(fmtDateWIB(pel.meta.per))} (infografis resmi BKN). Total mencakup Polri (${polriRow ? fmtNum(polriRow.pelamar) + " pelamar" : "–"}) yang belum ada di portal.</p>
+      <p class="detail-note">Per ${esc(fmtDateWIB(pel.meta.per))} (infografis resmi BKN). Total mencakup Polri (${polriRow ? fmtNum(polriRow.pelamar) + " pelamar" : "–"}) yang kini sudah ada di portal.</p>
       <div class="table-wrap"><table class="stat-table"><thead><tr><th>Instansi</th><th class="num">Kuota</th><th class="num">Pelamar</th><th class="num">Submit</th><th class="num">Rasio</th><th class="num">% Submit</th></tr></thead><tbody>
       ${page.map((r) => `<tr><td><strong>${esc(r.kode)}</strong><br><span class="null-note">${esc(r.nama)}</span></td><td class="num">${fmtNum(r.kuota)}</td><td class="num">${fmtNum(r.pelamar)}</td><td class="num">${fmtNum(r.submit)}</td><td class="num"><strong>${fmtRasio(r.rasio)}</strong></td><td class="num">${fmtRasio(r.pctSubmit)}%</td></tr>`).join("")}
       </tbody></table></div>
